@@ -77,3 +77,9 @@ Channel: https://youtube.com/@survivorsrow
 
 ## Reel cover
 - `node render.js cover` makes `reel-cover.png` (posed still, `renderCover` in `full.js`). Keep faces, text and counter between y=240 and y=1680, the part the 3:4 profile grid shows.
+
+## Results and feedback: roti video
+- Creator reported about 6K views and 2 new subscribers within hours of posting on 25 December 2026.
+- Mummy and boy voices: perfect, keep them.
+- Narrator voice: rejected. Sounded like AI and not like the channel's narrator. Do not reuse `ref_narrator.wav` takes. Tell the story without a narrator, or use a real recording from the creator.
+- Hook: needs more camera movement in the first 2 seconds.
