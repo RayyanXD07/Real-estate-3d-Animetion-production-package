@@ -21,3 +21,15 @@ Channel: https://youtube.com/@survivorsrow
 - Animation tool and voice tool
 - The boy's name
 - Instagram link
+
+## Quality bar for new videos (creator's words, summarised)
+- Concept is clear from the hook itself.
+- Proper story with a payoff.
+- Natural, human-sounding voices.
+- Check voice, animation, engagement, hook and concept carefully.
+
+## "Kitna Bada Ho Gaya" script pattern (from auto transcript)
+1. Hook: a relative says the familiar line.
+2. Rule: every time they say it, he really grows.
+3. Escalation: taller, water tank, "Mummy mujhe neeche utaaro", whole family says it, moon.
+4. Reversal: "Haay Ram kitna dubla ho gaya" then "Ab theek hai".
