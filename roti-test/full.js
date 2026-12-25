@@ -124,4 +124,19 @@ window.renderFrame=f=>{const t=f/30+1e-6;let i=names.length-1;while(CUT[names[i]
   const cp=time.caps.find(c=>t>=c[0]&&t<c[1]);cap.innerHTML=cp?cp[2]:'';if(cp){const a=(t-cp[0])*30;cap.style.transform=`scale(${a<.9?.9:a<1.9?1.04:1})`}
   num.textContent=count;let pop=1;if(is('tower','house','eat'))pop=1+.05*Math.abs(sin(f*1.3));else if(s==='slam'&&t>LAND)pop=1+.22*(1-cl((t-LAND)/.2));else if(s==='loop'){const q=[.16,.36,.56].filter(q=>u>=q).pop();if(q)pop=1+.2*(1-cl((u-q)/.15))}
   cnt.style.transform=`translateX(-50%) scale(${pop})`;cnt.style.display=is('serve','slam','tower','house','roof1','eat','full','shock2','loop')?'':'none';return true};
+// Reel / Shorts cover: a posed still. Everything important sits between y=240 and y=1680, which the 3:4 profile grid keeps.
+window.renderCover=()=>{window.renderFrame(Math.round((CUT.roof2+.95)*30));
+  crumbs.forEach(m=>m.visible=false);hole.visible=false;mum.g.visible=boy.g.visible=true;
+  rot.forEach((m,i)=>{const d=m.userData;m.visible=i<120;m.position.set(2.15+d.x*1.4+sin(i*.33)*.09-.0016*(i-40)*(i>40),-.4+i*.115,-3.6+d.z);m.rotation.set(d.tx,d.a,0);m.scale.set(1.1,1.15,1.1)});
+  ext.inside[0].material.color.set('#2f93c2');ext.inside.slice(1,7).forEach(o=>o.visible=false);ext.inside.forEach(o=>{if(o.position.y===10.75)o.visible=false});
+  for(let i=0;i<4;i++){const m=rot[MAX-1-i],d=m.userData;m.visible=true;m.position.set(PX+d.x,.1+i*TH,PZ+d.z);m.rotation.set(0,d.a,0);m.scale.setScalar(1)}
+  boy.g.position.set(.42,.35,-.7);boy.g.rotation.y=0;mum.g.position.set(-1.3,1.8,-2.7);mum.g.rotation.y=.12;
+  cam.fov=36;cam.position.set(.1,3.0,11.6);cam.lookAt(.1,3.12,-1);cam.rotateZ(-2.5*rad);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+  boy.head.position.y=2.42;boy.head.scale.set(1.12,1.14,1.12);boy.head.rotation.set(-.04,0,.07);boy.face({open:1.0,wide:1.0,smile:-.8,lid:0,brow:-.55,browY:1,...atCam(boy)});
+  boy.L.to(-1.18,1.75,.75,[-1,-.6,0],[-1.2,0,.25]);boy.R.to(1.18,1.75,.75,[1,-.6,0],[-1.2,0,-.25]);
+  mum.head.rotation.set(.02,.06,-.1);mum.face({open:.55,wide:1.2,smile:1,lid:.12,brow:-.1,browY:.3,...atCam(mum)});
+  mum.L.to(-.98,-.42,.45,[-1,-.2,-.6],[.6,1.2,0]);mum.R.to(1.3,1.2,.9,[1,-.8,-.2],[.1,.4,0]);
+  comp.render();cap.innerHTML='<span style="display:block">BAS EK</span><b style="display:block">ROTI AUR!</b>';
+  Object.assign(cap.style,{top:'1290px',fontSize:'158px',lineHeight:'1.02',letterSpacing:'-5px',webkitTextStroke:'26px #0b0c10',transform:'rotate(-3deg)'});
+  num.textContent='999';cnt.style.display='';cnt.style.top='290px';cnt.style.left='61%';cnt.style.transform='translateX(-50%) rotate(3deg) scale(1.2)';return true};
 await document.fonts.load('900 80px Inter');window.ready=true}

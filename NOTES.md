@@ -74,3 +74,6 @@ Channel: https://youtube.com/@survivorsrow
 - Build: `python3 timing.py && python3 lip.py && python3 mix.py && node render.js all frames_full 703 && ./build.sh frames_full roti-full.mp4`
 - Creator feedback: eyes must never look crossed (both pupils share one look direction). Captions stay small: 66px, one or two words.
 - The boy's voice does not say "toot" clearly. Pick simple words for him and check every line with speech recognition.
+
+## Reel cover
+- `node render.js cover` makes `reel-cover.png` (posed still, `renderCover` in `full.js`). Keep faces, text and counter between y=240 and y=1680, the part the 3:4 profile grid shows.
