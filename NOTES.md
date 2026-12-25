@@ -59,3 +59,11 @@ Channel: https://youtube.com/@survivorsrow
 - `voices/`: boy and Mummy voice samples taken from the two published videos, and `make_voice.py`, which copies them with Chatterbox. vidIQ voices were rejected.
 - Boy: soft, childish, cute. Mummy: a little strict but sweet.
 - The original voice tool is still not confirmed. Kokoro, Piper and Edge voices did not match.
+
+## House style, version 2 (roti-test/direct.js)
+- Method matches `artemnovitckii/claude-animation-skills`, folder `zach-d-films` (MIT, Three.js). Probably what the originals were made with; not confirmed.
+- Camera: whip in from the side in about 0.2s, keep circling the subject, zoom punch about every half second, slight tilt.
+- A new shot about every second. Faces stay fully in frame during zooms.
+- Characters: matte, not glossy. Wide-set eyes, thin brows, big oval mouth, tiny hair spikes.
+- Captions: Inter Black 92px, thin black outline, 1 to 3 words, yellow key word, pop in over 3 frames, at 72% of the height.
+- Voices (Chatterbox copies of the boy and Mummy) approved by the creator.
