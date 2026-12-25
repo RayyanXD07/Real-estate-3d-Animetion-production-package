@@ -83,3 +83,34 @@ Channel: https://youtube.com/@survivorsrow
 - Mummy and boy voices: perfect, keep them.
 - Narrator voice: rejected. Sounded like AI and not like the channel's narrator. Do not reuse `ref_narrator.wav` takes. Tell the story without a narrator, or use a real recording from the creator.
 - Hook: needs more camera movement in the first 2 seconds.
+
+## Phone Mein Hi Ghus Ja (phone-video/phone-mein-ghus-ja.mp4)
+- Script: `scripts/phone-mein-ghus-ja.md`. Creator asked for: an extremely engaging hook, concept clear within 2 seconds, smaller captions, zero voice errors, non-stop crazy camera, audible background music.
+- Files: `characters.js` (boy, Mummy, faces, the stretch-into-the-phone effect), `world.js` (room, phone world, props), `direct.js` (all shots, camera, on-screen text), `index.html`.
+- Everything sits on a 120 BPM grid: cuts on quarter seconds, a small zoom bump every half second.
+- Captions 56px. Title box in the first 2 seconds.
+- Needs: `apt install fonts-lobster fluidsynth fluid-soundfont-gm`, `npm i`, Python with numpy and scipy.
+- Build: `python3 align.py` (word times), `python3 timing.py` (cuts, captions, mouth), `python3 music.py`, `python3 mix.py 1.35`, `./master.sh`, `node render.js all <folder> 848`, `./build.sh <folder>`.
+- Before a full render run the order test: draw the same frames in two different orders into two folders, then `python3 order_test.py A B`. Any difference means something is left over from another shot and will flicker.
+- `node render.js motion` writes how many pixels the picture moves in each frame, to find calm spots.
+- After the render run `python3 glitch_test.py <folder>`: finds single odd frames, frozen frames and black frames.
+- Motion blur counts how far every visible object moves, not only the camera. Otherwise a hopping character shows double edges. A camera shake may only start between two frames.
+
+### Voices: how to get clean lines
+- Make 4 or more takes per line with Chatterbox and pick by checks, not by hope: Whisper, a letter-level Hindi model, likeness to the approved roti voices, and a look at the spectrogram (cut-off endings, noise after the last word, broken screams).
+- Judge a line together with the line before it. Alone, "ghus" is often heard as "gus" or "khus".
+- The boy's voice is weak on "kh" and "bh" (khaana, bhookh). "Roti" is clean.
+- A silent hole after an "s" makes "sach" sound like "stach", and a weak "f" makes "phone" sound like "poon". `bridge.py` repairs both.
+- One bad syllable can be swapped for a clean one of the same voice: `splice.py`. "Ghus" in "main sach mein ghus gaya" comes from "ghus jao".
+- Boy pitch: plain resampling (about 1.10) in `prep_voices.py` is cleaner than pitch-shift filters.
+
+### Music target (measured from the channel's own videos)
+- About 8 to 9 dB under the voice while someone talks, 4 to 6 dB under in the gaps, with enough energy above 400 Hz to be heard on a phone speaker. `mix.py` prints both.
+- `mix.py` has a word guard: while a word is said, music and effects are held under the voice in each pitch range (most between 1 and 4 kHz), then come straight back.
+- Whooshes and slaps go just before a word, never on it. Only the deep part of a hit may land on a word.
+- Always run speech recognition on the finished mix too, not only on the clean voices.
+
+### Final checks for this video
+- 28.25 seconds, 848 frames, 1080x1920, 30 fps, -14 LUFS.
+- Speech recognition on the finished sound (music and effects on) hears every line correctly.
+- Post text (title, description, tags, pinned comment): `phone-video/post.md`. Cover: `phone-video/reel-cover.jpg` (`node render.js cover`).

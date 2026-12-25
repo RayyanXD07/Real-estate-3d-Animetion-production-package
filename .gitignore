@@ -1,3 +1,12 @@
-node_modules/
+node_modules
 frames*/
 *.log
+__pycache__/
+# built again by the scripts in phone-video
+phone-video/audio/music.wav
+phone-video/audio/mix.wav
+phone-video/audio/final.wav
+phone-video/audio/_*.wav
+phone-video/*.json
+!phone-video/package.json
+phone-video/reel-cover.png

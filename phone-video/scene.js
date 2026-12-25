@@ -1,0 +1,11 @@
+import * as THREE from 'three';import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';
+import{makePerson}from'./characters.js';import{makePhone,makeWind,makeRoom,makeTunnel,makeHome,makeWindow,makeReels,makeChat,makeProps}from'./world.js';import{direct}from'./direct.js';
+const T=await(await fetch('audio/timing.json')).json(),lip=await(await fetch('audio/lip.json')).json();
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});r.setSize(1080,1920,false);
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.8;
+const sc=new THREE.Scene();sc.background=new THREE.Color('#0c0a1c');const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;sc.environmentIntensity=.45;
+const key=new THREE.DirectionalLight('#fff1dc',2);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-11,right:11,top:13,bottom:-9,near:1,far:52});key.shadow.bias=-.0004;key.shadow.normalBias=.035;key.shadow.radius=5;sc.add(key,key.target);
+const hemi=new THREE.HemisphereLight('#ffffff','#d8c4a8',.75),rim=new THREE.DirectionalLight('#bcd8ff',.8);sc.add(hemi,rim,rim.target);
+const boy=makePerson(),mum=makePerson({mum:true}),phone=makePhone(),wind=makeWind(),room=makeRoom(),tunnel=makeTunnel(),home=makeHome(),win=makeWindow(),reels=makeReels(),chat=makeChat(),props=makeProps();
+sc.add(boy.g,mum.g,phone.g,wind.m,props.g);for(const s of[room,tunnel,home,win,reels,chat])sc.add(s.g);
+await direct({r,sc,key,hemi,rim,T,lip,boy,mum,phone,wind,room,tunnel,home,win,reels,chat,props});
