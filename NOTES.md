@@ -32,4 +32,24 @@ Channel: https://youtube.com/@survivorsrow
 1. Hook: a relative says the familiar line.
 2. Rule: every time they say it, he really grows.
 3. Escalation: taller, water tank, "Mummy mujhe neeche utaaro", whole family says it, moon.
-4. Reversal: "Haay Ram kitna dubla ho gaya" then "Ab theek hai".
+4. Reversal: "Haay Ram kitna dubla ho gaya", he shrinks to 4 kg and asks "Ab theek hai?"
+5. Loop: he opens the door, another aunty has her arms out, and the video restarts on "Arey!".
+
+## Frame-by-frame findings (from the two MP4 files)
+| | Kitna Bada (33.7K) | Ice Cream Dabba (4.1K) |
+|---|---|---|
+| Length | 19.7s | 40.5s |
+| First big visual | starts at 0.3s, done by 0.6s | rajma close-up at about 2.1s |
+| Average shot | about 1.5s | about 2.4s |
+| Captions | big, 2 to 4 words at a time | small, whole sentence at once |
+| Counter | height, changes 4 ft to 3,84,400 km, then weight | "Ice cream found: 0", never changes |
+| Ending | loops into the start | 2.5s black end card |
+
+## Rules for new videos
+- 18 to 25 seconds, one idea that can be seen on mute.
+- Visual change inside the first second.
+- Big captions, a few words at a time. Never show the punchline before the picture does.
+- A counter that keeps changing.
+- New location or bigger scale at each step.
+- Last shot leads back into the first shot. No black end card.
+- Audio around -14 LUFS, music under the whole video.
