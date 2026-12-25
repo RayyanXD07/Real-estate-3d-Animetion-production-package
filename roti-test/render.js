@@ -1,0 +1,9 @@
+// node render.js 10,40,80   or   node render.js all
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
+const T={'.js':'text/javascript','.html':'text/html','.json':'application/json'};
+const srv=http.createServer((q,s)=>{const f=path.join(__dirname,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){s.writeHead(404);s.end()}else{s.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});s.end(d)}})});
+(async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));const u=`http://127.0.0.1:${srv.address().port}/index.html`,all=process.argv[2]==='all';
+const fr=all?[...Array(228).keys()]:process.argv[2].split(',').map(Number);fs.mkdirSync('frames',{recursive:true});
+await Promise.all([...Array(Math.min(3,fr.length)).keys()].map(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1080,height:1920}});
+p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()==='error'&&console.log(m.text()));await p.goto(u);await p.waitForFunction('window.ready',null,{timeout:60000});
+while(fr.length){const f=fr.shift();await p.evaluate(f=>window.renderFrame(f),f);await p.screenshot({path:`frames/${String(f).padStart(4,'0')}.jpg`,type:'jpeg',quality:96})}await b.close()}));srv.close()})()

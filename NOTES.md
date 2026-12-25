@@ -53,3 +53,9 @@ Channel: https://youtube.com/@survivorsrow
 - New location or bigger scale at each step.
 - Last shot leads back into the first shot. No black end card.
 - Audio around -14 LUFS, music under the whole video.
+
+## Production setup (rebuilt here)
+- `roti-test/`: 3D scene in Three.js. Order: `lip.py`, `mix.py`, `node render.js all`, `build.sh`. Run `npm i` first; `lip.py` and `mix.py` need numpy.
+- `voices/`: boy and Mummy voice samples taken from the two published videos, and `make_voice.py`, which copies them with Chatterbox. vidIQ voices were rejected.
+- Boy: soft, childish, cute. Mummy: a little strict but sweet.
+- The original voice tool is still not confirmed. Kokoro, Piper and Edge voices did not match.
