@@ -67,3 +67,10 @@ Channel: https://youtube.com/@survivorsrow
 - Characters: matte, not glossy. Wide-set eyes, thin brows, big oval mouth, tiny hair spikes.
 - Captions: Inter Black 92px, thin black outline, 1 to 3 words, yellow key word, pop in over 3 frames, at 72% of the height.
 - Voices (Chatterbox copies of the boy and Mummy) approved by the creator.
+
+## Full roti video (roti-test/roti-full.mp4)
+- Story: "ek aur roti" -> the pile grows to 100, breaks the ceiling, rises past the clouds (999) -> boy begs -> Mummy says eat quietly -> he eats all 999 -> "Haay Ram! Kuch khaya hi nahi isne!" -> 3 new rotis land, which loops into the first shot.
+- Files: `full.js` (shots, acting, camera), `house.js` (outside scene), `timing.py` (line starts, cuts, captions), `audio/words.json` (word times inside each line).
+- Build: `python3 timing.py && python3 lip.py && python3 mix.py && node render.js all frames_full 703 && ./build.sh frames_full roti-full.mp4`
+- Creator feedback: eyes must never look crossed (both pupils share one look direction). Captions stay small: 66px, one or two words.
+- The boy's voice does not say "toot" clearly. Pick simple words for him and check every line with speech recognition.

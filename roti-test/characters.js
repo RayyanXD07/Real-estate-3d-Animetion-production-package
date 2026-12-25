@@ -30,14 +30,14 @@ function makeHead({skin,mum}){
   for(const x of[-1,1])g.add(patch(x*.58-.17,x*.58+.17,-.52,-.33,bt,1.004));
   const [mc,mt]=canvasTex(512,512);const mouth=patch(-.52,.52,-.97,-.2,mt,1.012);mouth.renderOrder=2;g.add(mouth);
   const eyes=[-1,1].map(sd=>{
-    const e=new THREE.Group(),x=sd*.43,y=.06;e.position.set(x,y,surfZ(x,y)-.035);e.rotation.set(-.05,sd*.36,0);g.add(e);
+    const e=new THREE.Group(),x=sd*.375,y=.06;e.position.set(x,y,surfZ(x,y)-.02);e.rotation.set(-.05,sd*.13,0);g.add(e);
     e.add(mesh(lo,sk,[0,-.015,-.05],[.3,.375,.13]));
     e.add(mesh(lo,mat('#ffffff',{roughness:.3}),[0,0,0],[.25,.325,.13]));
-    const iris=mesh(lo,new THREE.MeshPhysicalMaterial({color:'#2a1812',roughness:.2,clearcoat:.8,clearcoatRoughness:.15}),null,[.168,.215,.055]);e.add(iris);iris.castShadow=false;
+    const iris=mesh(lo,new THREE.MeshPhysicalMaterial({color:'#24130d',roughness:.45,clearcoat:.3,clearcoatRoughness:.2,envMapIntensity:.25}),null,[.165,.205,.055]);e.add(iris);iris.castShadow=false;
     const w=new THREE.MeshBasicMaterial({color:'#ffffff'});const h1=mesh(lo,w,null,[.048,.057,.018]),h2=mesh(lo,w,null,[.02,.026,.012]);h1.castShadow=h2.castShadow=false;e.add(h1,h2);
     const lp=new THREE.Group();lp.scale.set(.275,.352,.19);e.add(lp);const lid=new THREE.Group();lp.add(lid);
     lid.add(mesh(new THREE.SphereGeometry(1,30,16,0,Math.PI*2,0,Math.PI/2),mat(skin,{side:THREE.DoubleSide})));
-    const lash=mesh(new THREE.TorusGeometry(1.03,mum?.08:.001,8,32,Math.PI),blk);lash.rotation.x=Math.PI/2;lid.add(lash);
+    const lash=mesh(new THREE.TorusGeometry(1.03,mum?.08:.045,8,32,Math.PI),blk);lash.rotation.x=Math.PI/2;lid.add(lash);
     if(mum){const f=mesh(new THREE.CapsuleGeometry(.075,.24,6,10),blk,[sd*1.1,.06,.05]);f.rotation.z=-sd*.95;lid.add(f)}
     const br=new THREE.Group();g.add(br);const cap=mesh(new THREE.CapsuleGeometry(.047,.3,6,12),blk);cap.rotation.z=Math.PI/2;br.add(cap);
     return{sd,iris,h1,h2,lid,br}});
@@ -54,11 +54,11 @@ function makeHead({skin,mum}){
     const bz=.76;const b=mesh(new THREE.CylinderGeometry(.1,.1,.03,24),new THREE.MeshBasicMaterial({color:'#dc0d18'}),[0,bz,.73]);b.rotation.x=Math.PI/2-.55;g.add(b);
   }
   g.userData.set=p=>{const{lookX=0,lookY=0,lid=.05,brow=0,browY=0}=p;drawMouth(mc,p);mt.needsUpdate=true;
-    for(const e of eyes){const ix=lookX*.085,iy=lookY*.11,z=(x,y)=>.13*Math.sqrt(Math.max(.05,1-(x/.25)**2-(y/.325)**2));
+    for(const e of eyes){const ix=lookX*.075-e.sd*.018,iy=lookY*.095,z=(x,y)=>.13*Math.sqrt(Math.max(.05,1-(x/.25)**2-(y/.325)**2));
       e.iris.position.set(ix,iy,z(ix,iy)-.018);e.iris.rotation.set(-iy*1.2,ix*1.4,0);
       e.h1.position.set(ix+.055,iy+.095,z(ix+.055,iy+.095)+.04);e.h2.position.set(ix-.05,iy-.09,z(ix-.05,iy-.09)+.04);
-      e.lid.rotation.x=lerp(-1.3,1.45,lid);
-      const bx=e.sd*.42,by=.54+browY*.09;e.br.position.set(bx,by,surfZ(bx,by)+.05);e.br.rotation.set(-.4,e.sd*.35,e.sd*brow)}};
+      e.lid.rotation.x=lerp(-1.3,1.45,lid);e.h1.visible=lid<.42;e.h2.visible=lid<.75;
+      const bx=e.sd*.385,by=.54+browY*.09;e.br.position.set(bx,by,surfZ(bx,by)+.05);e.br.rotation.set(-.4,e.sd*.35,e.sd*brow)}};
   g.userData.set({});return g}
 
 const limb=(m,a,b)=>{m.position.copy(a).lerp(b,.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize())};
@@ -70,16 +70,16 @@ export function makePerson({mum=false}={}){
   const g=new THREE.Group(),skin=mum?'#eaae7a':'#e8a86e',top=mat(mum?'#c4115c':'#e8c02c',{roughness:.62,clearcoat:.1});
   const prof=mum?[[.98,-1.2],[.72,-.5],[.66,0],[.76,.6],[.86,1.05],[.74,1.42],[.4,1.62],[.27,1.68]]:[[.88,-1.3],[.86,-.6],[.8,0],[.78,.5],[.68,.9],[.42,1.12],[.27,1.18]];
   const pts=new THREE.SplineCurve(prof.map(p=>new THREE.Vector2(...p))).getPoints(40);
-  const lg=new THREE.LatheGeometry(pts,40),lp=lg.attributes.position;for(let i=0;i<lp.count;i++){const y=lp.getY(i),a=Math.atan2(lp.getZ(i),lp.getX(i)),k=1+(y<(mum?1.3:.85)?.018*Math.sin(y*13+2*Math.sin(a*2)+a):0);lp.setX(i,lp.getX(i)*k);lp.setZ(i,lp.getZ(i)*k)}lg.computeVertexNormals();g.add(mesh(lg,top,null,[1,1,.78]));
+  const lg=new THREE.LatheGeometry(pts,40),lp=lg.attributes.position;for(let i=0;i<lp.count;i++){const y=lp.getY(i),a=Math.atan2(lp.getZ(i),lp.getX(i)),k=1+(y<(mum?1.3:.85)?.018*Math.sin(y*13+2*Math.sin(a*2)+a):0);lp.setX(i,lp.getX(i)*k);lp.setZ(i,lp.getZ(i)*k)}lg.computeVertexNormals();const torso=mesh(lg,top,null,[1,1,.78]);g.add(torso);const belly=mesh(S,top,[0,-.25,.1],[.01,.01,.01]);belly.visible=false;g.add(belly);
   const ny=mum?1.8:1.28;g.add(mesh(new THREE.CylinderGeometry(.25,.27,.6,32),mat(skin),[0,ny,0]));
-  if(mum){g.add(mesh(new THREE.CylinderGeometry(.86,1.75,4.2,56),mat('#e84785',{roughness:.65,clearcoat:.1}),[0,-3.0,0],[1,1,.8]));
-    const sh=new THREE.Shape();sh.moveTo(-.24,0);sh.lineTo(.24,0);sh.lineTo(.34,-2.3);sh.lineTo(-.18,-2.5);
-    const d=mesh(new THREE.ExtrudeGeometry(sh,{depth:.03,bevelSize:.02,bevelThickness:.02}),mat('#ff7aa9',{roughness:.6}),[.5,1.42,.46]);d.rotation.set(-.06,.2,.1);g.add(d)}
+  if(mum){g.add(mesh(new THREE.CylinderGeometry(.74,1.7,4.2,56),mat('#e84785',{roughness:.65,clearcoat:.1}),[0,-3.0,0],[1,1,.77]));
+    const dp=pts.filter(p=>p.y<1.5).map(p=>new THREE.Vector2(p.x*1.045+.01,p.y));
+    g.add(mesh(new THREE.LatheGeometry(dp,14,.38,.5),mat('#ff7aa9',{roughness:.6,side:THREE.DoubleSide}),null,[1,1,.78]))}
   const head=makeHead({skin,mum});head.position.y=mum?2.95:2.42;g.add(head);
   const L=mum?.86:.62,sy=mum?1.28:.8,sx=mum?.86:.74,r=mum?.2:.175;
   const arms=[-1,1].map(sd=>{const u=mesh(new THREE.CapsuleGeometry(r,L-.1,10,24),top),f=mesh(new THREE.CapsuleGeometry(r*.86,L-.1,10,24),top),h=hand(skin),j=mesh(S,top,null,[r*1.2,r*1.2,r*1.2]);g.add(u,f,h,j);
     return{to(x,y,z,pole=[sd*.8,-1,-.3],rot=[0,0,0]){const s=new THREE.Vector3(sd*sx,sy,0),t=new THREE.Vector3(x,y,z),D=t.clone().sub(s);const d=Math.min(D.length(),2*L-.02);D.normalize();t.copy(s).addScaledVector(D,d);
       const p=new THREE.Vector3(...pole);p.addScaledVector(D,-p.dot(D)).normalize();const e=s.clone().addScaledVector(D,d/2).addScaledVector(p,Math.sqrt(L*L-d*d/4));
       limb(u,s,e);limb(f,e,t);j.position.copy(s);h.position.copy(t).addScaledVector(t.clone().sub(e).normalize(),.2);h.rotation.set(...rot)}}});
-  return{g,head,face:head.userData.set,L:arms[0],R:arms[1]}}
+  return{g,head,belly,face:head.userData.set,L:arms[0],R:arms[1]}}
 export {mesh,S,canvasTex};
