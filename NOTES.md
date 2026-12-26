@@ -114,3 +114,8 @@ Channel: https://youtube.com/@survivorsrow
 - 28.25 seconds, 848 frames, 1080x1920, 30 fps, -14 LUFS.
 - Speech recognition on the finished sound (music and effects on) hears every line correctly.
 - Post text (title, description, tags, pinned comment): `phone-video/post.md`. Cover: `phone-video/reel-cover.jpg` (`node render.js cover`).
+
+## Posting pattern (checked 26 December 2026, 2:20 PM India time)
+- Roti: 27,484 views about 17 hours after posting. "Kitna Bada": 33,700 in its first 21 hours, then only about 270 more in the next 20. A video seems to run for about a day.
+- All five family videos went up between 8:38 and 10:57 PM India time and got 2.8K to 34K. The video matters more than the hour.
+- Suggested routine: one strong video a day around 8:30 PM. A second one only if it is just as strong.
