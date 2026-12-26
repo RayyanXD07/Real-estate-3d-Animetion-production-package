@@ -115,6 +115,25 @@ Channel: https://youtube.com/@survivorsrow
 - Speech recognition on the finished sound (music and effects on) hears every line correctly.
 - Post text (title, description, tags, pinned comment): `phone-video/post.md`. Cover: `phone-video/reel-cover.jpg` (`node render.js cover`).
 
+## Mummy Ke "Do Minute" (do-minute-video/mummy-ke-do-minute.mp4)
+- Script with the final lines: `scripts/do-minute.md`. Joke: "do minute" becomes 1000 years while he waits with the sabzi bags; he keeps his child voice at every age.
+- Same method, files and voices as the phone video. New: four ages of the boy plus a skeleton (`characters.js`), street, towers, neon city, desert, dog, robot, wedding ring (`world.js`).
+- 29.5 seconds, 885 frames, 15 shots. Last shot ends on the first frame.
+- Build: `python3 align.py`, `python3 timing.py`, `python3 music.py`, `python3 mix.py 1.35 --stems`, `./master.sh`, `node render.js all <folder> 885`, `./build.sh <folder>`. `align.py` needs torch and transformers (Hindi letter model), `mix.py` needs scipy.
+- Checks before posting: `order_test.py` (two drawing orders), `glitch_test.py`, speech recognition on the finished sound, contact sheets of all frames (`sheet.sh`).
+- Post text: `do-minute-video/post.md`. Cover: `do-minute-video/reel-cover.jpg`.
+
+### More about the voices
+- The boy's voice cannot say "daant" or "chalein" clearly: about 30 takes came out as "baat", "daad" or "daan". "Daanton ko kya hua" and "chalo na" are clean.
+- Calmer settings help hard words: exaggeration .45, cfg .5, temperature .6.
+- `prep_voices.py` cuts a take and closes long pauses: `name=take@end~from-to`.
+- When two quick words run together ("toh phir", "toh batana"), take the word start from the letter model, not from the loudness dip, or the yellow word shows too early.
+
+### Picture lessons
+- Keep one thing per moment in the clear middle: hands beside the face, not in front of the mouth; nothing important in the outer tenth of the frame.
+- Something that runs away with a prize (the dog and the bone) needs about half a second in full view, looking at the camera.
+- A head close to the camera hides the caption area. Move the camera up instead of the caption.
+
 ## Posting pattern (checked 26 December 2026, 2:20 PM India time)
 - Roti: 27,484 views about 17 hours after posting. "Kitna Bada": 33,700 in its first 21 hours, then only about 270 more in the next 20. A video seems to run for about a day.
 - All five family videos went up between 8:38 and 10:57 PM India time and got 2.8K to 34K. The video matters more than the hour.

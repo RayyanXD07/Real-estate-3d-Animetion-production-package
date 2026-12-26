@@ -10,3 +10,11 @@ phone-video/audio/_*.wav
 phone-video/*.json
 !phone-video/package.json
 phone-video/reel-cover.png
+# built again by the scripts in do-minute-video
+do-minute-video/audio/music.wav
+do-minute-video/audio/mix.wav
+do-minute-video/audio/final.wav
+do-minute-video/audio/_*.wav
+do-minute-video/*.json
+!do-minute-video/package.json
+do-minute-video/reel-cover.png

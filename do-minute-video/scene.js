@@ -1,0 +1,11 @@
+import * as THREE from 'three';import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';
+import{makePerson}from'./characters.js';import{makeSky,makeStreet,makeTower,makeModern,makeNeon,makeDesert,makeAuto,makeRobot,makeBag,makeDog,makeRing,makeCrowd,makeProps}from'./world.js';import{direct}from'./direct.js';
+const T=await(await fetch('audio/timing.json')).json(),lip=await(await fetch('audio/lip.json')).json();
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});r.setSize(1080,1920,false);
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.8;
+const sc=new THREE.Scene();sc.background=new THREE.Color('#8fd0ff');const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;sc.environmentIntensity=.45;
+const key=new THREE.DirectionalLight('#fff1dc',2);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-13,right:13,top:15,bottom:-11,near:1,far:60});key.shadow.bias=-.0004;key.shadow.normalBias=.035;key.shadow.radius=5;sc.add(key,key.target);
+const hemi=new THREE.HemisphereLight('#ffffff','#d8c4a8',.75),rim=new THREE.DirectionalLight('#bcd8ff',.8);sc.add(hemi,rim,rim.target);
+const boy=makePerson(),mum=makePerson({mum:true}),aun=makePerson({mum:true,aunty:true}),bones=makePerson({bone:true}),sky=makeSky(),street=makeStreet(),tower=makeTower(),modern=makeModern(),neon=makeNeon(),desert=makeDesert(),crowd=makeCrowd(16),autos=[makeAuto('#ff4fa0'),makeAuto('#30e0ff'),makeAuto('#ffd23a')],robot=makeRobot(),bagA=makeBag('#2f8f4e','#f4efe2'),bagB=makeBag('#c8433a','#f4efe2',-.5),dog=makeDog(),ring=makeRing(),props=makeProps();
+sc.add(sky.g);for(const p of[boy,mum,aun,bones,street,tower,modern,neon,desert,crowd,robot,bagA,bagB,dog,ring,props])sc.add(p.g);autos.forEach(a=>sc.add(a.g||a));
+await direct({r,sc,key,hemi,rim,T,lip,boy,mum,aun,bones,sky,street,tower,modern,neon,desert,crowd,autos,robot,bagA,bagB,dog,ring,props});
