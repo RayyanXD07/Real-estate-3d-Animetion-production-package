@@ -18,3 +18,11 @@ do-minute-video/audio/_*.wav
 do-minute-video/*.json
 !do-minute-video/package.json
 do-minute-video/reel-cover.png
+# built again by the scripts in taane-video
+taane-video/audio/music.wav
+taane-video/audio/mix.wav
+taane-video/audio/final.wav
+taane-video/audio/_*.wav
+taane-video/*.json
+!taane-video/package.json
+taane-video/reel-cover.png

@@ -1,0 +1,12 @@
+import * as THREE from 'three';import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';
+import{makePerson,makeDonkey,makeBrain,makeCow}from'./characters.js';import{makeRoom,makeYard,makeTree,makeNotes,makeProps}from'./world.js';import{direct}from'./direct.js';
+const T=await(await fetch('audio/timing.json')).json(),lip=await(await fetch('audio/lip.json')).json();
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});r.setSize(1080,1920,false);
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.8;
+const sc=new THREE.Scene();sc.background=new THREE.Color('#8fd0ff');const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;sc.environmentIntensity=.45;
+const key=new THREE.DirectionalLight('#fff1dc',2);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-13,right:13,top:15,bottom:-11,near:1,far:70});key.shadow.bias=-.0004;key.shadow.normalBias=.035;key.shadow.radius=5;sc.add(key,key.target);
+const hemi=new THREE.HemisphereLight('#ffffff','#d8c4a8',.75),rim=new THREE.DirectionalLight('#bcd8ff',.8);sc.add(hemi,rim,rim.target);
+const boy=makePerson(),mum=makePerson({mum:true}),donkey=makeDonkey(),brain=makeBrain(),cow=makeCow(),room=makeRoom(),yard=makeYard(),notes=makeNotes(),props=makeProps();
+const tree=makeTree({h:15.5,r:1.05,n:1100,R:8,sd:3}),trees=[1,2,3,4,5,6].map(i=>makeTree({h:6.4+(i%3)*1.1,r:.5,n:360,R:3.6,sd:i+4,lean:i%2?.8:-.8}));
+for(const p of[boy,mum,donkey,brain,cow,room,yard,notes,props,tree,...trees])sc.add(p.g);
+await direct({r,sc,key,hemi,rim,T,lip,boy,mum,donkey,brain,cow,room,yard,notes,props,tree,trees});

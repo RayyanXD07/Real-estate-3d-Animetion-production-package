@@ -135,6 +135,23 @@ Channel: https://youtube.com/@survivorsrow
 - Something that runs away with a prize (the dog and the bone) needs about half a second in full view, looking at the camera.
 - A head close to the camera hides the caption area. Move the camera up instead of the caption.
 
+## Mummy Ke TAANE Sach Ho Gaye (taane-video/mummy-ke-taane.mp4)
+- Script with the final lines: `scripts/taane.md`. Joke: five taunts come true one after the other and the damage stays on him (button eyes, no brain, a clay pot of dahi in his mouth and later in his empty head, donkey). Mummy notices only the money tree. His last question leads straight into her first line.
+- 18.0 s, 540 frames, 13 shots, 9 voice lines. Counter "TAANA 2/5", question box from the money party on, music and mix made for the cuts.
+- Build, inside `taane-video/`: `prep_voices.py` (raw takes to lines), `sharpen_p.py` (a soft p made clear), `align.py` (word starts), `timing.py` (cuts, captions, lips), `music.py`, `mix.py`, `master.sh`, `node render.js all <folder> 540`, `./build.sh <folder>`, `node render.js cover`.
+- `characters.js` has the new cast: head that opens, button eyes, dahi pot, donkey, brain, cow. `world.js`: room with ceiling, lawn and house with the channel's name plate, money trees, note rain, smoke, magnifier, spoon.
+- Post text: `taane-video/post.md`. Cover: `taane-video/reel-cover.jpg`.
+
+### What this video taught
+- **The camera must arrive before the joke.** The first version was still flying when the buttons landed, and the picture smeared exactly there. Now the camera stops about 0.05 to 0.1 s before each gag, camera moves start softly (`CE` in `direct.js`), and the shutter is 0.3 of a frame.
+- Always look at the fastest frames at full quality, not only at quick previews: previews have no motion blur.
+- A joke object must be readable without sound or caption. The first dahi was only white drips under his nose and nobody could have said what it was. A clay pot with DAHI written on it is clear at once, and it gave us a second joke.
+- White things (notes, signs, dahi, donkey's mouth) wash out in this light. Paint them darker than you think and keep the glow low (`.11, .45, 1.4`).
+- Flying notes shrink away when they come near the lens, so faces stay free.
+- "Paise" turns into "baise" and "ped" into "bed" when deep music plays in the tiny silence before the p. `mix.py` takes the deep part away for 0.13 s there.
+- If it is still heard as "bed", the take itself is the problem: the voice starts less than about 10 ms after the lips open. `sharpen_p.py` puts the small puff of air from a clear "p" of the same voice in front of it. Test the voice alone first, then voice with music, then everything.
+- Voice tool: "ghaas" often comes out as "khaas", and "ugte" as "ukte". Make 5 to 10 takes and check each one. "Ped par ugte" came out cleaner than "ped pe ugte". The boy cannot say "dhenchu": the donkey's hee-haw is made in `mix.py`.
+
 ## Posting pattern (checked 26 December 2026, 2:20 PM India time)
 - Roti: 27,484 views about 17 hours after posting. "Kitna Bada": 33,700 in its first 21 hours, then only about 270 more in the next 20. A video seems to run for about a day.
 - All five family videos went up between 8:38 and 10:57 PM India time and got 2.8K to 34K. The video matters more than the hour.
@@ -156,3 +173,12 @@ Channel: https://youtube.com/@survivorsrow
 - Real first frames of 12 winners (`i.ytimg.com/vi/<id>/frame0.jpg`): all 12 are wide shots with people and place.
 - Not known from outside: "Stayed to watch" and "Average percentage viewed". Only the creator's YouTube Studio shows them.
 - Topic rule: pick what people are living through this week (now: winter).
+
+### Two more lessons (27 December 2026)
+- The opening is not the only thing to fix: length and the middle of the video matter just as much. (The creator's own YouTube Studio numbers are private, so they are not written in this public repo.)
+- Comments still come from a small group of the same people. More viewers have to feel asked, so every video now ends with one question that everybody can answer.
+
+### Ideas: what the creator said (27 December 2026)
+- Liked, in this order of work: "Mummy ke TAANE sach" (made), "TEEN tak ginungi!" (Mummy counts EK, DO, DHAAI, the city shakes while he races to clean up, and after TEEN she whispers "Mujhe bhi nahi pata!"), "MEHMAAN aa rahe hain!" (red alert, action-film cleaning, the boy is stuffed into the cupboard, "Sorry, ghar thoda BIKHRA hua hai").
+- Not liked: winter sweater, "Mummy ko SAB mil jaata hai" (cupboard), Mummy against a film villain, "Papa se pooch", "EK number kahan gaya". Reason given: **not funny enough**.
+- So every idea needs a real joke about every two seconds, one situation every desi child knows, and an ending that makes the first line funny again.
