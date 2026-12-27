@@ -156,6 +156,7 @@ Channel: https://youtube.com/@survivorsrow
 - Roti: 27,484 views about 17 hours after posting. "Kitna Bada": 33,700 in its first 21 hours, then only about 270 more in the next 20. A video seems to run for about a day.
 - All five family videos went up between 8:38 and 10:57 PM India time and got 2.8K to 34K. The video matters more than the hour.
 - Suggested routine: one strong video a day around 8:30 PM. A second one only if it is just as strong.
+- Instagram needs its own caption: news sites report a limit of 5 hashtags per reel since December 2025 (not confirmed on an official Instagram page). Write "sabse famous" and not "#1", because "#1" can count as a hashtag.
 
 ## Why views stop at about 34K (checked 27 December 2026, 12:00 PM India time)
 | Video | Length | Views at the same age | Latest | Likes per 100 views | Opens on |
