@@ -26,3 +26,11 @@ taane-video/audio/_*.wav
 taane-video/*.json
 !taane-video/package.json
 taane-video/reel-cover.png
+# built again by the scripts in asli-mummy-video
+asli-mummy-video/audio/music.wav
+asli-mummy-video/audio/mix.wav
+asli-mummy-video/audio/final.wav
+asli-mummy-video/audio/_*.wav
+asli-mummy-video/*.json
+!asli-mummy-video/package.json
+asli-mummy-video/reel-cover.png

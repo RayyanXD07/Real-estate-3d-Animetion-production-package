@@ -190,5 +190,23 @@ Channel: https://youtube.com/@survivorsrow
 - Liked, in this order of work: "Mummy ke TAANE sach" (made), "TEEN tak ginungi!" (Mummy counts EK, DO, DHAAI, the city shakes while he races to clean up, and after TEEN she whispers "Mujhe bhi nahi pata!"), "MEHMAAN aa rahe hain!" (red alert, action-film cleaning, the boy is stuffed into the cupboard, "Sorry, ghar thoda BIKHRA hua hai").
 - Not liked: winter sweater, "Mummy ko SAB mil jaata hai" (cupboard), Mummy against a film villain, "Papa se pooch", "EK number kahan gaya". Reason given: **not funny enough**.
 - So every idea needs a real joke about every two seconds, one situation every desi child knows, and an ending that makes the first line funny again.
-- Pitched on 27 December in the evening, waiting for an answer: **"Aur Chalao PHONE!"** (`scripts/aur-chalao-phone.md`), the first video in the new format. It was sent as a sound sketch: real voices, music and effects over simple cards, so the joke can be judged by ear before any animation. Making one takes about half an hour.
+- Kept for later (the creator picked the question format first): **"Aur Chalao PHONE!"** (`scripts/aur-chalao-phone.md`), the first video in the new format. It was sent as a sound sketch: real voices, music and effects over simple cards, so the joke can be judged by ear before any animation. Making one takes about half an hour.
 - A New Year idea (2027 arrives as a guest and gets scolded) was dropped before pitching: slippers off, shrinking and roti are the same beats as the rejected villain idea.
+
+## Asli Mummy KAUN? (asli-mummy-video/asli-mummy-kaun.mp4)
+- The creator's wish on 27 December 2026: keep characters, voices and style, change only the content to a suspense story that ends on a question ("questionable style"), like https://www.instagram.com/reel/DhPmdRZuTG3/ (2D cartoon, 42 s: Mom locks the door, Mom knocks, Mom calls, "do you unlock the door or stay?"). Only the format is borrowed.
+- Script, clues and the idea for Part 2: `scripts/asli-mummy.md`. Post text with the solution and ready replies: `asli-mummy-video/post.md`.
+- 29 s, 870 frames, 17 shots, 21 voice lines. The title stays on top the whole time (off only in the split screen, big at the start and at the end).
+- Build, inside `asli-mummy-video/`: `prep_voices.py`, `align.py`, `timing.py`, `music.py`, `mix.py 1.35 --stems`, `master.sh`, `node render.js all <folder> 870`, `./build.sh <folder>`, `node render.js cover`.
+- New parts: three Mummies from one model (`makePerson({mum,genie})`), arms like rubber for the tug of war (`H.to(..., true)`), ears that stretch (`earTo`), eyes that glow (`glow`), genie tail (`makeTail`), storm behind a barred door, a live second scene on the phone (`makeCall`), split screen with three cameras (`BANDS`), dark light (`dark`).
+
+### What this video taught
+- A story with three people needs their name on the screen: tags A, B, C on the chest, never over a face.
+- In the dark, light the faces with a weak blue lamp from the front. Glowing eyes alone turn the rest into brown shapes.
+- Text on a phone screen and the title on top fight each other in a close-up: fade the phone's text out.
+- When somebody speaks in a group, move the camera until that face is completely inside the picture.
+- "Light", "bhoot" at the start and "batao" needed more than ten takes. "Nahi! Bhoot to kitchen mein hai" came out clean only with a word in front of "bhoot".
+- Check every line twice: the single take, and the same line cut out of the finished mix. "TEEN TEEN Mummy" was perfect alone, but a clap and high notes in the music turned it into "ken ken". Now the music almost stops for that second, which is also funnier (`mix.py`, list after the word guard).
+- Two listeners are better than one: a big model that knows Hindi sentences (faster-whisper large-v3) and a strict one that only hears letters (wav2vec2 Hindi). If the strict one does not hear a letter, look closer.
+- The boy at 1.07 instead of 1.10 (`prep_voices.py`) is much easier to understand and still sounds like the same boy. Used here for "teen", "test", "teeno" and "light".
+- Three voices saying the same line are only clear if the last word of all three falls on the same moment (`timing.py` shifts p1 to p3).
