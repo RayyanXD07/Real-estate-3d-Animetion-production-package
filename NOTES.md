@@ -46,9 +46,10 @@ Channel: https://youtube.com/@survivorsrow
 | Ending | loops into the start | 2.5s black end card |
 
 ## Rules for new videos
-- 18 to 25 seconds, one idea that can be seen on mute.
+- 12 to 18 seconds (was 18 to 25 until 27 December, see "Why views stop at about 34K"), one idea that can be seen on mute.
+- First frame is a wide, sharp shot: people and place visible, no face close-up, no blur or white flash in the first second.
 - Visual change inside the first second.
-- Big captions, a few words at a time. Never show the punchline before the picture does.
+- Small captions (56px, creator's request), a few words at a time. Never show the punchline before the picture does.
 - A counter that keeps changing.
 - New location or bigger scale at each step.
 - Last shot leads back into the first shot. No black end card.
@@ -138,3 +139,20 @@ Channel: https://youtube.com/@survivorsrow
 - Roti: 27,484 views about 17 hours after posting. "Kitna Bada": 33,700 in its first 21 hours, then only about 270 more in the next 20. A video seems to run for about a day.
 - All five family videos went up between 8:38 and 10:57 PM India time and got 2.8K to 34K. The video matters more than the hour.
 - Suggested routine: one strong video a day around 8:30 PM. A second one only if it is just as strong.
+
+## Why views stop at about 34K (checked 27 December 2026, 12:00 PM India time)
+| Video | Length | Views at the same age | Latest | Likes per 100 views | Opens on |
+|---|---|---|---|---|---|
+| Kitna Bada | 20s | 33,700 at 21 h | 33,989 at 63 h | 0.18 | wide shot |
+| Phone | 29s | 23,222 at 21 h | same | 0.70 | face close-up |
+| Roti | 24s | 27,484 at 17 h | 33,857 at 38 h | 0.22 | face close-up |
+| Do Minute | 30s | 13,156 at 15 h | same | 0.59 | face close-up |
+
+- Each video gets one push of about a day, then stops. Roti's last 6,373 views brought 3 likes and no comments.
+- Shorter ones are ahead at the same age. Over 11 uploads, length and views have a rank correlation of -0.88. Topics changed too, so this is a strong hint, not proof.
+- The two newest get about three times more likes per view than the two at 34K: keep the voices, characters and jokes.
+- 39 desi family, mom and animation Shorts that passed 100K: median length 22s (16 of them 28s or longer), median 1.1 likes plus comments per 100 views.
+- Ten winter ones among them and on the same channels (184K to 7M views): all 11 to 25 seconds, six from a channel with about 7K subscribers.
+- Real first frames of 12 winners (`i.ytimg.com/vi/<id>/frame0.jpg`): all 12 are wide shots with people and place.
+- Not known from outside: "Stayed to watch" and "Average percentage viewed". Only the creator's YouTube Studio shows them.
+- Topic rule: pick what people are living through this week (now: winter).
