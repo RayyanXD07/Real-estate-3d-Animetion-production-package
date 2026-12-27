@@ -1,6 +1,7 @@
 import * as THREE from 'three';import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';
 import{makePerson,makeTail}from'./characters.js';import{makeHouse,makePhone,makeCall,makeProps}from'./world.js';import{direct}from'./direct.js';
-const T=await(await fetch('audio/timing.json')).json(),lip=await(await fetch('audio/lip.json')).json();
+const T=await(await fetch('audio/timing.json')).json(),lip=await(await fetch('audio/lip.json')).json(),O=await(await fetch('audio/opening.json')).json();      // O: the two seconds in front of the story, at times below zero
+T.cuts={open:-O.pre,...T.cuts};Object.assign(T.lines,O.lines);Object.assign(T.words,O.words);Object.assign(lip,O.lip);T.caps=[...O.caps,...T.caps];T.pre=O.pre;T.rew=O.rew;
 const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});r.setSize(1080,1920,false);
 r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.8;
 const sc=new THREE.Scene();sc.background=new THREE.Color('#070b22');const pm=new THREE.PMREMGenerator(r),env=pm.fromScene(new RoomEnvironment(),.04).texture;sc.environment=env;sc.environmentIntensity=.3;

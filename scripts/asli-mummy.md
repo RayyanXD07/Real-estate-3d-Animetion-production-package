@@ -1,6 +1,16 @@
 # Asli Mummy KAUN? (finished: asli-mummy-video/asli-mummy-kaun.mp4)
-29 seconds. Voices: Mummy and boy only. Title on top almost all the time: ASLI MUMMY KAUN?
+31 seconds. Voices: Mummy and boy only. Title on top almost all the time: ASLI MUMMY KAUN?
 Format: a suspense story that ends on a question everybody can answer (A, B or C). The creator asked for this style on 27 December 2026 and sent https://www.instagram.com/reel/DhPmdRZuTG3/ as an example. Story, jokes, characters and clues are our own.
+
+**The hook (first 2.3 seconds, in front of the story):**
+
+| Time | Picture | Line |
+|---|---|---|
+| 0:00-0:00.7 | The wildest moment first: A pulls his left arm, B his right arm, C both ears. His feet kick in the air. | Boy: "BACHAO!!" |
+| 0:00.7-0:01.7 | All three pull at once, his arms get longer and longer. | A, B, C together: "Main ASLI hoon!!" |
+| 0:01.7-0:02.3 | Rewind, "1 MIN pehle": A flies back into the kitchen, B out of the door, C into the phone. The clock turns backwards. | tape noise |
+
+**The story (times counted from the end of the hook):**
 
 | Time | Picture | Line |
 |---|---|---|
@@ -20,9 +30,9 @@ Format: a suspense story that ends on a question everybody can answer (A, B or C
 | 0:22.5-0:23.2 | Lightning: all three of them, C rises out of the phone like a genie. | Boy screams |
 | 0:23.2-0:26 | Tug of war. A has his left hand, B his right, C both ears. | A, B, C: "Main ASLI hoon!" |
 | 0:26-0:29 | Everything stops, all of them look at us. "3 CLUE chhupe hain". Their eyes light up. | Boy: "Jaldi BATAO! ASLI Mummy KAUN hai?!" |
-| loop | Back to the first frame. | Boy: "MUMMY!" |
+| loop | Back to the very first frame. | Boy: "BACHAO!!" |
 
 Hidden clues: A has no bindi (the family photo shows Mummy with one). B wants to be let in but holds the keys. C says she is at the market, but our clock and our photo hang behind her.
 
-Why it should work: the question is clear in two seconds, every viewer can answer with one letter, and the clues make people watch it a second time.
+Why it should work: the question is clear in the very first picture, every viewer can answer with one letter, and the clues make people watch it a second time.
 Part 2: the light comes back, a fourth Mummy walks out of the bedroom, yawning: "Raat ke 12 baje kisse baat kar raha hai?!" All three others are gone. Then the phone rings: MUMMY.

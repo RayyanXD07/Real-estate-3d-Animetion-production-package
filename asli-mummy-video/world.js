@@ -1,7 +1,7 @@
 // Places and props: the home at night with its kitchen door and front door, the storm outside, the phone with the video call, keys, rolling pin, stars.
 import * as THREE from 'three';import{RoundedBoxGeometry}from'three/addons/geometries/RoundedBoxGeometry.js';
 import{mat,mesh,cap,S,lo,canvasTex}from'./characters.js';
-const PI=Math.PI,{sin,cos,abs,min,max,sqrt}=Math,V=THREE.Vector3,cl=x=>max(0,min(1,x)),lerp=(a,b,t)=>a+(b-a)*t,sm=x=>{x=cl(x);return x*x*(3-2*x)};
+const PI=Math.PI,{sin,cos,abs,min,max,sqrt,floor}=Math,V=THREE.Vector3,cl=x=>max(0,min(1,x)),lerp=(a,b,t)=>a+(b-a)*t,sm=x=>{x=cl(x);return x*x*(3-2*x)};
 let seed=23;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const col=(c,k=1)=>new THREE.Color(c).multiplyScalar(k),basic=(c,k=1,o={})=>new THREE.MeshBasicMaterial({color:col(c,k),...o});
 const rr=(w,h,r)=>{const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-PI/2,0);s.lineTo(x+w,y+h-r);s.absarc(x+w-r,y+h-r,r,0,PI/2);s.lineTo(x+r,y+h);s.absarc(x+r,y+h-r,r,PI/2,PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,PI,PI*1.5);return s};
@@ -18,7 +18,7 @@ const WALL='#5d7cb4',DADO='#3c5290',WOOD='#8a4f26';
 export function makeClock(k=1){const g=new THREE.Group(),f=cyl(1.05,1.05,.22,'#d3202c',[0,0,0],44);f.rotation.x=PI/2;g.add(f,mesh(new THREE.CircleGeometry(.84,44),mat('#fff3d2',{emissive:'#fff3d2',emissiveIntensity:.12}),[0,0,.12]));
   for(let i=0;i<12;i++){const q=mesh(new THREE.BoxGeometry(.07,i%3?.12:.22,.02),mat('#2a1c14'),[sin(i*PI/6)*.68,cos(i*PI/6)*.68,.135]);q.rotation.z=-i*PI/6;g.add(q)}
   const hh=new THREE.Group(),mh=new THREE.Group();hh.position.z=.15;mh.position.z=.17;hh.add(mesh(new THREE.BoxGeometry(.1,.46,.03),mat('#17120f'),[0,.2,0]));mh.add(mesh(new THREE.BoxGeometry(.07,.66,.03),mat('#17120f'),[0,.3,0]));hh.rotation.z=-11.92/12*PI*2;mh.rotation.z=-.92*PI*2;g.add(hh,mh,cyl(.08,.08,.06,'#d3202c',[0,0,.17]));
-  for(const x of[-1,1]){const b=mesh(lo,mat('#d3202c'),[x*.62,1.02,0],[.3,.3,.22]);g.add(b)}g.scale.setScalar(k);return g}
+  for(const x of[-1,1]){const b=mesh(lo,mat('#d3202c'),[x*.62,1.02,0],[.3,.3,.22]);g.add(b)}g.scale.setScalar(k);g.userData.at=(h,m=h)=>{hh.rotation.z=-h/12*PI*2;mh.rotation.z=-(m-floor(m))*PI*2};return g}
 export function makePhoto(map,k=1){const g=new THREE.Group();g.add(rb(2.5,1.9,.16,'#f0b429',[0,0,0],.06),plane(2.12,1.52,new THREE.MeshStandardMaterial({roughness:.8,map}),[0,0,.09]));g.scale.setScalar(k);return g}
 // marigolds and mango leaves over a door
 const ruffle=r=>{const g=new THREE.SphereGeometry(r,36,24),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)/r,y=p.getY(i)/r,z=p.getZ(i)/r,a=Math.atan2(z,x),b=Math.asin(max(-1,min(1,y))),k=.93+.09*abs(sin(a*7+y*5))*cos(b)+.05*abs(sin(b*9));p.setXYZ(i,x*r*k,y*r*k,z*r*k)}g.computeVertexNormals();return g};

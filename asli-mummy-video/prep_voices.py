@@ -5,7 +5,7 @@ name=take@end~a-b,c-d also removes the silent gaps from a to b and from c to d s
 name=take@end^a:1.3 lets the pitch slide up to 1.3 times from second a (after the gaps are gone) to the end.
 Boy lines get the cute pitch, silence is trimmed, everything becomes 44.1 kHz mono."""
 import sys,subprocess,os,tempfile,numpy as np,wave
-src=sys.argv[1];BOY=dict(call=1.10,teen=1.07,dono=1.10,test=1.07,sar=1.10,teeno=1.07,light=1.07,batao=1.10,hb=.97,hc=1.04,s2=.97,s3=1.03)      # how much higher (and faster) the boy lines play: plain resampling keeps them crisp
+src=sys.argv[1];BOY=dict(help=1.07,call=1.10,teen=1.07,dono=1.10,test=1.07,sar=1.10,teeno=1.07,light=1.07,batao=1.10,hb=.97,hc=1.04,s2=.97,s3=1.03)      # how much higher (and faster) the boy lines play: plain resampling keeps them crisp
 def rd(f):
     w=wave.open(f);return np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768.,w.getframerate()
 for a in sys.argv[2:]:

@@ -196,8 +196,9 @@ Channel: https://youtube.com/@survivorsrow
 ## Asli Mummy KAUN? (asli-mummy-video/asli-mummy-kaun.mp4)
 - The creator's wish on 27 December 2026: keep characters, voices and style, change only the content to a suspense story that ends on a question ("questionable style"), like https://www.instagram.com/reel/DhPmdRZuTG3/ (2D cartoon, 42 s: Mom locks the door, Mom knocks, Mom calls, "do you unlock the door or stay?"). Only the format is borrowed.
 - Script, clues and the idea for Part 2: `scripts/asli-mummy.md`. Post text with the solution and ready replies: `asli-mummy-video/post.md`.
-- 29 s, 870 frames, 17 shots, 21 voice lines. The title stays on top the whole time (off only in the split screen, big at the start and at the end).
-- Build, inside `asli-mummy-video/`: `prep_voices.py`, `align.py`, `timing.py`, `music.py`, `mix.py 1.35 --stems`, `master.sh`, `node render.js all <folder> 870`, `./build.sh <folder>`, `node render.js cover`.
+- 31.3 s, 938 frames: an opening of 68 frames (2.27 s), then the story of 29 s (870 frames, 17 shots, 21 voice lines). The title stays on top the whole time (off only in the split screen, big at the start and at the end).
+- Build, inside `asli-mummy-video/`: `prep_voices.py`, `align.py`, `timing.py`, `music.py`, `mix.py 1.35 --stems`, `master.sh`, then the opening: `timing.py opening`, `music.py opening`, `mix.py 1.35 opening --stems` (puts it in front of the finished story: `audio/full.wav`), (`audio/m2.wav`, the second voice behind the leading one, is `s3.wav` played 5% faster: `-af asetrate=46421,aresample=44100`), `node render.js all <folder> 938`, `./build.sh <folder>`, `node render.js cover`.
+- **The opening was added after the creator approved the story ("just improve the hook a little bit, else it's too good").** The first version (29 s, starts calmly with "MUMMY!") is in commit 3462ce6. The new one starts with the wildest picture of the whole video: all three already pull the boy, "BACHAO!!", "Main ASLI hoon!!", then everything runs backwards ("1 MIN pehle") and lands exactly on the old first frame. The story itself is untouched, picture and sound.
 - New parts: three Mummies from one model (`makePerson({mum,genie})`), arms like rubber for the tug of war (`H.to(..., true)`), ears that stretch (`earTo`), eyes that glow (`glow`), genie tail (`makeTail`), storm behind a barred door, a live second scene on the phone (`makeCall`), split screen with three cameras (`BANDS`), dark light (`dark`).
 
 ### What this video taught
@@ -210,3 +211,6 @@ Channel: https://youtube.com/@survivorsrow
 - Two listeners are better than one: a big model that knows Hindi sentences (faster-whisper large-v3) and a strict one that only hears letters (wav2vec2 Hindi). If the strict one does not hear a letter, look closer.
 - The boy at 1.07 instead of 1.10 (`prep_voices.py`) is much easier to understand and still sounds like the same boy. Used here for "teen", "test", "teeno" and "light".
 - Three voices saying the same line are only clear if the last word of all three falls on the same moment (`timing.py` shifts p1 to p3).
+- Even better: one voice leads (.95) and the other two stay behind it (.5). With three equal voices "asli" turned into "aski".
+- A single short shout needs its own moment. "BACHAO" was swallowed as long as the next line started before it had ended, and its soft b needs the music to step aside for a tenth of a second.
+- The very first picture has to be a turning point of the movement (nothing moves for an instant) and gets no motion blur at all. With blur his face was smeared.
