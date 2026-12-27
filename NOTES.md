@@ -167,13 +167,20 @@ Channel: https://youtube.com/@survivorsrow
 | Do Minute | 30s | 13,156 at 15 h | same | 0.59 | face close-up |
 
 - Each video gets one push of about a day, then stops. Roti's last 6,373 views brought 3 likes and no comments.
-- Shorter ones are ahead at the same age. Over 11 uploads, length and views have a rank correlation of -0.88. Topics changed too, so this is a strong hint, not proof.
+- **Corrected at 6:06 PM the same day: length is not the wall.** Phone (29s) reached 32,751 after 27.6 hours and Do Minute (30s) 28,874 after 21.3 hours, both still far above their noon numbers. The long ones get to the same 28K to 34K, only later.
 - The two newest get about three times more likes per view than the two at 34K: keep the voices, characters and jokes.
 - 39 desi family, mom and animation Shorts that passed 100K: median length 22s (16 of them 28s or longer), median 1.1 likes plus comments per 100 views.
 - Ten winter ones among them and on the same channels (184K to 7M views): all 11 to 25 seconds, six from a channel with about 7K subscribers.
 - Real first frames of 12 winners (`i.ytimg.com/vi/<id>/frame0.jpg`): all 12 are wide shots with people and place.
 - Not known from outside: "Stayed to watch" and "Average percentage viewed". Only the creator's YouTube Studio shows them.
 - Topic rule: pick what people are living through this week (now: winter).
+
+### Second look: the format is the wall (27 December 2026, 6 PM India time)
+- Compare videos at the same age, never by the number of the day. Taane had 6,151 views after 3.2 hours. Roti also had about 6K after 3.2 hours and went on to 33.9K. A new video needs about a day.
+- Five videos in a row (literal joke, many different gags, new place every second or two) all head for the same 28K to 34K, whatever the length, hour or topic. The last big jump (3K to 34K) came from a new format, not from more polish.
+- People watch ours but do not react: 1.9 to 7.1 likes plus comments per 1,000 views, against a median of 11 for the 39 hits.
+- Looked at four still frames each of eight hits: five carry one title on top from the first second to the last, four stay in one place almost the whole time, and two are built on **one answer that Mummy gives to everything**: "Mom had an answer to every question, except the last one" (2.2M views, channel with 1.6K subscribers, 19s) and "SAAG!! SAAG!!" (208K, 1.7K subscribers, 18s). Still frames of winners only, so a clue, not proof.
+- New format to test: **one line that comes back every time, then it backfires.** Title on top all the way through.
 
 ### Two more lessons (27 December 2026)
 - The opening is not the only thing to fix: length and the middle of the video matter just as much. (The creator's own YouTube Studio numbers are private, so they are not written in this public repo.)
@@ -183,3 +190,5 @@ Channel: https://youtube.com/@survivorsrow
 - Liked, in this order of work: "Mummy ke TAANE sach" (made), "TEEN tak ginungi!" (Mummy counts EK, DO, DHAAI, the city shakes while he races to clean up, and after TEEN she whispers "Mujhe bhi nahi pata!"), "MEHMAAN aa rahe hain!" (red alert, action-film cleaning, the boy is stuffed into the cupboard, "Sorry, ghar thoda BIKHRA hua hai").
 - Not liked: winter sweater, "Mummy ko SAB mil jaata hai" (cupboard), Mummy against a film villain, "Papa se pooch", "EK number kahan gaya". Reason given: **not funny enough**.
 - So every idea needs a real joke about every two seconds, one situation every desi child knows, and an ending that makes the first line funny again.
+- Pitched on 27 December in the evening, waiting for an answer: **"Aur Chalao PHONE!"** (`scripts/aur-chalao-phone.md`), the first video in the new format. It was sent as a sound sketch: real voices, music and effects over simple cards, so the joke can be judged by ear before any animation. Making one takes about half an hour.
+- A New Year idea (2027 arrives as a guest and gets scolded) was dropped before pitching: slippers off, shrinking and roti are the same beats as the rejected villain idea.
