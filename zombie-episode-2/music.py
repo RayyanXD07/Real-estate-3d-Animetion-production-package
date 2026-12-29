@@ -124,7 +124,7 @@ def story():
     s=C['dmat'];z=C['quiz'];x=wd('dmat',2);E=ED('dmat');N('hum',95,s,z-s,[24,36],106);heart(s,z,.5,108);theme(s+.25,x-.1,-12,60);hold(s,x,[85,86],44,100);deep(x,24,124,.7);climb(x+.1,z,58,72,70,116);N('choir',52,x,z-x-.03,[60,61,67],90)
     shriek(max(E,z-.22),max(.12,z-max(E,z-.22)-.02),80,112)
     # 23 the question: a clock, her neck, and the phone again: straight into the beginning
-    s=C['quiz'];z=DUR;clock(s,z,112);N('hum',95,s,z-s,[24,36],106);braam(s+.02,.3,24,116);climb(s+.1,s+.75,40,58,84,112);deep(s+.75,24,122,.4);shriek(s+.75,.3,79,112);heart(s,z,.25,108);n=int(round((z-(s+.875))/.125));ring(z-n*.125,z,-n%8,110);climb(z-.5,z-.01,62,84,70,122,.03125)
+    s=C['quiz'];z=DUR;clock(s,z,112);N('hum',95,s,z-s,[24,36],106);braam(s+.02,.3,24,116);climb(s+.1,s+.75,40,58,84,112);deep(s+.75,24,122,.4);shriek(s+.75,.3,79,112);heart(s,z,.25,108);n=5;ring(z-n*.125,z,-n%8,110);climb(z-.5,z-.01,62,84,70,122,.03125)
 story()
 
 # ---------- play it

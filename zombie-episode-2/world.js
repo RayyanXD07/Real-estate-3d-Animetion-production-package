@@ -161,9 +161,9 @@ export function makeShade(){const[c,t]=canvasTex(512,640),m=plane(1,1,new THREE.
     c.restore();t.needsUpdate=true}};X.to(0);return X}
 
 // ---------- her foot with the anklet: chhan... chhan...
-export function makeFoot(){const g=new THREE.Group(),s=mat('#a3c06f',{roughness:.8}),n=mat('#2b2a1c',{roughness:.5}),au=mat('#f2c14a',{metalness:.55,roughness:.28}),B=[];g.add(cap(.2,1.2,s,[0,.98,-.2]),mesh(lo,s,[0,.2,.12],[.27,.2,.6]));for(let i=0;i<5;i++){const x=-.22+i*.105,z=.68-.05*abs(i-1.2),r=i?.075:.1;g.add(cap(r,.12,s,[x,.12,z],[PI/2,0,0]),mesh(lo,n,[x,.16,z+.14],[r*.72,.035,.08]))}
+export function makeFoot(){const g=new THREE.Group(),s=mat('#a3c06f',{roughness:.8}),n=mat('#2b2a1c',{roughness:.5}),au=mat('#f2c14a',{metalness:.55,roughness:.28}),B=[],leg=cap(.2,1.2,s,[0,.98,-.2]);g.add(leg,mesh(lo,s,[0,.2,.12],[.27,.2,.6]));for(let i=0;i<5;i++){const x=-.22+i*.105,z=.68-.05*abs(i-1.2),r=i?.075:.1;g.add(cap(r,.12,s,[x,.12,z],[PI/2,0,0]),mesh(lo,n,[x,.16,z+.14],[r*.72,.035,.08]))}
   const a=new THREE.Group();a.position.set(0,.56,-.2);a.rotation.x=.12;g.add(a);for(const y of[0,.09])a.add((()=>{const m=mesh(new THREE.TorusGeometry(.25,.035,10,40),au);m.rotation.x=PI/2;m.position.y=y;return m})());for(let i=0;i<14;i++){const q=i/14*2*PI,p=new THREE.Group();p.position.set(.265*cos(q),-.02,.265*sin(q));p.add(mesh(lo,au,[0,-.07,0],[.058,.07,.058]));a.add(p);B.push(p)}
-  return{g,to:k=>B.forEach((p,i)=>{p.rotation.set(.7*k*sin(i*2.1+k*30),0,.7*k*cos(i*1.7+k*26))})}}
+  return{g,leg,an:a,to:k=>B.forEach((p,i)=>{p.rotation.set(.7*k*sin(i*2.1+k*30),0,.7*k*cos(i*1.7+k*26))})}}
 
 // ---------- the staircase outside: old yellow walls with a green stripe, a bulb, stairs up, the closed door with a name plate
 export function makeStairs(){const g=new THREE.Group(),X={g},up_=mat('#c9a869',{roughness:.95}),dn=mat('#3f7a6b',{roughness:.9}),wt=mat('#d8cdb4',{roughness:.75}),wd=mat('#7d4522',{roughness:.65}),Z0=17.36;

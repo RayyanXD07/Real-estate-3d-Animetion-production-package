@@ -216,7 +216,7 @@ def story():
     [fx(tapclaw(1700+200*i),wd('dmat',1)+.1+.1*i,.26,.4) for i in range(4)];fx(shiver(.4,1900),s+.62,.2,.3)
     # 23 her neck, all the way round. And the phone rings again
     s=C['quiz'];z=DUR;[fx(crack(),s+.1+.045*i,.75,-.35) for i in range(15)];fx(creak(.7,40,130),s+.08,.42,-.35);fx(fade(lp(z_(17,.8,1.3),1700),.2,.1),s+.1,.4,-.35);fx(thud(44,.8,.4),s+.76,.75);fx(tapclaw(900),s+.07,.32,-.4);fx(tapclaw(760),s+.31,.32,.4)
-    n=int(round((z-(s+.875))/.125));fx(ringer(n*.125,-n%8),z-n*.125,.42,.15);fx(buzz(n*.125),z-n*.125,.28,.15)
+    n=5;fx(ringer(n*.125,-n%8),z-n*.125,.42,.15);fx(buzz(n*.125),z-n*.125,.28,.15)
 steps=lambda a,z,d:[a+i*d for i in range(int((z-a)/d+1e-6)+1) if a+i*d<z-1e-3]
 story()
 # soft air on the steps of the camera

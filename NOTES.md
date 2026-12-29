@@ -302,7 +302,7 @@ Views and likes from the public feed, comments include the channel's own replies
 
 **New rule of the series:** the zombies repeat the voices they HEAR. That is how a zombie can sound like Mummy (and look like her).
 
-**Episode 2 (zombie-episode-2.mp4, 34.5 s, 1035 pictures):**
+**Episode 2 (zombie-episode-2.mp4, 35 s, 1050 pictures):**
 - 0.0 His phone rings: "MUMMY calling". Behind him stands Mummy, eyes closed, smiling. "Mummy ka CALL?! Toh PHIR yeh KAUN hai?!" Her shadow on the wall slowly gets long ears.
 - 2.75 The phone, in Mummy's voice: "Beta! Jo tumhare SAATH hai... woh MAIN NAHI hoon!" On NAHI her eyes open: blind.
 - 6.0 A green claw on his shoulder, sweetly: "Kya hua, beta?"
@@ -315,13 +315,13 @@ Views and likes from the public feed, comments include the channel's own replies
 - 25.5 The door opens, the real Mummy pulls him out, the claws miss him, SLAM.
 - 26.75 A hug: "Main AA GAYI, beta!" On the wall behind her the shadow has long ears (the clue for the second viewing).
 - 29.0 The phone rings again: "MUMMY calling". "Beta! DARWAZA mat kholna!" Ears and claws come out, her head turns all the way round.
-- 33.0 Buttons A. BHAAG JAO / B. CHUP RAHO. The phone rings, and the last picture runs straight into the first one (loop).
+- 33.0 Buttons A. BHAAG JAO / B. CHUP RAHO, two seconds, so there is time to read and to vote. The phone rings, and the last picture runs straight into the first one (loop).
 
 It fits both answers to the question of Episode 1, so no voter is told that they were wrong.
 
 **Open for Episode 3 (the comments decide, promised in the pinned comment):** A = he runs down the stairs, B = he stays silent. And where is the real Mummy who calls?
 
-**Build order** (inside `zombie-episode-2/`): the finished lines are in `audio/`. `python3 align.py`, `python3 timing.py`, `python3 music.py`, `python3 mix.py 1.35 --stems`, `./master.sh`. Picture: `node render.js all frames 1035`, `python3 glitch_test.py frames`, `./build.sh frames zombie-episode-2.mp4`, cover: `node render.js cover`.
+**Build order** (inside `zombie-episode-2/`): the finished lines are in `audio/`. `python3 align.py`, `python3 timing.py`, `python3 music.py`, `python3 mix.py 1.35 --stems`, `./master.sh`. Picture: `node render.js all frames 1050`, `python3 glitch_test.py frames`, `CRF=18.7 ./build.sh frames zombie-episode-2.mp4`, cover: `node render.js cover`.
 
 **Ready to use again:** `phoneAt()` + `callEar()` (the phone rings, talks, goes dark), `shadow()` / `makeShade()` (a shadow whose ears grow), `makeStairs()` (landing outside the flat), `makeFoot()` (anklet foot), `CL()` claws, `huddle()` (hug with ears, claws and a head that turns round), `room.doorTo()` with a door that really opens, sounds: ring tone in the key of the music, line noise, ghungroo, bolt, claws, breath.
 
@@ -333,6 +333,8 @@ It fits both answers to the question of Episode 1, so no voter is told that they
 - A real door needs a wall with a notch, not a wall with a hole that touches the border.
 - The monster's second, deeper voice under "MIL GAYE!" ate the g. Keep it below 900 Hz and 10 dB softer.
 - The strict letter test cannot hear "woh" well through the phone filter, Whisper can. The voice alone is perfect.
+- In a scene with two faces, both must be complete in the picture first, then the camera may go in. Look at every scene as a still: a half face is the first thing people see.
+- A lifted leg sticks out through a stiff skirt. Shorten the leg while the foot is up, and hide the anklet until the foot is down.
 
 ## Why do the videos stop at 31 to 34 thousand views? (public numbers, 29 December 2026)
 - Six videos in a row stopped between 31 and 34 thousand, whatever the topic was. So it is not the topic: YouTube shows every video to a first group of that size, and the reaction is not strong enough for the next, bigger group. (No official number exists for this, it is what our own row of videos shows.)

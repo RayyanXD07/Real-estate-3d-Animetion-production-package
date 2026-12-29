@@ -38,7 +38,7 @@ C['drop']=C['near']+1.25;C['tip']=C['drop']+.5;C['mil']=C['tip']+.75;L['milg']=C
 # somebody is at the door
 C['snap']=C['bang']+.75;L['bahar']=C['snap']+.12;C['listen']=up(end('bahar')+.05);C['bolt']=C['listen']+1.25;C['look']=C['bolt']+1.25;C['out']=C['look']+.75
 # saved. Really?
-C['hug']=C['out']+1.25;L['aagayi']=C['hug']+.3;C['again']=up(end('aagayi')+.3);C['dmat']=C['again']+1.0;L['dmat']=C['dmat']+.1;C['quiz']=up(end('dmat')+.05);dur=C['quiz']+1.5
+C['hug']=C['out']+1.25;L['aagayi']=C['hug']+.3;C['again']=up(end('aagayi')+.3);C['dmat']=C['again']+1.0;L['dmat']=C['dmat']+.1;C['quiz']=up(end('dmat')+.05);dur=C['quiz']+2.0
 caps=[]
 for n,c in T.items():
     s=[L[n]+x for x in W[n]];assert len(s)==len(c),(n,len(s),len(c))
