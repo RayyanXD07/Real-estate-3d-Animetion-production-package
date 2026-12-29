@@ -37,3 +37,11 @@ asli-mummy-video/audio/_*.wav
 asli-mummy-video/*.json
 !asli-mummy-video/package.json
 asli-mummy-video/reel-cover.png
+# built again by the scripts in leher-video
+leher-video/audio/music.wav
+leher-video/audio/mix.wav
+leher-video/audio/final.wav
+leher-video/audio/_*.wav
+leher-video/*.json
+!leher-video/package.json
+leher-video/reel-cover.png

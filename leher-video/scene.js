@@ -1,0 +1,11 @@
+import * as THREE from 'three';import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';
+import{makePerson}from'./characters.js';import{makeSky,makeSand,makeSea,makeWave,makeBig,makePalm,makeCrab,makeProps}from'./world.js';import{direct}from'./direct.js';
+const T=await(await fetch('audio/timing.json')).json(),lip=await(await fetch('audio/lip.json')).json();
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});r.setSize(1080,1920,false);
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.8;r.localClippingEnabled=true;
+const sc=new THREE.Scene();const pm=new THREE.PMREMGenerator(r),env=pm.fromScene(new RoomEnvironment(),.04).texture;sc.environment=env;sc.environmentIntensity=.3;
+const key=new THREE.DirectionalLight('#fff0dc',2);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-15,right:15,top:16,bottom:-12,near:1,far:80});key.shadow.bias=-.0004;key.shadow.normalBias=.035;key.shadow.radius=5;sc.add(key,key.target);
+const hemi=new THREE.HemisphereLight('#ffd9c8','#c98f5a',.6),rim=new THREE.DirectionalLight('#ff9a50',2.2),aqua=new THREE.PointLight('#6ff0ff',0,60,1.4);sc.add(hemi,rim,rim.target,aqua);
+const boy=makePerson(),mum=makePerson({mum:true}),big=makeBig(),wave=makeWave(),sky=makeSky(),sand=makeSand(),sea=makeSea(),props=makeProps(),palms=[1.05,.9,1.15,.85,1].map(k=>makePalm(k)),crabs=[0,1,2].map(k=>makeCrab(k));
+for(const p of[sky,sand,sea,wave,big,boy,mum,props,...palms,...crabs])sc.add(p.g);
+await direct({r,sc,key,hemi,rim,aqua,T,lip,boy,mum,big,wave,sky,sand,sea,props,palms,crabs});

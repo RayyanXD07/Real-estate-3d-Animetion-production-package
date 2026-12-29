@@ -239,6 +239,7 @@ Views and likes from the public feed, comments include the channel's own replies
 
 ## 29 December 2026: beach video stopped, new ideas
 - The creator asked for Mummy and the boy at the beach with a giant wave behind them. Halfway through (voices, sound and all shots roughly done) the creator stopped it: "didn't like it". Do not bring it back.
+- The unfinished source is in `leher-video/` (no finished video). Kept only for parts that can be used again: giant wave with a face and arms of water, beach at sunset, crabs with signs, palm that runs away, Mummy sitting in a beach chair.
 - Next time: show a 5-second hook first and wait for the OK before building the whole video.
 - Pitched instead, waiting for the creator's pick (same Mummy, boy and voices, suspense with a question at the end):
   1. **ASLI BETA KAUN?!** (Asli Mummy Part 2): "Mere BED ke NEECHE koi hai!" Under the bed is the same boy: "Mere BED ke UPAR koi hai!" Mummy tests both with homework and lauki, then prefers the fake one.
