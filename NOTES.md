@@ -251,25 +251,47 @@ Views and likes from the public feed, comments include the channel's own replies
 
 **The rule of the series, clear even without sound or Hindi:** the zombies are BLIND (milky, glowing eyes) and have huge ears. They only HEAR. So every sound is dangerous.
 
-**Hook (zombie-hook.mp4, 9.25 s, sent to the creator for an OK before the full episode is built):**
+**Hook (9.25 s, the creator said "pretty good"):**
 1. Mummy looks out of the window, whips round, finger on the lips: "Beta! AWAAZ mat karna!"
 2. The camera flies out over a street full of zombies: "Woh SUN LENGE!"
-3. Behind Mummy: a hand, another hand, a zombie's head. She notices nothing.
+3. Behind Mummy: a hand on the glass, another hand, a zombie's head. She notices nothing.
 4. The boy sees it, but must not make a sound. Both hands on his mouth, then he points.
-5. Mummy, sweetly: "Kya hua, beta?" The zombie breathes on her neck.
+5. Mummy, sweetly: "Kya hua, beta?" The zombie breathes on the glass right behind her neck.
 6. He cannot hold it any longer: "Mummy! PEECHE!!"
 7. Rings of sound run down the street, all ears go up, all heads turn.
 8. They come running, one bites the camera, black.
 
-**Plan for the full Episode 1 (about 30 s, only after the OK):** the hook, then the zombie hangs in the window right next to Mummy and cannot see her. The boy gets HICCUPS from fear, every "HIC!" turns all heads. Mummy throws her chappal, it hits a car far away, the alarm pulls the whole crowd there. Silence. KNOCK KNOCK. Boy: "Zombie KNOCK nahi karte, Mummy..." Outside, in Mummy's own voice: "Beta... DARWAZA kholo!" Question: A. KHOLO or B. MAT kholo. The comments decide Episode 2.
+**What the creator changed after the hook:** the window must have real GLASS (they called it "mirror", they mean window glass), and TORN CURTAINS at the very sides. Both are in `world.js` now: panes with shine, a mirror image of the room, one broken corner, cracks that grow.
+
+**Episode 1 (zombie-episode-1.mp4, 32 s, 960 pictures):**
+- 9.25 The crowd slams into the glass. The glass holds, first cracks.
+- 10.25 Mummy waves a hand right in front of their eyes: "Yeh DEKH nahi sakte! Sirf SUNTE hain!"
+- 12.75 The boy, from fear: "HIC!" All heads turn, more cracks.
+- 14.25 "Saans ROKO!" His cheeks puff up, his face turns red... "HIC!!" The glass is about to break.
+- 17.0 Heroic drums, glasses drop onto her nose: "Ab CHAPPAL bolegi!" It flies out through the broken corner, over the whole crowd, onto a far-away taxi. The alarm pulls every zombie there.
+- 21.75 Both breathe out. Then: KNOCK, KNOCK, KNOCK.
+- 23.75 The boy: "Mummy! Zombie KNOCK nahi karte!" Two feet behind the door. Her own chappal slides back in.
+- 27.5 From outside, in Mummy's voice: "Beta! DARWAZA kholo!" But Mummy stands next to him, both hands on her mouth.
+- 29.5 The boy asks the viewer: "KHOLUN ya NAHI?" Buttons A. KHOLO / B. MAT KHOLO. Behind him Mummy's ears pop into long green ZOMBIE EARS, and she smiles.
+
+**Open for Episode 2 (the comments decide, promised in the pinned comment):** which Mummy is real? The one outside brought the chappal back, the one inside has the ears. Start with the answer that got more comments.
 
 **Build order** (inside `zombie-video/`):
-1. Voices: `python3 prep_voices.py <raw takes> 'awaaz=awaaz2:6@0-2.02~.56-.80' 'sunle=5@1.37-2.42' 'kya=kyahua:1@0-1.05' 'peeche=1@.80-2.27~1.42-1.57' 'mmf=peeche:4@.27-1.02'` (finished lines are in `audio/`), `python3 align.py`, `python3 timing.py`.
+1. Voices: `python3 prep_voices.py <raw takes> 'awaaz=awaaz2:6@0-2.02~.56-.80' 'sunle=5@1.37-2.42' 'kya=kyahua:1@0-1.05' 'peeche=1@.80-2.27~1.42-1.57' 'mmf=peeche:4@.27-1.02' 'dekh=dekh:2@.16-2.48' 'hic=hicc:1@1.02-1.45^1.3,1.3' 'saans=saans:2@0-.97' 'hik=hicc:1@1.02-1.45^1.15,1.9' 'chap=chape:4@0-1.72' 'knock=knock:0@.08-2.86~.74-1.14' 'bahar=bahar:0@.10-1.94' 'khol=kholb:0@1.05-2.40'`, then `python3 vowel.py audio/khol.wav audio/khol.wav` (once). The finished lines are in `audio/`. Then `python3 align.py`, `python3 timing.py`.
 2. Sound: `python3 music.py`, `python3 mix.py 1.35 --stems`, `./master.sh`.
-3. Picture: `node render.js all frames 278`, `python3 glitch_test.py frames`, `./build.sh frames`.
+3. Picture: `node render.js all frames 960`, `python3 glitch_test.py frames`, `./build.sh frames zombie-episode-1.mp4`. Cover: `node render.js cover`.
+4. Fast test pictures: `FAST=1 W=3 node render.js 278,282,286 test`, then `./sheet.sh test test.jpg 7`.
+
+**Ready to use again in the next episodes:** `wall()` zombies at the glass, `pushing()` crowd behind them, `far()` crowd in a ring around the taxi, `rear()` shots towards the door, `sound()` rings, `slipper()` and `flight()` for the chappal, `zEars()` for the ears, `aim()` puts a hand exactly where it should point, and the door with planks, handle, feet and light under it.
 
 **Learned here:**
 - "PEECHE!!" was lost under the drum hit and in too much echo. Fix: another take, almost no echo, only a deep drum under the word. The strict sound test hears all words, alone and in the mix.
 - Zombie sounds made on the computer sounded like a synthesizer, a crowd of growls alone like an engine. Now real public-domain groans are used (`audio/zombies/SOURCE.md`), two of three voices in a crowd moan like people.
 - Sparks right in front of the lens look like flying blades: `street.clearLens()` hides them.
 - Scared, not angry: eyebrows below the hair line, inner ends up (`brow:-.5, browY:.3`). A pointing hand must be big and seen from the side (`pointL`).
+- A crowd running to one point piles up in a line and hides that point. `horde.to(..., {ring: 7.6})` spreads it in a circle around the taxi, and the camera looks down from above.
+- A hand that waves next to Mummy's face disappears behind her hair. It has to be clearly to the side, or higher than the hair.
+- Mummy must never turn her back to the camera for a gag: turn her to the side at most, so her face stays visible.
+- A boy's "KHOLUN" sounded like "kholo". No take was clean enough, moving one resonance of the vowel fixed it (`vowel.py`). Also: no orchestra hit on the first beat of a word.
+- The mirror image and the shadows are drawn once per picture, not once per blur step. Same look, much faster.
+- One voice recorder, or one listening test, at a time. Three big programs together ran out of memory.

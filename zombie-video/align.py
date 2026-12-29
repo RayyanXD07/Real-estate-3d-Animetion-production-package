@@ -8,8 +8,8 @@ D=(glob.glob(os.path.expanduser("~/.cache/huggingface/hub/models--Harveenchadha-
 tk=Wav2Vec2CTCTokenizer.from_pretrained(D);fe=Wav2Vec2FeatureExtractor.from_pretrained(D);m=Wav2Vec2ForCTC.from_pretrained(D).eval()
 import unicodedata as U
 RAW=os.environ.get("RAW")                          # RAW=folder: look at raw takes (name_12) and also print where the last word stops
-T=dict(awaaz="बेटा आवाज मत करना",sunle="वो सुन लेंगे",kya="क्या हुआ बेटा",peeche="मम्मी पीछे")
-if RAW:T.update(awaaz="आवाज मत करना",awaaz2="बेटा आवाज मत करना",sunle="आवाज मत करना वो सुन लेंगे",kyahua="क्या हुआ बेटा",peeche2="मम्मी पीछे देखो",peeche3="मम्मी आपके पीछे")
+T=dict(awaaz="बेटा आवाज मत करना",sunle="वो सुन लेंगे",kya="क्या हुआ बेटा",peeche="मम्मी पीछे",dekh="ये देख नहीं सकते सिर्फ सुनते हैं",saans="सांस रोको",chap="अब चप्पल बोलेगी",knock="मम्मी जॉम्बी नॉक नहीं करते",bahar="बेटा दरवाजा खोलो",khol="खोलूँ या नहीं")
+if RAW:T.update(chape="अब चप्पल बोलेगी",chapc="अब बोलेगी मेरी चप्पल",chapd="मेरी चप्पल बोलेगी",knockg="मम्मी जॉम्बी नॉक नहीं करते",knockh="मम्मी जॉम्बी नॉक नहीं करते",awaaz="आवाज मत करना",awaaz2="बेटा आवाज मत करना",sunle="आवाज मत करना वो सुन लेंगे",kyahua="क्या हुआ बेटा",peeche2="मम्मी पीछे देखो",peeche3="मम्मी आपके पीछे",saansb="सांस रोको सांस रोको",saansc="बेटा सांस रोको",chapb="अब मेरी चप्पल बोलेगी",knockb="मम्मी जॉम्बी नॉक नहीं करते",knockc="मम्मी जॉम्बी तो नॉक नहीं करते",knockd="जॉम्बी नॉक नहीं करते मम्मी",knocke="मम्मी वो नॉक नहीं करते",knock2="जॉम्बी तो नॉक नहीं करते मम्मी",kholu="दरवाजा खोलूँ या नहीं",kholb="मम्मी खोलूँ या नहीं",kholc="खोलूँ या नहीं",matkh="मत खोलना")
 T={k:U.normalize("NFC",v) for k,v in T.items()}
 O=json.load(open("audio/starts.json")) if os.path.exists("audio/starts.json") else {}
 for take in sys.argv[1:] or T:

@@ -66,13 +66,16 @@ function makeHead({skin,mum}){
       const hb=min(1,big);e.h1.scale.set(.048*hb,.057*hb,.018);e.h2.scale.set(.02*hb,.026*hb,.012);e.h1.position.set(ix+.055*hb,iy+.095*hb,z(ix+.055,iy+.095)+.04);e.h2.position.set(ix-.05*hb,iy-.09*hb,z(ix-.05,iy-.09)+.04);
       e.lid.rotation.x=lerp(-1.3,1.45,l);e.h1.visible=l<.42;e.h2.visible=l<.75;
       const bx=e.sd*.385,by=.54+browY*.09;e.br.position.set(bx,by,surfZ(bx,by)+.05);e.br.rotation.set(-.4,e.sd*.35,e.sd*brow)}};
+  // puffed cheeks and a red face
+  const pc=[-1,1].map(x=>{const c=mesh(lo,sk,[x*.6,-.4,.52]);g.add(c);return c}),SK=[];X.puff=k=>pc.forEach((c,i)=>{c.visible=k>.02;c.scale.setScalar(.001+.46*k);c.position.set((i?1:-1)*(.56+.16*k),-.4,.5+.08*k)});X.puff(0);
+  g.traverse(o=>{if(o.material&&o.material.color&&o.material.color.getHexString()===new THREE.Color(skin).getHexString()&&!SK.includes(o.material))SK.push(o.material)});const c0=new THREE.Color(skin),c1=new THREE.Color('#f0533c');X.flush=k=>SK.forEach(m=>m.color.copy(c0).lerp(c1,k));
   X.face({});g.userData=X;return g}
 
 const limb=(m,a,b)=>{m.position.copy(a).lerp(b,.5);m.quaternion.setFromUnitVectors(new V(0,1,0),b.clone().sub(a).normalize())};
 export function hand(skin,sd){const g=new THREE.Group(),m=mat(skin);g.add(mesh(S,m,[0,0,0],[.17,.09,.19]));
   const fs=[0,1,2,3].map(i=>{const p=new THREE.Group();p.position.set(-.115+i*.077,0,.14);const f=mesh(new THREE.CapsuleGeometry(.048,.15,6,12),m,[0,0,.09]);f.rotation.x=PI/2;p.add(f);g.add(p);return p});
   const t=mesh(new THREE.CapsuleGeometry(.05,.12,6,12),m,[.19,0,.07]);t.rotation.set(1.2,0,-.7);g.add(t);g.scale.x=sd;
-  g.userData.pose=(curl=.15,point=curl,mid=curl,fold=0)=>{t.position.set(lerp(.19,.05,fold),-.13*fold,lerp(.07,.13,fold));t.rotation.set(1.2*(1-fold),0,lerp(-.7,1.45,fold));fs.forEach((p,i)=>{p.rotation.x=(i===3?point:i===2?mid:curl)*1.9;p.rotation.y=i>1&&mid<curl-.3?(i===3?.2:-.12):0})};g.userData.pose();return g}
+  g.userData.f=fs;g.userData.pose=(curl=.15,point=curl,mid=curl,fold=0,splay=0)=>{t.position.set(lerp(.19,.05,fold),-.13*fold,lerp(.07,.13,fold));t.rotation.set(1.2*(1-fold),0,lerp(-.7,1.45,fold));fs.forEach((p,i)=>{p.rotation.x=(i===3?point:i===2?mid:curl)*1.9;p.rotation.y=splay?(i-1.5)*.3*splay:i>1&&mid<curl-.3?(i===3?.2:-.12):0})};g.userData.pose();return g}
 export function chappal(){const g=new THREE.Group();g.add(mesh(S,mat('#f3f0e6'),[0,0,.02],[.21,.045,.42]),mesh(S,mat('#1f6fd0'),[0,-.04,.02],[.215,.04,.425]));for(const x of[-1,1])g.add(cap(.03,.26,mat('#1f6fd0'),[x*.09,.1,.14],[1.0,0,x*.55]));return g}
 
 export function limbs(g,sd,{L,r,root,m,end,pole0}){
