@@ -45,3 +45,11 @@ leher-video/audio/_*.wav
 leher-video/*.json
 !leher-video/package.json
 leher-video/reel-cover.png
+# built again by the scripts in zombie-video
+zombie-video/audio/music.wav
+zombie-video/audio/mix.wav
+zombie-video/audio/final.wav
+zombie-video/audio/_*.wav
+zombie-video/*.json
+!zombie-video/package.json
+zombie-video/reel-cover.png

@@ -245,3 +245,31 @@ Views and likes from the public feed, comments include the channel's own replies
   1. **ASLI BETA KAUN?!** (Asli Mummy Part 2): "Mere BED ke NEECHE koi hai!" Under the bed is the same boy: "Mere BED ke UPAR koi hai!" Mummy tests both with homework and lauki, then prefers the fake one.
   2. **MUMMY itni SWEET kyun hai?!**: pizza, no school, free phone. The nicer she is, the scarier it gets. Reason: guests are sitting behind him.
   3. **SHEESHE mein KAUN hai?!**: in the mirror Mummy stands behind him, but when he turns round nobody is there.
+
+## Zombie Apocalypse, a series (zombie-video/), started 29 December 2026
+**Why:** the creator says everyday, relatable content is stuck at 30K. So now something unusual: a zombie apocalypse with the same Mummy and boy, same voices, same moving camera. None of the three ideas above was picked. No everyday jokes in this series (a pressure-cooker joke was already dropped for that reason).
+
+**The rule of the series, clear even without sound or Hindi:** the zombies are BLIND (milky, glowing eyes) and have huge ears. They only HEAR. So every sound is dangerous.
+
+**Hook (zombie-hook.mp4, 9.25 s, sent to the creator for an OK before the full episode is built):**
+1. Mummy looks out of the window, whips round, finger on the lips: "Beta! AWAAZ mat karna!"
+2. The camera flies out over a street full of zombies: "Woh SUN LENGE!"
+3. Behind Mummy: a hand, another hand, a zombie's head. She notices nothing.
+4. The boy sees it, but must not make a sound. Both hands on his mouth, then he points.
+5. Mummy, sweetly: "Kya hua, beta?" The zombie breathes on her neck.
+6. He cannot hold it any longer: "Mummy! PEECHE!!"
+7. Rings of sound run down the street, all ears go up, all heads turn.
+8. They come running, one bites the camera, black.
+
+**Plan for the full Episode 1 (about 30 s, only after the OK):** the hook, then the zombie hangs in the window right next to Mummy and cannot see her. The boy gets HICCUPS from fear, every "HIC!" turns all heads. Mummy throws her chappal, it hits a car far away, the alarm pulls the whole crowd there. Silence. KNOCK KNOCK. Boy: "Zombie KNOCK nahi karte, Mummy..." Outside, in Mummy's own voice: "Beta... DARWAZA kholo!" Question: A. KHOLO or B. MAT kholo. The comments decide Episode 2.
+
+**Build order** (inside `zombie-video/`):
+1. Voices: `python3 prep_voices.py <raw takes> 'awaaz=awaaz2:6@0-2.02~.56-.80' 'sunle=5@1.37-2.42' 'kya=kyahua:1@0-1.05' 'peeche=1@.80-2.27~1.42-1.57' 'mmf=peeche:4@.27-1.02'` (finished lines are in `audio/`), `python3 align.py`, `python3 timing.py`.
+2. Sound: `python3 music.py`, `python3 mix.py 1.35 --stems`, `./master.sh`.
+3. Picture: `node render.js all frames 278`, `python3 glitch_test.py frames`, `./build.sh frames`.
+
+**Learned here:**
+- "PEECHE!!" was lost under the drum hit and in too much echo. Fix: another take, almost no echo, only a deep drum under the word. The strict sound test hears all words, alone and in the mix.
+- Zombie sounds made on the computer sounded like a synthesizer, a crowd of growls alone like an engine. Now real public-domain groans are used (`audio/zombies/SOURCE.md`), two of three voices in a crowd moan like people.
+- Sparks right in front of the lens look like flying blades: `street.clearLens()` hides them.
+- Scared, not angry: eyebrows below the hair line, inner ends up (`brow:-.5, browY:.3`). A pointing hand must be big and seen from the side (`pointL`).
