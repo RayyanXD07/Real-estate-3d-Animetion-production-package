@@ -1,5 +1,5 @@
 import * as THREE from 'three';import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';
-import{makePerson}from'./characters.js';import{makeZombie,makeHorde}from'./zombie.js';import{makeRoom,makeStreet,makeRings}from'./world.js';import{direct}from'./direct.js';
+import{makePerson}from'./characters.js';import{makeZombie,makeHorde}from'./zombie.js';import{makeRoom,makeStreet,makeRings}from'./world.js';import{makeArmy,makeFront,makeBurst,makeClimb,makeRoof,makeHeli}from'./apocalypse.js';import{direct}from'./direct.js';
 const T=await(await fetch('audio/timing.json')).json(),lip=await(await fetch('audio/lip.json')).json();
 const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});r.setSize(1080,1920,false);
 r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.8;
@@ -7,5 +7,5 @@ const sc=new THREE.Scene();sc.background=new THREE.Color('#1b1036');sc.fog=new T
 const key=new THREE.DirectionalLight('#fff0dc',2);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-12,right:12,top:13,bottom:-10,near:1,far:60});key.shadow.bias=-.0004;key.shadow.normalBias=.035;key.shadow.radius=5;sc.add(key,key.target);
 const hemi=new THREE.HemisphereLight('#a9b6ff','#7a4a40',.6),rim=new THREE.DirectionalLight('#ff8a3a',2.2),glow=new THREE.PointLight('#ff8436',0,22,1.8),lamp=new THREE.PointLight('#ffb25a',0,16,1.8);sc.add(hemi,rim,rim.target,glow,lamp);
 const boy=makePerson(),mum=makePerson({mum:true}),real=makePerson({mum:true}),hero=makeZombie({lungi:true}),Z=[makeZombie({top:'#c04a3c',hair:'mess',sleeve:true}),makeZombie({top:'#b58a4a',hair:'cap',sleeve:true,low:'#6e5230',skin:'#93b06a'}),makeZombie({top:'#7d4fa3',hair:'long',sleeve:true,low:'#5c3a7c',skin:'#b0c97e'}),makeZombie({top:'#4b86bd',hair:'mess',sleeve:true,low:'#33405c',skin:'#8fae72'})];
-const room=makeRoom(),street=makeStreet(),horde=makeHorde(),rings=makeRings();for(const p of[room,street,horde,rings,boy,mum,real,hero,...Z])sc.add(p.g);
-await direct({r,sc,key,hemi,rim,glow,lamp,T,lip,boy,mum,real,hero,Z,room,street,horde,rings});
+const room=makeRoom(),street=makeStreet(),horde=makeHorde(),rings=makeRings();const more=[...Array(5)].map(()=>makePerson({mum:true})),army=makeArmy(),front=makeFront(),burst=makeBurst(),climb=makeClimb(),roof=makeRoof(),heli=makeHeli();for(const p of[room,street,horde,rings,boy,mum,real,hero,...Z,...more,army,front,burst,climb,roof,heli])sc.add(p.g);
+await direct({r,sc,key,hemi,rim,glow,lamp,T,lip,boy,mum,real,hero,Z,room,street,horde,rings,more,army,front,burst,climb,roof,heli});

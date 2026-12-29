@@ -11,7 +11,7 @@ export const surfZ=(x,y,k=1)=>R[2]*k*sqrt(max(0,1-(x/(R[0]*k))**2-(y/(R[1]*k))**
 export function patch(x0,x1,y0,y1,tex,k){const g=new THREE.PlaneGeometry(1,1,28,28),p=g.attributes.position;
   for(let i=0;i<p.count;i++){const x=lerp(x0,x1,p.getX(i)+.5),y=lerp(y0,y1,p.getY(i)+.5);p.setXYZ(i,x,y,surfZ(x,y,k))}
   g.computeVertexNormals();return new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:tex,transparent:true,roughness:.7,depthWrite:false}))}
-function drawMouth(c,{open=0,wide=1,smile=0,teeth=1,fang=0}){
+export function drawMouth(c,{open=0,wide=1,smile=0,teeth=1,fang=0}){
   const N=512;c.clearRect(0,0,N,N);const cx=N/2,W=lerp(112,140,min(1,open*1.6))*wide,H=open*158,s=smile*42;c.lineCap='round';
   if(H<12){c.strokeStyle='#2c0c0c';c.lineWidth=15;c.beginPath();c.moveTo(cx-W*.85,190-s*.6);c.quadraticCurveTo(cx,190+s*1.3,cx+W*.85,190-s*.6);c.stroke();return}
   const y=118+H,path=()=>{c.beginPath();c.moveTo(cx-W,y-s*.5);c.bezierCurveTo(cx-W,y-H*1.25+max(0,s)*.9,cx+W,y-H*1.25+max(0,s)*.9,cx+W,y-s*.5);c.bezierCurveTo(cx+W,y+H*1.3,cx-W,y+H*1.3,cx-W,y-s*.5);c.closePath()};

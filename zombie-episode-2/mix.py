@@ -76,7 +76,7 @@ def crowd(d,per=14,mix=.8,mad=0.,seed=0,echo=.3):   # per: voices per second. mi
 def st(y,t,g=1.):                                   # stereo effect
     i=int(round(t*SR));y=y[max(0,-i):];i=max(0,i);y=y[:max(0,N-i)];S[i:i+len(y)]+=y*g
 def fade(y,a=.05,b=.05):
-    i,j=int(a*SR),int(b*SR);y=y.copy();r=np.linspace(0,1,i);q=np.linspace(1,0,j);y[:i]*=r[:,None] if y.ndim>1 else r;y[-j:]*=q[:,None] if y.ndim>1 else q;return y
+    i,j=min(int(a*SR),len(y)//2),min(int(b*SR),len(y)//2);y=y.copy();r=np.linspace(0,1,i);q=np.linspace(1,0,j);y[:i]*=r[:,None] if y.ndim>1 else r;y[-j:]*=q[:,None] if y.ndim>1 else q;return y
 def fire(d):                                        # deep roar and small cracks
     n=int(d*SR);y=.5*lp(rng.normal(size=n),420)*(.7+.3*np.sin(2*np.pi*3.1*T(d)[:n]))
     for _ in range(int(20*d)):a=int(rng.random()*max(1,n-700));m=int(rng.uniform(80,600));y[a:a+m]+=rng.normal(size=m)*np.exp(-np.arange(m)/(m/5))*rng.uniform(.2,.9)
@@ -146,83 +146,122 @@ def shiver(d=.7,f=1700):n=int(d*SR);return nm(breath(d,True,f)*(.45+.55*np.abs(n
 def tapclaw(f=2300):t=T(.06);return nm(np.sin(2*np.pi*f*t)*np.exp(-t*150)+.5*np.sin(2*np.pi*f*.43*t)*np.exp(-t*90)+.35*rng.normal(size=len(t))*np.exp(-t*380))
 def swipe(d=.3):return nm(sweep(d,900,5200,1.2,.45)+.5*sweep(d,300,1900,1.4,.5))
 def step(t,g=.5,pan=0,bell=True):hall(thud(84,.22,.7),t,g,.45,.2);bell and hall(chhan(16,.22),t+.01,g*.55,.5,.25)
+# ---- the bigger story
+def shh(d=.6):                                      # a finger on her lips: a long, sharp sh
+    n=int(d*SR);k=np.linspace(0,1,n);y=bp(rng.normal(size=n),2300,6400,3)+.5*bp(rng.normal(size=n),1500,3200);return nm(y*np.minimum(1,k/.07)*np.clip((1-k)/.34,0,1)**.8*(.86+.14*np.sin(2*np.pi*9*k*d)))
+def heli(d,f=12.5,a=1.,z_=1.):                      # rotor blades of a helicopter, far or near
+    n=int(d*SR);t=T(d)[:n];p=np.mod(t*f,1);y=lp(rng.normal(size=n),520)*np.exp(-p*7)*2.2+.7*np.sin(2*np.pi*58*t)*np.exp(-p*6)+.22*bp(rng.normal(size=n),900,3200)*np.exp(-p*11);return nm(y)*np.linspace(a,z_,n)
+def boom(d=1.4):t=T(d);return nm(np.sin(2*np.pi*(46*t+22*(1-np.exp(-t*9))/9))*np.exp(-t*3.4)+.8*lp(rng.normal(size=len(t)),520)*np.exp(-t*4.5)+.3*bp(rng.normal(size=len(t)),500,2600)*np.exp(-t*13))      # an explosion some streets away
+def burstg():                                       # a whole window bursts and falls to the floor
+    d=1.3;y=np.zeros(int((d+.4)*SR));q=bp(rng.normal(size=int(.3*SR)),900,9000)*np.exp(-T(.3)*15);y[:len(q)]+=q*1.1;c=crackle(.2,40,2.2);y[:len(c)]+=c*.9
+    for o,g,k in((.05,.75,30),(.22,.6,24),(.45,.42,18)):q=tinkle(.5,k);a=int(o*SR);y[a:a+len(q)]+=q*g
+    return nm(y)
+def iron(f=92,d=1.1):t=T(d);return nm(pings([f,f*2.32,f*3.9,f*5.7,f*8.3,f*11.9],d,5.5)+.8*np.sin(2*np.pi*f*.55*t)*np.exp(-t*9)+.5*bp(rng.normal(size=len(t)),400,4200)*np.exp(-t*46))      # an iron door
+def bulb():t=T(.3);return nm(bp(rng.normal(size=len(t)),1200,9000)*np.exp(-t*70)+.6*np.sin(2*np.pi*(900*t-900*t*t))*np.exp(-t*60)+.35*tinkle(.12,8)[:len(t)])
+def flames(d,g0=1.,g1=1.):return fire(d)*np.linspace(g0,g1,int(d*SR))
+def lowband(y,f):return np.stack([lp(q,f) for q in np.asarray(y).T],1)
+def stampede(d,n=9,seed=3):                         # hundreds of feet on a road
+    g=np.random.default_rng(seed);o=np.zeros((int((d+.4)*SR),2));t=0.
+    while t<d:
+        q=lp(thud(g.uniform(58,96),.16,.9),g.uniform(500,1500))*g.uniform(.25,1);a=int(t*SR);p=g.uniform(-.9,.9);o[a:a+len(q),0]+=q*np.sqrt(.5*(1-p));o[a:a+len(q),1]+=q*np.sqrt(.5*(1+p));t+=g.exponential(1/n)
+    return (o/np.abs(o).max())[:int(d*SR)]
+def many(names_,d,n,seed=5,lo=.93,hi=1.05,br=2600):  # her own words out of many mouths: the zombies say what they heard
+    g=np.random.default_rng(seed);o=np.zeros((int((d+3)*SR),2));Q=[rd(f'audio/{k}.wav') for k in names_]
+    for i in range(n):
+        y=Q[i%len(Q)];r=g.uniform(lo,hi);m=int(len(y)/r);y=lp(np.interp(np.arange(m)*r,np.arange(len(y)),y),g.uniform(.6,1.2)*br);v=g.uniform(.4,1);p=g.uniform(-.9,.9);a=int(d*(i+g.random())/n*SR);o[a:a+len(y),0]+=y*v*np.sqrt(.5*(1-p));o[a:a+len(y),1]+=y*v*np.sqrt(.5*(1+p))
+    e=o.copy()
+    for dt,k in((.09,.5),(.17,.35)):q=int(dt*SR);e[q:]+=k*o[:-q,::-1]
+    e=e[:int(d*SR)];return e/np.abs(e).max()
+def quiet(f):                                       # the random generator is put back afterwards, so all later noises stay as they are
+    k=rng.bit_generator.state;f();rng.bit_generator.state=k
+# ---- real recordings of the world (audio/world, public domain): siren, fire, helicopter, thunder, glass, iron, hands on a window, feet
+def ro(n):y=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'audio/world/{n}.ogg','-ac','1','-ar',str(SR),'-f','s16le','-'],capture_output=True,check=True).stdout,np.int16)/32768.;return nm(y)
+WO={n:ro(n) for n in('siren','glass1','glass2','glass3','glass4','fire','flames','heli','boom','thunder','thunder2','gate1','gate2','gate3','gate4','door','barn','lock','hand1','hand2','hand3','steps','stairs','creaks','wind')}
+def w_(n,rate=1.,a=0.,d=None):                      # a piece of a recording. rate below 1: slower and deeper
+    y=WO[n][int(a*SR):];m=int(len(y)/rate);m=min(m,int(d*SR)) if d else m;return nm(np.interp(np.arange(m)*rate,np.arange(len(y)),y))
+def bed(n,d,rate=1.,a=0.,f=None,g0=1.,g1=1.):y=w_(n,rate,a,d);y=lp(y,f) if f else y;return fade(nm(y)*np.linspace(g0,g1,len(y)),.03,.05)
+def city(y,f=2200):                                 # far away between the houses: dull, with a long echo
+    n=int(1.1*SR);t=T(1.1)[:n];q=np.stack([lp(rng.normal(size=n),f)*np.exp(-t*3.6) for _ in(0,1)],1);q/=np.sqrt((q**2).sum(0))[None];z=lp(y,f);w=np.stack([fftconvolve(z,q[:,i]) for i in(0,1)],1)[:len(y)];o=.45*z[:,None]+.6*w;return o/np.abs(o).max()
+def runners(d,n,src='steps',r0=1.05,r1=1.45,f=5000,seed=3):      # many people run: the same recording from many places, each at another speed and in another corner
+    g=np.random.default_rng(seed);o=np.zeros((int(d*SR),2));Q=WO[src]
+    for i in range(n):
+        r=g.uniform(r0,r1);m=len(o);a=int(g.integers(0,max(1,len(Q)-int(m*r)-2)));y=np.interp(np.arange(m)*r,np.arange(len(Q)-a),Q[a:]);v=g.uniform(.35,1);y=lp(y,f*g.uniform(.4,1))*v;p=g.uniform(-.9,.9);o[:,0]+=y*np.sqrt(.5*(1-p));o[:,1]+=y*np.sqrt(.5*(1+p))
+    return np.tanh(1.6*o/np.abs(o).max())/np.tanh(1.6)
 def story():
-    far=lambda a,z,g,c=900,m=0.,s=1:st(fade(np.stack([lp(y,c) for y in crowd(z-a+.1,9,.8,m,seed=s).T],1),.08,.08),a-.04,g)
-    behind=lambda a,z,g,c=1300,m=.3,q=40:st(fade(np.stack([lp(y,c) for y in crowd(z-a+.1,13,.6,m,seed=q).T],1),.05,.08),a-.03,g)
-    # 1 the phone rings in his hand
-    s=0.;z=C['saath'];A=wd('call',2);H=wd('call',3);K=wd('call',6);fx(ringer(z-.1),0,.34,.15);fx(buzz(z-.12),0,.2,.15);far(s,z,.12,700,0,3);wh(A+.02,.3,.26);low(A,.5);wh(H+.06,.3,.3,True,-.4);low(K,.55);fx(shiver(.4),0.,.16,.1)
+    horde=lambda a,z,g,c=900,m=0.,s=1,per=9,mix=.8,i=.05,o=.08:st(fade(lowband(crowd(z-a+.1,per,mix,m,seed=s),c),i,o),a-.03,g)
+    # 0 part 1 stopped here: three knocks, then Mummy's voice behind the door. Her own ears come out next to him
+    s=0.;z=C['rule'];E=z-.68
+    for i,o in enumerate((0,.2,.4)):hall(wood(96+5*i,.55),o,1.25,.7,.35);fx(w_('door',.72,0,.35),o,.9,.2);fx(thud(56,.45,.5),o,.95);fx(rattle(.14,34),o+.01,.3,.2)
+    st(city(bed('siren',z,1.,5.),1700),s,.17);horde(s,z,.13,600,.1,23);fx(bed('fire',z),s,.12,-.3);fx(shiver(.4),.55,.2,-.4);fx(lock(),wd('bahar',1)+.55,.4,.3);fx(creak(.4,70,180),wd('bahar',1)+.55,.3,.3)
+    for o,p in((0,-.4),(.07,.3)):fx(flap(.13,620),E+o,.62,p);fx(creak(.22,120,330),E+o-.02,.36,p);fx(thud(60,.35,.4),E+o,.5,p);fx(crack(),E+o+.05,.4,p)
+    fx(fade(lp(z_(19,1.1,.6),1700),.08,.1),E+.12,.42,-.3);fx(sweep(.34,500,3600,1.3,.9),z-.3,.4)
+    # 1 the street: fire, a siren somewhere, hundreds of them, hands on the glass. "Shhh!" and only then her words
+    s=C['rule'];z=C['tring'];A=wd('rule',1);B=wd('rule',5)
+    horde(s,z,.34,1500,.15,3,15,.75,.012);fx(bed('flames',z-s,1.,0.,None,1.,.6),s,.2,.35);fx(bed('fire',z-s),s,.26,-.35);st(city(bed('siren',z-s,1.,3.)),s,.36);fx(lp(w_('boom',.55),1500),s,.75,.3);quiet(lambda:fx(boom(),s,.45,.4));fx(shh(.44),s+.03,.62,-.1);[fx(lp(w_(n,.8),3200),s+q,.34,p) for n,q,p in(('hand1',.6,.5),('hand2',1.52,-.5),('hand3',2.5,.4))]
+    [fx(creak(.3,60,110),s+q,.12,p) for q,p in((1.6,.5),(2.6,-.5))];low(A,.45);wh(B+.02,.26,.24);fx(shiver(.4),s+2.55,.16,.3)
+    # 2 TRRRING
+    s=C['tring'];z=C['turn'];fx(ringer(z-s-.01),s,.62,.2);fx(buzz(z-s),s,.36,.2);horde(s,z,.1,520,0,4);fx(sweep(.3,900,3600,1.3,.3),s-.02,.4)
+    # 3 every head at once: a wave of cracks runs down the street. Then they run
+    s=C['turn'];z=C['ring'];fx(ringer(.4),s,.16,.2)
+    for i in range(16):fx(crack(),s+.012+i*.021,.75-.03*i,.8*math.sin(i*2.3))
+    fx(creak(.4,70,210),s,.4);fx(thud(44,.8,.4),s+.02,.8);horde(s+.36,z,1.1,4200,1.,5,30,.35,.03,.03);st(stampede(z-s-.38,46,3)*np.linspace(.6,1.15,int((z-s-.38)*SR))[:,None],s+.38,.5);q=runners(z-s-.36,26,'steps',1.2,1.7);st(q*np.linspace(.5,1.2,len(q))[:,None],s+.36,.95);fx(boom(),s+.4,.45);fx(lp(w_('boom',.5),1800),s+.4,.55);fx(sweep(.6,240,3200,1.2,.9),z-.56,.6)
+    # 4 the phone in his hand. Outside they throw themselves against the house
+    s=C['ring'];z=C['saath'];A=wd('call',2);H=wd('call',3);K=wd('call',6);fx(ringer(z-s-.1),s,.34,.15);fx(buzz(z-s-.12),s,.2,.15);horde(s,z,.17,620,.3,13,12);[(hall(wood(74+4*i,.5),s+q,.36,.6,.3),fx(lp(w_('door',.62),2600),s+q-.02,.5,.4),fx(lp(w_(('hand1','hand2','hand3')[i],.9),3000),s+q+.3,.2,-.4)) for i,q in enumerate((.02,1.,2.))];wh(A+.02,.3,.26);low(A,.5);wh(H+.06,.3,.3,True,-.4);low(K,.55);fx(shiver(.4),s,.16,.1)
     E=ED('call');fx(creak(max(.3,z-E+.1),46,120),E-.12,.34,.5);fx(thud(44,.7,.35),E+.02,.6);fx(click(1700),z-.1,.4);fx(tonk(980,.09),z-.09,.22)
-    # 2 the line is open
-    s=C['saath'];z=C['hand'];fx(fade(static(z-s-.05),.03,.06),s+.02,.16,.3);far(s,z,.07,520,0,8);fx(breath(.6,True,900),s+.3,.13,-.5);fx(breath(.7,False,700),s+1.05,.13,-.5)
-    # 3 NOT ME. Her eyes
+    # 5 the line is open
+    s=C['saath'];z=C['hand'];fx(fade(static(z-s-.05),.03,.06),s+.02,.16,.3);horde(s,z,.1,500,.2,8);[(hall(lp(wood(70+4*i,.5),700),s+q,.3,.6,.3),fx(lp(w_('door',.6),900),s+q-.02,.42,.4)) for i,q in enumerate((.5,1.5))];fx(breath(.6,True,900),s+.3,.13,-.5);fx(breath(.7,False,700),s+1.05,.13,-.5)
+    # 6 NOT ME. Her eyes
     x=wd('saath',7);E=ED('saath');low(x,.7);fx(sweep(.4,260,2600,1.3,.9,1.2),x-.38,.3);wh(x+.08,.3,.24);fx(thud(40,1.0,.35),E-.02,.7);fx(wet(),x+.05,.3,-.4);fx(wet()[::-1],x+.12,.2,-.3);fx(shiver(.5),min(E+.1,z-.4),.3,.2)
-    # 4 fingers walk up his back
-    s=C['hand'];z=C['sunti']
+    # 7 fingers walk up his back
+    s=C['hand'];z=C['roop']
     for i in range(4):fx(tapclaw(1700+260*i),s+.04+i*.1,.42,-.45+.08*i);fx(crack(),s+.06+i*.1,.2,-.4)
-    fx(slap(),s+.46,.3,-.2);fx(thud(80,.3,.5),s+.46,.55,-.2);fx(cloth(.2),s+.42,.24,-.3);[fx(crack(),s+.56+.09*i,.42,-.4) for i in range(4)];fx(fade(lp(z_(17,1.25,z-s-.8),1500),.3,.1),s+.75,.26,-.4);far(s,z,.07,520,0,9)
-    # 5 his hand in front of her eyes
-    s=C['sunti'];z=C['ear'];fx(fade(static(ED('sunti')-s),.03,.05),s,.14,-.4);behind(s,z,.16,800,0,42)
-    for i in range(6):fx(sweep(.18,600,1900,1.5,.5),s+.24+i*.242,.17,-.1+.2*(-1)**i)
-    # 6 ears
-    s=C['ear'];z=C['lamp'];x=wd('sunti',5);E=ED('sunti')
-    for o,p in((0,-.35),(.16,.4)):fx(flap(.13,620),x+o,.62,p);fx(creak(.22,120,330),x+o-.02,.36,p);fx(thud(60,.35,.4),x+o,.55,p);fx(crack(),x+o+.05,.4,p)
-    wh(x+.03,.34,.24);behind(s,z,.18,900,.2,43);fx(fade(lp(z_(19,1.1,.7),1700),.1,.1),E-.1,.34,.2);fx(shiver(.4),E+.02,.24,-.4)
-    # 7 the flame coughs and dies
-    s=C['lamp'];z=C['dark']
-    for o,d,g in((.1,.08,.5),(.3,.07,.55),(.5,.22,.9)):fx(nm(bp(rng.normal(size=int(d*SR)),260,2600)*np.exp(-T(d)[:int(d*SR)]*14/d*.4)),s+o-.01,.4*g,.3)
-    fx(flutter(.5,15,24),s,.2,.3);fx(sigh(.5,1500,300),s+.5,.42,.3);fx(thud(42,.9,.35),s+.5,.75);step(s+.28,.34);step(s+.72,.4);behind(s,z,.1,560,0,44)
-    # 8 four flashes. Each time a step nearer. Anklets
-    s=C['dark'];z=C['foot'];behind(s,z,.08,480,0,45)
-    for i,o in enumerate((.25,1.0,1.75,2.5)):
-        if s+o>=z-.05:continue
-        t=s+o;fx(crackle(.16,26,1.),t,.3+.05*i,.3);fx(zap(.17),t,.22+.05*i,.2);fx(thud(50,.5,.4),t,.5+.08*i);t+.36<z and step(t+.34,.28+.12*i);t+.62<z and step(t+.6,.3+.13*i)
-    for o in(.1,.75,1.5,2.2):fx(shiver(.34,1900),s+o,.17,.25)
-    # 9 chhan
-    s=C['foot'];z=C['near'];t=s+.24;hall(thud(58,.5,.8),t,1.05,.8,.35);hall(chhan(44,.36),t+.01,.95,.9,.4);fx(creak(.3,60,100),t+.1,.2)
-    # 10 she listens
-    s=C['near'];z=C['drop'];fx(breath(.42,True,1100),s+.12,.34,-.55);fx(breath(.42,True,1250),s+.68,.4,-.5);[fx(flap(.05,1100),s+o,.22,-.4) for o in(.4,.48,.95)];fx(drip(420)[:int(.05*SR)],s+.42,.12,.3)
-    # 11 a drop falls through the silence
+    fx(slap(),s+.46,.3,-.2);fx(thud(80,.3,.5),s+.46,.55,-.2);fx(cloth(.2),s+.42,.24,-.3);[fx(crack(),s+.56+.09*i,.42,-.4) for i in range(4)];fx(fade(lp(z_(17,1.25,z-s-.8),1500),.3,.1),s+.75,.26,-.4);horde(s,z,.1,520,.2,9)
+    # 8 one after the other they turn into Mummy: wet bones on every beat, and in between her own voice out of many mouths
+    s=C['roop'];z=C['burst'];R=math.ceil((wd('roop',2)-.04)*4-1e-9)/4;fx(fade(static(ED('roop')-s),.03,.05),s,.14,-.4);horde(s,z,.22,1000,.5,42,14);t=R;i=0
+    while t<z-.02:[fx(crack(),t-.02+.035*q,.6,.7*(-1)**i) for q in range(3)];fx(wet(),t,.55,.7*(-1)**i);fx(rubber(.2,190+30*i,520+60*i),t-.02,.13,.6*(-1)**i);fx(pane(.9+.06*i,.3),t+.03,.2,-.5*(-1)**i);fx(w_(('hand1','hand2','hand3')[i%3],1.+.05*i,0,.3),t+.03,.42,-.5*(-1)**i);t+=.25;i+=1
+    d=z-R-.2;d>.3 and st(fade(many(('kya','kahan','aagayi'),d,16,5),.2,.03)*np.linspace(.35,1.2,int(d*SR))[:,None],R+.2,.5);fx(crackle(z-R+.1,40,.6),R,.42,.1);fx(creak(z-R,50,170),R,.2)
+    # 9 the glass bursts, they fall in, the flame goes out
+    s=C['burst'];z=C['dark'];x=s+.25;fx(crackle(.24,34,.7),s,.6);fx(sweep(.25,2400,320,1.3,.85),s,.3);st(room(burstg(),.6,.25,5200),x-.005,.5);fx(w_('glass1'),x-.01,1.25,-.25);fx(w_('glass2',.92),x+.015,1.15,.35);fx(w_('glass1',.8),x+.07,.6,.5);fx(w_('glass3'),x+.42,.6,-.5);fx(w_('glass4'),x+.62,.55,.4);fx(thud(44,1.1,.6),x,1.1);hall(boom(1.),x,.6,.7,.3);fx(lp(w_('boom',.6),2600),x,.55);horde(x,z,1.15,4600,1.,6,34,.3,.01,.03);[fx(swipe(.26),x+.06+.12*i,.5,.7*(-1)**i) for i in range(4)];fx(flutter(.3,15,24),x+.08,.3,.2);fx(sigh(.4,1500,300),x+.14,.3,.3)
+    # 10 darkness. In every flash more of them, nearer. Bells on every foot
+    s=C['dark'];z=C['near'];horde(s,z,.12,520,0,45);[fx(w_(n,1.1),s+q,g,p) for n,q,g,p in(('glass4',.08,.2,-.5),('glass3',.52,.12,.6),('glass4',1.22,.12,-.3),('glass3',2.42,.14,.5))];fx(fade(lp(w_('thunder',1.,.3,z-s-.2),2400),.02,.5),s+.2,.62,.2)
+    for i,o in enumerate((.25,.75,1.5,2.0)):
+        t=s+o;fx(crackle(.16,26,1.),t,.3+.05*i,.3);fx(zap(.17),t,.22+.05*i,.2);fx(thud(50,.5,.4),t,.5+.08*i);t+.3<z and step(t+.26,.3+.12*i,-.4);t+.46<z and step(t+.42,.3+.13*i,.4)
+    for o in(.1,.95,1.7,2.35):fx(shiver(.34,1900),s+o,.17,.25)
+    # 11 they listen
+    s=C['near'];z=C['drop'];horde(s,s+.3,.08,460,0,46,i=.03,o=.2);[fx(breath(.42,True,1100+150*i),s+q,.36,p) for i,(q,p) in enumerate(((.1,-.6),(.36,.55),(.62,-.3)))];[fx(flap(.05,1100),s+o,.24,p) for o,p in((.4,-.4),(.48,.5),(.86,-.2))];fx(drip(420)[:int(.05*SR)],s+.42,.12,.3)
+    # 12 a drop falls through the silence
     s=C['drop'];fx(slide(2300,1150,.46)*np.linspace(.2,1,int(.46*SR)),s+.02,.05)
-    # 12 TIP
+    # 13 TIP. Every ear in the room
     s=C['tip'];z=C['mil'];t=s;hall(nm(drip(820)),t,1.0,1.1,.5);fx(echo(nm(drip(820)),.14,4,.5).mean(1),t,.35);x=s+.36
-    fx(flap(.12,640),x,.7,-.3);fx(flap(.08,900),x+.1,.5,-.3);[fx(crack(),x+.12+.07*i,.5,-.3) for i in range(4)];fx(fade(z_(20,.8,z-x+.04),.25,.02),x,.6,-.3)
-    # 13 found
-    s=C['mil'];z=C['bang'];fx(z_(15,.9,z-s),s,.5,-.25);fx(z_(12,.78,z-s-.02),s+.02,.38,.3);fx(thud(42,1.0,.5),s,.85);[fx(swipe(.26),s+.03+.13*i,.42,.6*(-1)**i) for i in range(2)];E=ED('milg');fx(z_(18,1.05,max(.2,z-E)),E-.02,.75);fx(swipe(.34),z-.3,.6);fx(shiver(.3),s+.02,.2,.5)
-    # 14 bang, bang, bang
-    s=C['bang'];z=C['snap']
-    for i,o in enumerate((0,.25,.5)):hall(wood(118+7*i,.5),s+o,1.5+.1*i,.8,.4);fx(thud(62,.45,.5),s+o,1.15);fx(rattle(.22,30),s+o+.01,.5,.25);fx(lp(lock(),2600),s+o+.03,.3,.2)
-    [fx(crack(),s+.05+.04*i,.5,-.3) for i in range(4)]
-    # 15 claws one inch from his nose, the handle moves, she walks away
-    s=C['snap'];z=C['listen'];fx(fade(lp(z_(22,.9,1.2),1500),.1,.3),s,.24,-.3)
-    for o in(.1,.52,.94):fx(lock(),s+o,.3,.3)
-    fx(tapclaw(2500),s+.05,.3,-.1);fx(tapclaw(2900),s+.16,.24,.0);fx(shiver(.5,1800),s+.0,.22,.25);E=wd('bahar',2)+.3;[step(q,.42-.04*i) for i,q in enumerate(np.arange(E,z-.05,.33))]
-    # 16 on tiptoe. Wood creaks, a clock ticks
-    s=C['listen'];z=C['bolt'];behind(s,z,.06,460,0,46);[fx(thud(120,.08,.5),s+.05+.26*i,.2,.4) for i in range(4)];fx(creak(.34,66,120),s+.3,.2,.4);fx(creak(.3,80,150),s+.86,.16,.3);fx(tapclaw(1500),s+.1,.3,-.3);fx(tapclaw(1400),s+.18,.26,-.3);fx(breath(.6,True,900),s+.5,.24,-.5);fx(shiver(.3,2000),s+.95,.16,.4)
-    # 17 krrrk
-    s=C['bolt'];z=C['look']
-    for i,(o,d) in enumerate(((.12,.2),(.5,.22),(.86,.24))):hall(scrape(d,400+40*i),s+o,.85+.1*i,.4,.25);fx(tonk(760+60*i,.1),s+o+d-.02,.3);fx(flap(.06,900),s+o+d+.05,.3,-.5);fx(crack(),s+o+d+.08,.25,-.5)
-    # 18 she looks down
-    s=C['look'];z=C['out'];[fx(crack(),s+.03+.08*i,.6,-.2) for i in range(5)];fx(fade(z_(20,.84,z-s+.03),.3,.01),s,.62,-.2);hall(lock(),s+.55,.8,.3,.2);fx(tonk(620,.16),s+.56,.4)
-    # 19 out
-    s=C['out'];z=C['hug'];hall(wood(96,.5),s,1.15,.7,.4);fx(thud(48,.8,.5),s,.95);fx(sweep(.4,300,4200,1.2,.35),s-.02,.6);fx(rattle(.4,34),s+.02,.5);fx(cloth(.3),s+.16,.55,.3);wh(s+.36,.5,.34,True,.4);[fx(swipe(.26),s+.36+.08*i,.75,.5*(-1)**i) for i in range(2)];fx(rattle(.24,30),s+.52,.55,-.2);fx(z_(21,1.05,.62),s+.3,.7,-.4)
-    t=s+.93;hall(wood(84,.6),t,1.3,.9,.5);fx(thud(46,.9,.5),t,1.0);hall(lock(),t+.05,.5);fx(rattle(.24,26),t+.02,.4)
-    # 20 behind the shut door it goes on, dull and far. Here it is warm
-    s=C['hug'];z=C['again'];[fx(lp(thud(70,.35,.5),420),s+.16+.42*i,.42*(.8**i),-.5) for i in range(5)];fx(lp(z_(18,.9,1.2),500),s+.2,.16,-.5);fx(cloth(.36),s+.02,.34,.2);fx(shiver(.7,1500),s+.02,.22,.3);fx(breath(.6,False,1300),z-.62,.2,.3)
-    # 21 the phone
-    s=C['again'];z=C['dmat'];d=L['dmat']-s-.04;fx(ringer(d),s,.5,.25);fx(buzz(d),s,.34,.25);fx(click(1700),s+d,.4,.2);fx(tonk(980,.09),s+d+.01,.22,.2);low(s+.5,.6);fx(shiver(.36),s+.5,.3,.3)
-    # 22 do NOT open
-    s=C['dmat'];z=C['quiz'];x=wd('dmat',2);E=ED('dmat');fx(fade(static(z-s),.03,.05),s,.16,.25);low(x,.7);fx(sweep(.4,260,2400,1.3,.9,1.2),x-.4,.26)
-    for o,p in((.02,-.5),(.19,.2)):fx(flap(.13,620),x+o,.56,p);fx(creak(.24,110,300),x+o-.02,.34,p);fx(crack(),x+o+.05,.34,p)
-    [fx(tapclaw(1700+200*i),wd('dmat',1)+.1+.1*i,.26,.4) for i in range(4)];fx(shiver(.4,1900),s+.62,.2,.3)
-    # 23 her neck, all the way round. And the phone rings again
-    s=C['quiz'];z=DUR;[fx(crack(),s+.1+.045*i,.75,-.35) for i in range(15)];fx(creak(.7,40,130),s+.08,.42,-.35);fx(fade(lp(z_(17,.8,1.3),1700),.2,.1),s+.1,.4,-.35);fx(thud(44,.8,.4),s+.76,.75);fx(tapclaw(900),s+.07,.32,-.4);fx(tapclaw(760),s+.31,.32,.4)
-    n=5;fx(ringer(n*.125,-n%8),z-n*.125,.42,.15);fx(buzz(n*.125),z-n*.125,.28,.15)
-    # back at the start: for half a second something growls quietly behind him, then she closes her eyes (the random generator is put back, so the noise of all other sounds stays the same)
-    keep=rng.bit_generator.state;fx(fade(lp(z_(16,.62,.56),620),.012,.14),0.,.5,-.45);fx(fade(lp(sweep(.24,700,170,1.2,.25),1200),.03,.09),.4,.1,-.45);rng.bit_generator.state=keep
+    [fx(flap(.1,560+90*i),x+.02*i,.6,.8*(-1)**i) for i in range(6)];[fx(crack(),x+.1+.045*i,.5,.7*(-1)**i) for i in range(6)];fx(fade(z_(20,.8,z-x+.04),.1,.02),x,.6,-.3)
+    # 14 found
+    s=C['mil'];z=C['kick'];horde(s,z,.4,1500,1.,16,26,.3,.02);fx(z_(15,.9,z-s),s,.42,-.25);fx(z_(12,.78,z-s-.02),s+.02,.3,.3);fx(thud(42,1.0,.5),s,.85);[fx(swipe(.26),s+.03+.13*i,.42,.6*(-1)**i) for i in range(2)];E=ED('milg');z-E>.12 and fx(z_(18,1.05,z-E),E-.02,.75);fx(swipe(.34),z-.3,.6);fx(shiver(.3),s+.02,.2,.5)
+    # 15 the door is torn open, planks fly
+    s=C['kick'];z=C['chase'];hall(wood(92,.6),s,1.,.8,.4);hall(w_('door',.8),s-.02,1.3,.7,.35);fx(w_('barn',1.15),s-.02,1.,.2);fx(thud(46,.9,.6),s,1.2);fx(rattle(.45,40),s+.02,.5,.2);fx(w_('gate4',.9),s+.01,.5);fx(sweep(.42,260,4200,1.2,.3),s-.02,.6);horde(s+.15,z,.45,1900,1.,17,24,.3);fx(cloth(.3),s+.4,.5,.2);wh(s+.62,.4,.3);fx(swipe(.3),z-.34,.7,-.4);fx(z_(21,1.05,.5),z-.42,.6,-.4);[fx(thud(112,.12,.8),q,.45,.2*(-1)**i) for i,q in enumerate(np.arange(ED('bhaago')-.1,z-.04,.125))]
+    # 16 the stairs: eight steps a second, bulbs burst above them, behind them everything that has ears
+    s=C['chase'];z=C['slam'];horde(s,z,1.05,4400,1.,18,34,.35,.02,.03);st(stampede(z-s,40,8)*np.linspace(.7,1.2,int((z-s)*SR))[:,None],s,.36);q=runners(z-s,22,'stairs',1.5,2.2,4200,8);st(q*np.linspace(.6,1.2,len(q))[:,None],s,.8);fx(bed('creaks',z-s,1.35),s,.32,.3)
+    for i,q in enumerate(np.arange(s+.02,z-.04,.125)):fx(thud(118+9*(i%3),.13,.9),q,.62,.25*(-1)**i);i%2==0 and fx(tapclaw(1500+100*(i%5)),q+.05,.3,-.6)
+    for i,q in enumerate((.36,.86,1.36,1.86,2.2)):q<z-s-.1 and (fx(bulb(),s+q,.45,.5*(-1)**i),fx(w_('glass3',1.35,0,.4),s+q,.4,.5*(-1)**i))
+    for q in(.18,.66,1.12,1.62,2.06):fx(swipe(.24),s+q-.06,.62,.5 if q>1 else -.5)
+    fx(z_(12,.86,.7),s+1.08,.85,-.3);fx(thud(44,.8,.5),s+1.125,1.1);fx(wood(110,.4),s+1.14,.8,-.3);fx(z_(21,.96,.8),s+1.6,.6,.3);d=z-s-1.55;st(fade(many(('milg','kahan','aagayi'),d,12,9,1.,1.12,3000),.1,.05),s+1.5,.34);fx(sweep(.5,300,4200,1.2,.9),z-.46,.7)
+    # 17 the iron door, the bar, then fists
+    s=C['slam'];z=C['hug'];hall(iron(84),s+.2,.7,.9,.4);hall(w_('gate1',.8),s+.185,1.7,.9,.4);fx(thud(42,1.,.6),s+.2,1.2);hall(scrape(.12,420),s+.27,.6,.4,.25);fx(w_('lock',1.7,.95,.3),s+.3,.7)
+    for i,o in enumerate((.42,.62)):hall(iron(98+10*i,.7),s+o,.45,.8,.4);hall(w_(('gate2','gate3')[i],.86),s+o-.015,1.25,.8,.4);fx(thud(58,.45,.6),s+o,1.1);fx(rattle(.14,36),s+o,.4)
+    horde(s+.24,z,.4,700,1.,19,24,.3,.02,.05);fx(bed('fire',z-s),s,.2,.4)
+    # 18 the roof: wind, the burning city below, a helicopter. Behind the iron it goes on, dull and far
+    s=C['hug'];z=C['ask'];d=z-s;fx(lp(bed('heli',DUR-s,1.,0.,None,.45,1.),3400),s,.3,.45);fx(bed('wind',d,1.,1.),s,.14);fx(bed('fire',d,1.,3.),s,.2,-.35);fx(bed('flames',d,1.,3.),s,.1,.35);st(city(bed('siren',d,1.,6.),1700),s,.17);[fx(lp(w_(('gate2','gate3')[i%2],.75),620),s+.2+.46*i,.6*(.84**i),-.5) for i in range(5)];horde(s,C['again'],.1,460,1.,20,16,.3)
+    fx(cloth(.36),s+.02,.34,.2);fx(shiver(.7,1500),s+.02,.22,.3);fx(breath(.6,False,1300),C['again']-.62,.2,.3);fx(lp(w_('boom',.5),1100),s+1.62,.4,-.5)
+    # 19 the phone
+    s=C['again'];z=C['ask'];d=z-s-.02;fx(ringer(d),s,.5,.25);fx(buzz(d),s,.34,.25);fx(click(1700),s+d,.3,.2);low(s+.5,.6);fx(shiver(.36),s+.5,.3,.3)
+    # 20 "Shall I run..." one ear, the other ear, "...or stay silent?" claws over his head, a blow on the iron. After the last word her head comes round
+    s=C['ask'];z=DUR;B=wd('ask',0);J=wd('ask',1);K=wd('ask',3);E=ED('ask')-.04;fx(bed('wind',z-s,1.,4.),s,.12);st(city(bed('siren',z-s,1.,8.),1500),s,.12);horde(s,z,.1,480,.6,21);low(B,.6);low(K,.75)
+    for o,p in((.02,-.5),(.19,.4)):fx(flap(.13,620),J+o,.56,p);fx(creak(.24,110,300),J+o-.02,.34,p);fx(crack(),J+o+.05,.34,p)
+    [fx(tapclaw(1500+220*i),K+.02+.05*i,.4,-.5+.25*i) for i in range(5)];hall(lp(w_('gate1',.72),2200),K-.03,.9,.8,.4);fx(breath(.5,True,1100),J+.35,.22,-.4)
+    x=math.floor(E*8+.5)/8;[fx(crack(),x+.02*i,.9,-.2) for i in range(12)];fx(creak(.26,60,190),x,.5,-.2);fx(z_(20,.9,z-x),x,.8,-.2);fx(thud(42,.7,.5),x,.95);quiet(lambda:fx(ringer(z-x),x,.2,.3))
 steps=lambda a,z,d:[a+i*d for i in range(int((z-a)/d+1e-6)+1) if a+i*d<z-1e-3]
 story()
 # soft air on the steps of the camera
-for t,g in((wd('call',6)+.5,.2),(C['saath']+.55,.15),(wd('saath',3)+.02,.15),(wd('saath',7)+.46,.2),(wd('kya',2)+.04,.15),(wd('sunti',1)+.04,.13),(wd('sunti',4)+.04,.13),(wd('bahar',2)+.04,.15),(C['dmat']+.52,.13),(wd('dmat',1)+.04,.15),(wd('dmat',2)+.86,.15),(C['quiz']+.56,.18)):wh(t,g,.24)
+for t,g in((wd('call',6)+.5,.2),(C['saath']+.55,.15),(wd('saath',3)+.02,.15),(wd('saath',7)+.46,.2),(wd('kya',2)+.04,.15),(wd('roop',2)+.04,.2),(C['hug']+.5,.15),(wd('aagayi',3)+.04,.13),(wd('ask',1)+.02,.15),(wd('ask',3)+.04,.18)):wh(t,g,.24)
 # ---------- voices: all lines equally loud, clear and close. 
 LOWF,LOWG=float(os.environ.get('LOWF','1500')),float(os.environ.get('LOWG','.8'))
 def putv(y,t):
@@ -233,17 +272,20 @@ def under(y,semi):                                  # the same line, deeper, at 
 for k,t in L.items():
     y=rd(f'audio/{k}.wav');y=hp(y,95);a=np.abs(y)>.02;y=y*(.135/np.sqrt(np.mean(y[a]**2)));en=np.sqrt(np.convolve(y**2,np.ones(882)/882,'same'));y=y*np.clip(.16/np.maximum(en,1e-4),.62,1.25)**.55
     d=y;y=y+.34*bp(y,2200,5200,1);o=np.stack([y,y],1)
-    if k in('saath','sunti','dmat'):q=bp(d+.5*bp(d,1500,3600,1),330,4300,2);q=np.tanh(2.2*q/.3)*.3/1.9;q=q*(.135/np.sqrt(np.mean(q[np.abs(q)>.02]**2)));q=.84*q+.16*y;o=np.stack([q*(.9 if k!='sunti' else 1.),q*(1. if k!='sunti' else .9)],1)*1.16      # out of the phone
+    if k=='bahar':o=room(.62*y+.8*lp(y,1900,1)+.4*bp(y,320,900,1),.55,.24,2400)*.82
+    if k in('saath','roop'):q=bp(d+.5*bp(d,1500,3600,1),330,4300,2);q=np.tanh(2.2*q/.3)*.3/1.9;q=q*(.135/np.sqrt(np.mean(q[np.abs(q)>.02]**2)));q=.84*q+.16*y;o=np.stack([q*(.9 if k!='roop' else 1.),q*(1. if k!='roop' else .9)],1)*1.16      # out of the phone
     if k in('call',):o=room(y,.28,.06)
     if k=='kya':o=room(y,.3,.05)
     if k=='kahan':q=y+.24*lp(under(d,-6),1800);o=room(q,.7,.2,3600)
     if k=='milg':o=room(y+.3*lp(under(d,-5),900),.3,.06)*1.22
-    if k=='aagayi':o=room(y,.5,.12,4200)
-    if k=='bahar':o=room(.62*y+.8*lp(y,1900,1)+.4*bp(y,320,900,1),.55,.24,2400)*.72      # she stands behind the door
+    if k=='aagayi':o=room(y,.4,.07,4600)*1.04
+    if k=='rule':o=room(y,.3,.05)*1.04
+    if k=='bhaago':o=room(y,.35,.08)*1.12
+    if k=='ask':o=room(y,.4,.06,4600)*1.06
     putv(o,t)
 # ---------- music: lifted for phone speakers, one steady level through all styles, gently ducked under speech
 M=rd('audio/music.wav')[:N].copy();M=np.pad(M,((0,N-len(M)),(0,0)));M=hp(M,70);M=M+.5*bp(M,700,3800,1)
-TG=dict(ring=4,saath=2,nahi=5,hand=3,sunti=2.5,ear=4,lamp=1.5,dark=3,foot=0,near=-5,drop=-12,tip=2.5,mil=7.5,bang=5.5,snap=2.5,listen=-1.5,bolt=1.5,look=4.5,out=6.5,hug=4,again=4.5,dmat=3.5,quiz=5);rms=lambda y:np.sqrt(np.mean(y**2)+1e-12);band=lambda y:sosfiltfilt(butter(3,[350,6000],'band',fs=SR,output='sos'),y.mean(1));MB=band(M);gain=np.ones(N)
+TG=dict(knock=3,rule=2.5,tring=6,turn=8,ring=4,saath=2,nahi=5,hand=3,roop=5.5,burst=8,dark=3,near=-5,drop=-12,tip=2.5,mil=7.5,kick=7,chase=8,slam=6,hug=4,again=5,ask=5);rms=lambda y:np.sqrt(np.mean(y**2)+1e-12);band=lambda y:sosfiltfilt(butter(3,[350,6000],'band',fs=SR,output='sos'),y.mean(1));MB=band(M);gain=np.ones(N)
 for n in names:
     a,z=int(C[n]*SR),min(N,int(end[n]*SR))
     if TG.get(n,0) is None:gain[a:z-int(.03*SR)]=0;continue       # dead silence
@@ -267,13 +309,13 @@ ee=lambda a,b:np.sqrt((np.abs(Fv[:,(fq>=a)&(fq<b)])**2).mean((0,1)));hs,vo=ee(35
 bk=lambda F:istft(F*gf[None],**G)[1].T[:N]
 M=bk(Fm);S=bk(Fs)
 # lines that need even more room, the hook first of all: every word has to be clear. name=(music, effects)
-ROOM=dict(call=(.5,.3),saath=(.62,.55),kya=(.7,.55),sunti=(.62,.55),kahan=(.62,.5),milg=(.62,.55),bahar=(.5,.4),aagayi=(.7,.55),dmat=(.6,.5))
+ROOM=dict(bahar=(.5,.4),rule=(.42,.3),call=(.5,.3),saath=(.62,.55),kya=(.7,.55),roop=(.6,.45),kahan=(.62,.5),milg=(.62,.5),bhaago=(.62,.45),aagayi=(.7,.5),ask=(.55,.42))
 talks=uniform_filter1d(maximum_filter1d((np.abs(V).max(1)>.02).astype(float),int(.05*SR)),int(.024*SR))      # only while a word is really heard: in the pauses the music is back at once
 for k,(gm,ge) in ROOM.items():
     z=np.zeros(N);z[max(0,int((L[k]-.05)*SR)):int((L[k]+LD[k]+.01)*SR)]=1;z=(z*talks)[:,None];M*=1-z*(1-gm);S*=1-z*(1-ge)
 # words that start with p or k need a tiny quiet moment, or "paise" is heard as "baise"
 HB=float(os.environ.get('HB','.3'));pw=np.ones(N)
-for k,q in dict(call=[0,1,2,3,4,6],saath=[0],sunti=[0,1],aagayi=[0],kya=[0],kahan=[2],bahar=[2],dmat=[3]).items():
+for k,q in dict(bahar=[2],rule=[1,3],call=[0,1,2,3,4,6],saath=[0],roop=[0,3],aagayi=[0],kya=[0],kahan=[2],bhaago=[0,1],ask=[0,3]).items():
     if k not in L:continue
     for i in q:x=wd(k,i);pw[max(0,int((x-.08)*SR)):int((x+.05)*SR)]=.08;c=int((x-.004)*SR);z=c+int(.045*SR);V[c:z]+=.35*bp(V[c-900:z+900],1400,7000,1)[900:900+z-c]*np.hanning(z-c)[:,None]
 pw=np.convolve(np.pad(pw,440,'edge'),np.ones(881)/881,'valid')[:,None];deep=lambda y:sosfiltfilt(butter(3,420,'low',fs=SR,output='sos'),y,axis=0)

@@ -1,7 +1,7 @@
 """Original background music for the zombie series, episode 2: pure suspense, no jokes. The ring tone of the phone is the theme of the series
-(a lullaby with two wrong notes). It rings, stops dead when he picks up, creeps back under the voice, is nearly gone in the dark, and turns warm,
-with its right notes, when he is in his Mummy's arms. Then the phone rings again. The end runs into the beginning without a gap.
-Silence is used like an instrument: before the hand, the foot, the drop, the bang.
+(a lullaby with two wrong notes). It wakes a whole street, stops dead when he picks up, climbs with every zombie that turns into Mummy, is nearly
+gone in the dark, runs up the stairs with war drums and turns warm, with its right notes, when he is in his Mummy's arms. Then the phone rings again.
+The end runs into the beginning without a gap. Silence is used like an instrument: after "Shhh!", before the glass bursts, before the drop.
 Everything is at 120 BPM, so cuts and zooms land on the beat. Written here as notes, played by FluidSynth with the free FluidR3 instruments
 (apt install fluidsynth fluid-soundfont-gm). Reads audio/timing.json, writes audio/music.wav (44.1 kHz stereo)."""
 import json,math,struct,subprocess,wave,os,sys,tempfile,numpy as np
@@ -59,72 +59,70 @@ def roll(a,z,v0=20,v1=118,step=.03125):
 def clock(a,z,v=104):
     t=a
     while t<z-.02:D(t,WB1,v);D(t+.25,WB2,v*.8);t+=.5
+def war(a,z,v=116,step=.125):                     # war drums at a run
+    for i in range(int(round((z-a)/step))):
+        t=a+i*step;k=i%8;b=k in(0,3,6);D(t,TOM,v*(1 if b else .62))
+        if b:D(t,KICK,v);N('timp',47,t,.12,36 if k==6 else 38,v*.9)
+        if k%2:D(t+step/2,TOM,v*.5)
 def story():
-    # 1 the phone rings, a heart beats, something hums in the dark. Knives when his finger shows who stands behind him
-    s=0.;z=C['saath'];ring(0,z-.12,0,108);heart(0,z,.5,112);N('hum',95,s,z,[26,38],104);N('cello',43,s,z,[38,45],98);A=wd('call',2);H=wd('call',3);K=wd('call',6)
-    deep(0,26,110);hold(s,H,[62,68],58,84);N('timp',47,A,.4,45,112);D(A,TOM,104);deep(H,25,100,.4);E=ED('call');climb(H,z-.1,58,74,66,112);shriek(E+.02,max(.12,z-E-.14),79,112);deep(E+.02,26,120)
-    # 2 he picks up: the music falls into a hole. Only the hum, a slow heart, one thin tone
+    # 0 the knock of part 1: three blows, a drone, a heart; the lullaby very low under her voice; two knives for two ears
+    s=0.;z=C['rule'];E=z-.68
+    for i,o in enumerate((0,.2,.4)):deep(o,26-i,122,.18);N('orch',55,o,.1,[38+i,44+i,50+i],96+8*i)
+    N('hum',95,.1,z-.1,[24,36],108);heart(.6,E,.5,110);theme(.6,E-.05,-12,64,0);hold(.5,E,[73,74],42,86);N('bass',43,.4,z-.4,[24,31],92)
+    deep(E,24,126,.5);shriek(E,.3,80,114);N('choir',52,E,z-E-.03,[60,61,67],104);climb(E+.2,z-.01,66,90,80,124,.03125)
+    # 1 the street. One blow of brass, then "Shhh!" and everything holds its breath: a drone, a heart, the lullaby very low
+    s=C['rule'];z=C['tring'];A=wd('rule',1);B=wd('rule',5);braam(s,.18,24,124);D(s,CRASH,104);N('hum',95,s+.1,z-s-.1,[24,36],108);N('bass',43,s+.3,z-s-.3,[24,31],94);heart(s+.5,z,.5,110);hold(s+.5,z,[72,73],46,90);deep(A,25,112,.4);deep(B,24,118,.45);theme(s+1.,z-.05,-12,66,0);climb(B+.1,z-.01,54,68,60,114)
+    # 2 TRRRING, in the middle of the silence
+    s=C['tring'];z=C['turn'];ring(s,z-.02,0,118);deep(s,26,118,.3)
+    # 3 hundreds of heads. Then they run
+    s=C['turn'];z=C['ring'];N('orch',55,s,.3,[38,44,50,56,62,68],124);shriek(s,.34,80,122);D(s,CRASH,116);braam(s+.375,.6,26,127);D(s+.375,CRASH,112);war(s+.375,z,120);climb(s+.25,z-.01,60,86,88,124);N('choir',52,s+.375,z-s-.42,[62,63,68,74],114)
+    # 4 his Mummy is calling. A heart, a hum. Knives when his finger shows who stands behind him
+    s=C['ring'];z=C['saath'];ring(s,z-.12,0,108);heart(s,z,.5,112);N('hum',95,s,z-s,[26,38],104);N('cello',43,s,z-s,[38,45],98);A=wd('call',2);H=wd('call',3);K=wd('call',6);deep(s,24,120,.5)
+    hold(s,H,[62,68],58,84);N('timp',47,A,.4,45,112);D(A,TOM,104);deep(H,25,100,.4);E=ED('call');climb(H,z-.1,58,74,66,112);shriek(E+.02,max(.12,z-E-.14),79,112);deep(E+.02,26,120)
+    # 5 he picks up: the music falls into a hole. Only the hum, a slow heart, one thin tone
     s=C['saath'];z=C['nahi'];N('hum',95,s+.02,z-s,[25,37],104);heart(s+.25,z,.5,104);hold(s+.25,z,[85],44,92);theme(s+.25,z-.05,-12,66,0);N('bass',43,s,z-s,[25,32],92)
-    # 3 "...is NOT ME": a deep blow under NAHI, the knives right after it, then they stay
+    # 6 "...is NOT ME": a deep blow under NAHI, the knives right after it, then they stay
     s=C['nahi'];z=C['hand'];x=wd('saath',7);N('hum',95,s,z-s,[24,36],108);heart(s,x-.1,.25,110);climb(s,x-.04,56,64,70,104);deep(x,24,127,.9);E=ED('saath');q=max(x+.3,E-.08);shriek(q,.5,79,122);N('orch',55,q,.35,[36,42,48,54,61],118);D(q,CRASH,96);N('choir',52,x+.02,z-x-.05,[60,61,67],96);climb(q+.3,z,74,62,104,70);heart(q+.25,z,.25,112)
-    # 4 fingers: one low note for each of them. Then the lullaby, half a step too low, so sweetly
-    s=C['hand'];z=C['sunti'];N('hum',95,s,z-s,[24,36],104)
+    # 7 fingers: one low note for each of them. Then the lullaby, half a step too low, so sweetly
+    s=C['hand'];z=C['roop'];N('hum',95,s,z-s,[24,36],104)
     for i,n in enumerate((37,38,39,40)):N('pianolow',0,s+.03+i*.1,.16,[n,n+1],96+6*i);N('stac',45,s+.03+i*.1,.1,n+24,104)
     deep(s+.46,25,118,.5);N('strs',48,s+.46,.22,[73,74,79],108);x=L['kya'];theme(x-.05,z-.1,-1,100);climb(x-.2,z-.05,52,66,58,104);heart(s+.75,z,.5,108)
-    # 5 he waves in front of her eyes
-    s=C['sunti'];z=C['ear'];ost(s+.625,z,[50,50,51,50,50,50,53,51],96);N('hum',95,s,z-s,[26,38],98);heart(s+.5,z,.5,100);hold(s,z,[74,75],52,90)
-    # 6 she only HEARS: ear, ear
-    s=C['ear'];z=C['lamp'];x=wd('sunti',5);climb(s,x-.03,62,70,80,110);deep(x,26,122);E=ED('sunti');N('timp',47,x+.16,.4,40,120);D(x+.16,TOM,118);shriek(E+.0,max(.2,z-E-.02),80,118);N('hum',95,s,z-s,[25,37],104);heart(s,z,.25,104);climb(E,z,60,72,84,118)
-    # 7 the lamp: the strings flicker with the flame and go out with it
-    s=C['lamp'];z=C['dark']
-    for a_,b_,v in((0,.1,112),(.18,.3,108),(.36,.5,120)):N('flick',44,s+a_,b_-a_,[62,63,69,75],v);N('strs',48,s+a_,b_-a_,[74,75,81],v*.86);N('horn',60,s+a_,b_-a_,[38,45],v*.8)
-    N('hum',95,s+.5,z-s-.5,[24,36],110);deep(s+.5,24,118,.45);heart(s+.62,z,.25,84)
-    # 8 the dark. A heart. In every flash she is nearer, and every blow is harder. Between them somebody plays the lullaby far too slowly
-    s=C['dark'];z=C['foot'];N('hum',95,s,z-s,[24,36],106);N('bass',43,s,z-s,[24,31],96)
-    for i,o in enumerate((.25,1.0,1.75,2.5)):
-        if s+o>=z-.05:continue
-        t=s+o;deep(t,24+i,106+6*i,.4);N('strs',48,t,.16+.04*i,[74+2*i,75+2*i,80+2*i,86+2*i],98+8*i);N('orch',55,t,.2,[36+i,42+i,48+i],86+10*i);D(t,CRASH,60+14*i)
-        for j in range(3):q=t+.25+j*.17;q<z-.1 and D(q,TOM,58+10*i)
-    [N('box',10,s+.5+.25*i,.7,n,78) for i,n in enumerate((80,76,73,79,80,76,74,73)) if s+.5+.25*i<z-.1];hold(s+.5,z,[84,85],38,84);climb(z-.5,z,56,64,50,104)
-    # 9 silence. A foot
-    s=C['foot'];z=C['near'];deep(s+.24,22,127,.5);N('hum',95,s+.24,z-s-.24,[22,34],104)
-    # 10 she listens. The highest tone there is, and his heart, faster and faster
+    # 8 "Zombies are changing!" One blow for every new face, each time a step higher
+    s=C['roop'];z=C['burst'];N('hum',95,s,z-s,[24,36],106);heart(s,z,.5,108);R=math.ceil((wd('roop',2)-.04)*4-1e-9)/4;climb(s+.1,R-.02,50,62,60,106);hold(s,R,[74,75],50,96);t=R;i=0
+    while t<z-.02:N('orch',55,t,.16,[36+i,42+i,48+i,54+i],104+4*i);N('strs',48,t,.21,[72+i,73+i,78+i],98+5*i);D(t,TOM,112);D(t,KICK,114);N('choir',52,t,.24,[60+i,61+i,67+i],104);t+=.25;i+=1
+    climb(R,z-.01,62,88,80,124,.03125)
+    # 9 a quarter of a second of nothing. Then the glass, and the flame goes out
+    s=C['burst'];z=C['dark'];climb(s,s+.24,88,97,110,126,.03125);x=s+.25;braam(x,.42,25,127);D(x,CRASH,124);shriek(x,.42,82,124);N('choir',52,x,.45,[62,63,68,74],120);war(x,x+.5,122);deep(x+.5,22,122,.25)
+    # 10 the dark. A heart. In every flash there are more of them, and every blow is harder. Between them somebody plays the lullaby far too slowly
+    s=C['dark'];z=C['near'];N('hum',95,s,z-s,[24,36],106);N('bass',43,s,z-s,[24,31],96)
+    for i,o in enumerate((.25,.75,1.5,2.0)):
+        t=s+o;deep(t,24+i,106+6*i,.4);N('strs',48,t,.16+.04*i,[74+2*i,75+2*i,80+2*i,86+2*i],98+8*i);N('orch',55,t,.2,[36+i,42+i,48+i],90+10*i);D(t,CRASH,64+14*i)
+        for j in range(2):q=t+.2+j*.15;q<z-.1 and D(q,TOM,58+10*i)
+    [N('box',10,s+.5+.25*i,.7,n,78) for i,n in enumerate((80,76,73,79,80,76,74,73,80,76)) if s+.5+.25*i<z-.1];hold(s+.5,z,[84,85],38,86);climb(z-.75,z,56,66,50,108)
+    # 11 they listen. The highest tone there is, and his heart, faster and faster
     s=C['near'];z=C['drop'];hold(s,z,[97],50,104);hold(s+.5,z,[98],40,104,'hold2');N('hum',95,s,z-s,[23,35],96);t=s
     while t<z-.06:D(t,KICK,100);D(t,TOM,78);k=(t-s)/(z-s);D(t+.09,KICK,70);t+=.33-.17*k
-    # 11 the drop falls: everything holds its breath
-    # 12 TIP. Nothing. Then the ear, and the strings run up
+    # 12 the drop falls: everything holds its breath
+    # 13 TIP. Nothing. Then the ears, and the strings run up
     s=C['tip'];z=C['mil'];climb(s+.42,z-.01,50,80,64,124,.03125);roll(s+.42,z-.02,40,124);N('horn',60,s+.42,z-s-.44,[38,39],112)
-    # 13 FOUND YOU: brass, choir, war drums
-    s=C['mil'];z=C['bang'];braam(s,.3,26,122);N('choir',52,s,z-s-.05,[62,63,68,74],116);D(s,CRASH,118);x=ED('milg');braam(x-.02,max(.2,z-x-.04),25,127);shriek(x-.02,max(.2,z-x-.04),81,122);D(x-.02,CRASH,110)
+    # 14 FOUND YOU: brass, choir, war drums
+    s=C['mil'];z=C['kick'];braam(s,.3,26,122);N('choir',52,s,z-s-.05,[62,63,68,74],116);D(s,CRASH,118);x=ED('milg');braam(x-.02,max(.15,z-x-.04),25,127);shriek(x-.02,max(.15,z-x-.04),81,122);D(x-.02,CRASH,110)
     for i in range(int((z-s-.05)/.0625)):t=s+i*.0625;D(t,TOM,112 if i%4==0 else 76);(i%4==0) and D(t,KICK,116)
-    # 14 three blows on the door
-    s=C['bang'];z=C['snap']
-    for o,n in((0,26),(.25,25),(.5,24)):N('orch',55,s+o,.14,[n+12,n+18,n+24,n+30],112);N('tuba',58,s+o,.16,[n,n+12],120);D(s+o,KICK,124);D(s+o,TOM,118);N('timp',47,s+o,.18,n+12,122)
-    N('hold2',44,s+.62,.12,[80,81],70)
-    # 15 her voice from outside: for the first time the lullaby has a right note in it
-    s=C['snap'];z=C['listen'];N('hum',95,s,z-s,[26,38],98);hold(s,z,[69,74],44,84);heart(s+.25,z,.5,102);N('bass',43,s,z-s,[26,33],90);[N('harp',46,s+.25*i+.25,.8,n-12,84) for i,n in enumerate((81,78,74,69,78,74,69)) if s+.25*i+.25<z-.1]
-    # 16 on tiptoe to the bolt. A clock
-    s=C['listen'];z=C['bolt'];clock(s,z,108);ost(s,z,[38,38,39,38],88,.25);N('hum',95,s,z-s,[24,36],104);heart(s+.25,z,.5,104);climb(s,z,50,56,54,84);N('cel',8,s+.5,.5,68,60);N('cel',8,s+1.0,.5,67,60)
-    # 17 metal on metal, three times. The strings pull with him
-    s=C['bolt'];z=C['look'];N('hum',95,s,z-s,[24,36],100);t=s
-    while t<z-.06:k=(t-s)/(z-s);D(t,KICK,96+16*k);D(t+.09,KICK,70);t+=.3-.14*k
-    for i,(o,d) in enumerate(((.12,.22),(.5,.24),(.86,.26))):climb(s+o,s+o+d,56+5*i,62+5*i,78+10*i,104+7*i,.03125)
-    hold(s,z,[85+0,86],46,100)
-    # 18 she looks down
-    s=C['look'];z=C['out'];N('hum',95,s,z-s,[23,35],108);N('pianolow',0,s,.5,[23,24,35],114);climb(s+.1,z-.01,54,82,62,126,.03125);roll(s+.36,z-.02,40,124)
-    # 19 out: brass, a door full of light, hope. And SLAM
-    s=C['out'];z=C['hug'];braam(s,.35,26,120);D(s,CRASH,120);N('choir',52,s,.8,[62,66,69,74],118);N('strs',48,s,.8,[62,66,69,74,78],108);[N('harp',46,s+.05+i*.0625,.3,62+[0,4,7,12,16,19,24,28][i%8],100) for i in range(8)]
-    for i in range(12):D(s+i*.0625,TOM,112 if i%4==0 else 78);(i%4==0) and D(s+i*.0625,KICK,112)
-    N('trp',56,s+.02,.3,[74,78],104);x=s+.9;deep(x,24,127,.35);N('orch',55,x,.2,[36,43,48],108)
-    # 20 her arms. Warm strings, harp, the lullaby as it should be
-    s=C['hug'];z=C['again'];N('warm',49,s,z-s,[50,57,62,66,69],104);N('warm',49,s+1.,max(.1,z-s-1.),[74,78],92);N('cello',43,s,z-s,[38,45],84);[N('box',10,s+.25*i,.7,n,104) for i,n in enumerate(RIGHT) if s+.25*i<z-.05];[N('harp',46,s+.125*i,.5,n,78) for i,n in enumerate((50,57,62,66,69,66,62,57)*3) if s+.125*i<z-.05]
-    # 21 the phone. The warm chord bends out of tune
-    s=C['again'];z=C['dmat'];ring(s,L['dmat']-.02,0,112);N('sour',49,s,z-s,[50,56,62,65,69],104);bend('sour',49,[(s+.02*i*z*0+i*(z-s)/20,-1.6*i/20) for i in range(21)]);N('hum',95,s+.25,z-s-.25,[25,37],104);deep(s+.5,25,120);shriek(s+.5,.25,78,104);heart(s+.5,z,.25,104)
-    # 22 "Do NOT open the door": a blow under MAT, two knives for two ears once the word is over
-    s=C['dmat'];z=C['quiz'];x=wd('dmat',2);E=ED('dmat');N('hum',95,s,z-s,[24,36],106);heart(s,z,.5,108);theme(s+.25,x-.1,-12,60);hold(s,x,[85,86],44,100);deep(x,24,124,.7);climb(x+.1,z,58,72,70,116);N('choir',52,x,z-x-.03,[60,61,67],90)
-    shriek(max(E,z-.22),max(.12,z-max(E,z-.22)-.02),80,112)
-    # 23 the question: a clock, her neck, and the phone again: straight into the beginning
-    s=C['quiz'];z=DUR;clock(s,z,112);N('hum',95,s,z-s,[24,36],106);braam(s+.02,.3,24,116);climb(s+.1,s+.75,40,58,84,112);deep(s+.75,24,122,.4);shriek(s+.75,.3,79,112);heart(s,z,.25,108);n=5;ring(z-n*.125,z,-n%8,110);climb(z-.5,z-.01,62,84,70,122,.03125)
+    # 15 the door flies open: light, trumpets, for the first time a bright chord
+    s=C['kick'];z=C['chase'];braam(s,.26,26,126);D(s,CRASH,124);N('choir',52,s,.6,[62,66,69,74],118);N('strs',48,s,.6,[62,66,69,74,78],112);N('trp',56,s+.02,.3,[74,78],110);[N('harp',46,s+.05+i*.0625,.3,62+[0,4,7,12,16,19,24,28][i%8],100) for i in range(8)];war(s+.25,z,112);ost(s+.25,z,[62,62,64,62,66,62,69,66],104);x=L['bhaago'];deep(x,26,112,.3);climb(ED('bhaago'),z-.01,66,80,84,120)
+    # 16 up the stairs. The whole house runs after them
+    s=C['chase'];z=C['slam'];g=s+1.125;war(s,z,126);ost(s,z,[62,62,63,62,65,62,68,67],120,.125,8);N('bass',43,s,z-s,[26,38],116);braam(s,.4,26,126);D(s,CRASH,120);N('choir',52,s,.95,[62,63,69,74],114);N('orch',55,g,.3,[38,44,50,56,62,68],127);shriek(g,.4,84,126);D(g,CRASH,122);braam(s+1.5,.4,28,126);D(s+1.5,CRASH,112);N('choir',52,s+1.5,z-s-1.55,[64,65,71,76],120);climb(s+1.5,z-.01,64,92,92,127);roll(z-.5,z-.01,60,126)
+    # 17 iron. Three blows, between them nothing
+    s=C['slam'];z=C['hug'];climb(s,s+.19,90,97,112,126,.03125)
+    for o,v,n in((.2,127,22),(.42,116,24),(.62,120,23)):deep(s+o,n,v,.16);N('orch',55,s+o,.12,[n+12,n+18,n+24],v-6)
+    D(s+.2,CRASH,122)
+    # 18 her arms. Warm strings, harp, the lullaby as it should be
+    s=C['hug'];z=C['again'];N('warm',49,s,z-s,[50,57,62,66,69],106);N('warm',49,s+1.,max(.1,z-s-1.),[74,78],94);N('cello',43,s,z-s,[38,45],88);[N('box',10,s+.25*i,.7,n,104) for i,n in enumerate(RIGHT+[81,78]) if s+.25*i<z-.05];[N('harp',46,s+.125*i,.5,n,78) for i,n in enumerate((50,57,62,66,69,66,62,57)*3) if s+.125*i<z-.05]
+    # 19 the phone. The warm chord bends out of tune
+    s=C['again'];z=C['ask'];ring(s,z-.02,0,114);N('sour',49,s,z-s,[50,56,62,65,69],106);bend('sour',49,[(s+i*(z-s)/20,-1.6*i/20) for i in range(21)]);N('hum',95,s+.25,z-s-.25,[25,37],104);deep(s+.5,25,122);shriek(s+.5,.3,78,106);heart(s+.5,z,.25,106)
+    # 20 "Shall I run, or stay silent?" A clock, a heart, one deep blow for each choice. After his last word her head comes round, and it starts again
+    s=C['ask'];z=DUR;B=wd('ask',0);J=wd('ask',1);K=wd('ask',3);E=ED('ask')-.04;N('hum',95,s,z-s,[24,36],106);clock(s,E,110);heart(s+.25,E,.5,110);hold(s,E,[85,86],46,112);theme(s+.25,E-.05,-12,66,0);deep(B,25,118,.4);deep(K,23,126,.6);climb(J+.2,E,52,68,64,116);N('bass',43,s,E-s,[24,31],92)
+    x=math.floor(E*8+.5)/8;braam(x,z-x-.01,24,127);shriek(x,z-x-.02,81,126);D(x,CRASH,118);climb(x,z-.01,74,92,100,127,.03125);roll(x,z-.01,90,126)
 story()
 
 # ---------- play it

@@ -297,44 +297,38 @@ Views and likes from the public feed, comments include the channel's own replies
 - One voice recorder, or one listening test, at a time. Three big programs together ran out of memory.
 - Big camera hits: at full speed the shake flips from one picture to the next and looks like flicker. For strong hits give the shake a 4th number around .5 (`shake:[[.0,1.3,.5,.46]]`), then it swings slower and feels heavy. `glitch_test.py` finds such places.
 
-### Episode 2 (zombie-episode-2/), 29 December 2026
-**What the creator asked for:** "Start the part 2 ... more engaging and suspenseful, try not to make it funny", everything else stays as it is. So: no jokes at all in Episode 2. Fear, silence, one warm moment, a second shock.
+### Part 2 (zombie-episode-2/), 29 December 2026, second version (the one to post)
+**Where it goes:** Instagram only. Part 1 got 15K on Instagram and 2-3K on YouTube, so the creator continues the series there. YouTube needs other content (ideas at the end of this part).
 
-**New rule of the series:** the zombies repeat the voices they HEAR. That is how a zombie can sound like Mummy (and look like her).
+**What the creator asked for:** end with the boy saying "Bhaag jaaun ya chup rahun?", more force and a real zombie-apocalypse feeling, a start that people understand who did not see Part 1, and it must connect to Part 1. No jokes. (The first version, 35 s, is in the git history, commit 1bcc1d7.)
 
-**Episode 2 (zombie-episode-2.mp4, 35 s, 1050 pictures):**
-- 0.0 His phone rings: "MUMMY calling". Behind him stands Mummy, and for half a second we see her blind, glowing eyes. He does not. Then she closes them and smiles. "Mummy ka CALL?! Toh PHIR yeh KAUN hai?!" Her shadow on the wall slowly gets long ears.
-- 2.75 The phone, in Mummy's voice: "Beta! Jo tumhare SAATH hai... woh MAIN NAHI hoon!" On NAHI her eyes open: blind.
-- 6.0 A green claw on his shoulder, sweetly: "Kya hua, beta?"
-- 8.0 The phone: "Woh DEKH nahi sakti! Sirf SUNTI hai!" He waves a hand in front of her eyes, then her ears come out.
-- 11.0 The lantern dies. 12.0 Four flashes of lightning, each time she is nearer: "Beta... tum KAHAN ho?"
-- 15.0 One green foot with an anklet: CHHAN. 15.75 Her ear next to his face. Nobody breathes.
-- 17.0 A drop of sweat falls, slowly, in total silence. 17.5 TIP. 18.25 "MIL GAYE!"
-- 19.25 BANG BANG BANG on the door. She stops one inch from his nose. "Beta! DARWAZA kholo!" She goes to the door to listen.
-- 22.25 He sneaks to the bolt, right next to her claws. 23.5 The bolt creaks, three times. 24.75 She looks down at him.
-- 25.5 The door opens, the real Mummy pulls him out, the claws miss him, SLAM.
-- 26.75 A hug: "Main AA GAYI, beta!" On the wall behind her the shadow has long ears (the clue for the second viewing).
-- 29.0 The phone rings again: "MUMMY calling". "Beta! DARWAZA mat kholna!" Ears and claws come out, her head turns all the way round.
-- 33.0 Buttons A. BHAAG JAO / B. CHUP RAHO, two seconds, so there is time to read and to vote. The phone rings, and the last picture runs straight into the first one (loop).
+**zombie-episode-2.mp4, 35.5 s, 1065 pictures:**
+- 0.0 Where Part 1 stopped: KNOCK KNOCK, from behind the door "Beta! DARWAZA kholo!" (the very recording of Part 1), Mummy stands next to him. On screen: "ANDAR bhi MUMMY... BAHAR bhi?!". Then HER zombie ears and blind eyes come out. He does not see it.
+- 2.75 The street full of zombies, the house under siege: "Shhh! Zombies DEKH nahi sakte... sirf SUNTE hain!"
+- 5.75 TRRRING. Hundreds of heads turn, they run at the house.
+- 7.25 "MUMMY calling". "Mummy ka CALL?! Toh PHIR yeh KAUN hai?!" The phone: "Jo tumhare SAATH hai, woh MAIN NAHI hoon!"
+- 13.25 The claw: "Kya hua, beta?" The phone: "Zombies ROOP badal rahe hain!" The zombies at the window turn into Mummies one by one. The glass bursts.
+- 18.75 Dark, lightning, more Mummies with every flash. A drop of sweat. "MIL GAYE!"
+- 24.75 The door is torn open: "BHAAGO, beta!" (the Mummy who knocked at the start). Up the stairs, the whole house behind them, iron door.
+- 29.5 On the roof over the burning city, helicopter: "Main AA GAYI, beta!" The phone rings again: "MUMMY calling".
+- 33.0 The boy, last words: "BHAAG jaaun... ya CHUP rahun?!" Buttons A / B. Her head turns round, and it loops into the knock.
 
-It fits both answers to the question of Episode 1, so no voter is told that they were wrong.
+**Sound:** real public-domain recordings now (siren, fire, breaking glass, iron gates, thunder, helicopter, running feet; `audio/world/SOURCE.md`) on top of the zombie voices. The computer-made versions did not sound like a city under attack.
 
-**Open for Episode 3 (the comments decide, promised in the pinned comment):** A = he runs down the stairs, B = he stays silent. And where is the real Mummy who calls?
+**Build order** (inside `zombie-episode-2/`): the finished voice lines are in `audio/`. `python3 align.py`, `python3 timing.py`, `python3 music.py`, `python3 mix.py 1.35 --stems`, `./master.sh`. Picture: `W=4 node render.js all frames 1065`, `python3 glitch_test.py frames`, `CRF=18.7 ./build.sh frames zombie-episode-2.mp4`. Cover: `node render.js cover`. `prep_world.sh FOLDER` cuts the recordings again if they are downloaded anew.
 
-**Build order** (inside `zombie-episode-2/`): the finished lines are in `audio/`. `python3 align.py`, `python3 timing.py`, `python3 music.py`, `python3 mix.py 1.35 --stems`, `./master.sh`. Picture: `node render.js all frames 1050`, `python3 glitch_test.py frames`, `CRF=18.7 ./build.sh frames zombie-episode-2.mp4`, cover: `node render.js cover`.
-
-**Ready to use again:** `phoneAt()` + `callEar()` (the phone rings, talks, goes dark), `shadow()` / `makeShade()` (a shadow whose ears grow), `makeStairs()` (landing outside the flat), `makeFoot()` (anklet foot), `CL()` claws, `huddle()` (hug with ears, claws and a head that turns round), `room.doorTo()` with a door that really opens, sounds: ring tone in the key of the music, line noise, ghungroo, bolt, claws, breath.
+**Ready to use again:** `apocalypse.js` (burning street front, roof, stairs, army of Mummies, glass bursting), `siege()`, `lurk()`, `ghost()`, `huddle()`, `onRoof()` in `direct.js`.
 
 **Learned here:**
-- Suspense is quiet against loud: total silence before the drop, then the loudest moment. The quiet scenes are 8 dB softer than the shocks.
-- Calm story, busy camera: the first version moved only 56 pixels per picture (Episode 1: 80). Now there is a push or a pull on every important word (`node render.js motion` measures it).
-- A hand that closes sinks into a shoulder. Lay it on top, nearer to the camera, and bend the fingers only a little.
-- The title box must not cover Mummy's face: her face sits at 35 to 45 % of the picture height, the camera goes up, not in.
-- A real door needs a wall with a notch, not a wall with a hole that touches the border.
-- The monster's second, deeper voice under "MIL GAYE!" ate the g. Keep it below 900 Hz and 10 dB softer.
-- The strict letter test cannot hear "woh" well through the phone filter, Whisper can. The voice alone is perfect.
-- In a scene with two faces, both must be complete in the picture first, then the camera may go in. Look at every scene as a still: a half face is the first thing people see.
-- A lifted leg sticks out through a stiff skirt. Shorten the leg while the foot is up, and hide the anklet until the foot is down.
+- A recording of the real thing beats any computer-made effect for sirens, glass and iron.
+- A short silence in a voice line can be the closed mouth before a k or t: cutting it took the "te" out of "sakte". Check every cut line with the letter test.
+- A new episode should open on the last moment of the old one, with that very recording.
+- The last words matter most: try two takes of them in both listening tests.
+
+**YouTube ideas (not yet chosen).** The videos where Mummy's words come true got 32-34K (Phone, Taane, Do Minute), the zombie story 2K on YouTube. So stay with that family and end on a question:
+1. "Tarbooz ka BEEJ nigla toh pet mein PED ugega!"
+2. "Raat ko SEETI mat bajao... SAANP aayega!"
+3. "Chewing gum NIGLI toh pet mein CHIPAK jayegi!"
 
 ## Why do the videos stop at 31 to 34 thousand views? (public numbers, 29 December 2026)
 - Six videos in a row stopped between 31 and 34 thousand, whatever the topic was. So it is not the topic: YouTube shows every video to a first group of that size, and the reaction is not strong enough for the next, bigger group. (No official number exists for this, it is what our own row of videos shows.)

@@ -8,7 +8,7 @@ D=(glob.glob(os.path.expanduser("~/.cache/huggingface/hub/models--Harveenchadha-
 tk=Wav2Vec2CTCTokenizer.from_pretrained(D);fe=Wav2Vec2FeatureExtractor.from_pretrained(D);m=Wav2Vec2ForCTC.from_pretrained(D).eval()
 import unicodedata as U
 RAW=os.environ.get("RAW")                          # RAW=folder: look at raw takes (name_12) and also print where the last word stops
-T=dict(call="मम्मी का कॉल तो फिर ये कौन है",saath="बेटा जो तुम्हारे साथ है वो मैं नहीं हूँ",kya="क्या हुआ बेटा",sunti="वो देख नहीं सकती सिर्फ सुनती है",kahan="बेटा तुम कहाँ हो",milg="मिल गए",bahar="बेटा दरवाजा खोलो",aagayi="मैं आ गई बेटा",dmat="बेटा दरवाजा मत खोलना")
+T=dict(rule="जॉम्बी देख नहीं सकते सिर्फ सुनते हैं",call="मम्मी का कॉल तो फिर ये कौन है",saath="बेटा जो तुम्हारे साथ है वो मैं नहीं हूँ",kya="क्या हुआ बेटा",roop="बेटा जॉम्बी रूप बदल रहे हैं",kahan="बेटा तुम कहाँ हो",milg="मिल गए",bhaago="भागो बेटा",aagayi="मैं आ गई बेटा",ask="भाग जाऊँ या चुप रहूँ")
 if RAW:T.update(call="मम्मी का कॉल",yekaun="तो फिर ये कौन है",callk="मम्मी का कॉल तो ये कौन है",kahanho="बेटा तुम कहाँ हो",matk="बेटा दरवाजा मत खोलना")          # raw takes with another text or another name
 T={k:U.normalize("NFC",v) for k,v in T.items()}
 O=json.load(open("audio/starts.json")) if os.path.exists("audio/starts.json") else {}
