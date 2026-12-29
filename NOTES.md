@@ -303,7 +303,7 @@ Views and likes from the public feed, comments include the channel's own replies
 **New rule of the series:** the zombies repeat the voices they HEAR. That is how a zombie can sound like Mummy (and look like her).
 
 **Episode 2 (zombie-episode-2.mp4, 35 s, 1050 pictures):**
-- 0.0 His phone rings: "MUMMY calling". Behind him stands Mummy, eyes closed, smiling. "Mummy ka CALL?! Toh PHIR yeh KAUN hai?!" Her shadow on the wall slowly gets long ears.
+- 0.0 His phone rings: "MUMMY calling". Behind him stands Mummy, and for half a second we see her blind, glowing eyes. He does not. Then she closes them and smiles. "Mummy ka CALL?! Toh PHIR yeh KAUN hai?!" Her shadow on the wall slowly gets long ears.
 - 2.75 The phone, in Mummy's voice: "Beta! Jo tumhare SAATH hai... woh MAIN NAHI hoon!" On NAHI her eyes open: blind.
 - 6.0 A green claw on his shoulder, sweetly: "Kya hua, beta?"
 - 8.0 The phone: "Woh DEKH nahi sakti! Sirf SUNTI hai!" He waves a hand in front of her eyes, then her ears come out.
@@ -342,3 +342,6 @@ It fits both answers to the question of Episode 1, so no voter is told that they
 - Small channels that suddenly got millions: strong feeling about Maa and family, a surprise at the end, a series people wait for. Hardly ever a joke alone.
 - What follows for every video: one real feeling, one twist, one question that is easy to answer with A or B, an end that runs into the beginning.
 - Tools used for this: SnapUGC_Engagement (an AI that watches a clip and guesses how many people stay longer than 5 seconds, made from Snapchat videos, so it only helps to compare our own versions) and youtube-agent-skill (reads a retention file from YouTube Studio and names the second where people leave). Both are on GitHub, neither is stored here.
+- Scores of our videos, all with the same neutral text (share of viewers the tool expects after 5 seconds): Roti .39, Do Minute .43, Phone .47, Episode 1 .54, Taane .61, Asli Mummy .61, Episode 2 .47 to .50. The openings got better in the eyes of the tool, the views stayed the same. So the first seconds alone do not lift us above 34 thousand. What is missing is the reaction afterwards: likes, comments, sending it to somebody.
+- The title moves the score more than small changes in the picture: the same film gets .43 without a title and .72 to .75 with the best ones. Short sentences with a danger in them win ("She cannot see, she can only hear"), a plain series title or "wait for the end" loses. From now on every title is tested.
+- The tool did not like the glowing eyes at the start (.50 without, .47 with). They stay: the difference is small, and the viewer must know the danger before the boy does.

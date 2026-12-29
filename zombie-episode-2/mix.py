@@ -217,6 +217,8 @@ def story():
     # 23 her neck, all the way round. And the phone rings again
     s=C['quiz'];z=DUR;[fx(crack(),s+.1+.045*i,.75,-.35) for i in range(15)];fx(creak(.7,40,130),s+.08,.42,-.35);fx(fade(lp(z_(17,.8,1.3),1700),.2,.1),s+.1,.4,-.35);fx(thud(44,.8,.4),s+.76,.75);fx(tapclaw(900),s+.07,.32,-.4);fx(tapclaw(760),s+.31,.32,.4)
     n=5;fx(ringer(n*.125,-n%8),z-n*.125,.42,.15);fx(buzz(n*.125),z-n*.125,.28,.15)
+    # back at the start: for half a second something growls quietly behind him, then she closes her eyes (the random generator is put back, so the noise of all other sounds stays the same)
+    keep=rng.bit_generator.state;fx(fade(lp(z_(16,.62,.56),620),.012,.14),0.,.5,-.45);fx(fade(lp(sweep(.24,700,170,1.2,.25),1200),.03,.09),.4,.1,-.45);rng.bit_generator.state=keep
 steps=lambda a,z,d:[a+i*d for i in range(int((z-a)/d+1e-6)+1) if a+i*d<z-1e-3]
 story()
 # soft air on the steps of the camera

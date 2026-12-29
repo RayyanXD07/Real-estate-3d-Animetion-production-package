@@ -1,11 +1,14 @@
 # Post text: Zombie Apocalypse, Episode 2
 
 **YouTube title**
-Mummy Ka CALL Aaya... Toh Peeche KAUN Hai? 😱📞 #shorts
+Woh DEKH Nahi Sakti... Sirf SUNTI Hai 😱🧟 #shorts
+
+(35 titles tested. This one is the best in both checks together: 0.72 and 98 of 100, and it fits on a phone screen. "Yeh meri MUMMY nahi hai..." got 0.75 but only 66 of 100, it is cut off on phones. "Mummy ka CALL aaya..." got 0.56.)
 
 **Other titles to try**
+- Yeh Meri MUMMY Nahi Hai... Yeh Sirf SUNTI Hai 😱🧟 #shorts
 - 2 MUMMY, 1 ZOMBIE... Asli Kaun Hai? 😱🧟 #shorts
-- Phone Pe MUMMY... Toh Mere Peeche KAUN? 😱🧟 #shorts
+- Mummy Ka CALL Aaya... Toh Peeche KAUN Hai? 😱📞 #shorts
 
 **Description (YouTube)**
 Zombie Apocalypse, EPISODE 2 🧟
@@ -59,10 +62,11 @@ Tum hote toh kya karte? A. BHAAG JAO 🏃 ya B. CHUP RAHO 🤫? Comment karo �
 - Put both in one playlist: "Zombie Apocalypse 🧟".
 
 **Clues in the video (only for the creator, do not explain them on the first day)**
-- First second: the shadow behind Mummy grows long ears before anybody knows it.
+- First half second: her blind eyes glow behind him. He looks at the phone and does not see it. Then she closes them and smiles.
+- At "KAUN hai?!" the shadow behind Mummy grows long ears before anybody knows it.
 - In the hug: the shadow on the wall has long ears too. Nobody sees it the first time.
 - The zombies repeat the voices they HEAR. That is why there are two (or three?) Mummies.
-- The last picture runs straight into the first one: phone in his hand, "MUMMY calling". So the video plays in a circle.
+- The last picture runs straight into the first one: the same white eyes, the phone in his hand, "MUMMY calling". So the video plays in a circle.
 - It fits both answers of Episode 1: in the end he had to open the door, and that did not save him.
 
 **Replies for the first hour**

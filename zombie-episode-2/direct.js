@@ -94,7 +94,9 @@ ring(t,u,len){const mo=env('call'),A=WD('call',2),H=WD('call',3),K=WD('call',6),
   put(boy,KID.x,KID.z,PI+.03,.1*bell(u,K-.05,K+.2));boy.head.rotation.set(-.05,-.42*tn,.03*sin(t*31));boy.face({open:mo*1.05,wide:1.0,smile:-.25,lid:0,brow:-.5,browY:.65,pupil:lerp(.8,.62,tn),...(tn<.5?atCam(boy):{lookX:-.8,lookY:.35})});plant();
   const q=phoneAt(P,[.04,.06,-1],[.05,1,0],1,{ring:1});reach(boy,boy.R,q(.1,-.5,-.3),[1,-.8,0],[0,0,0],true);aim(boy,boy.R,[.1,1,0],[0,0,1]);boy.R.pose(.1);
   const w=back(seg(u,H-.06,H+.12));if(w>.4)pointAt(boy,boy.L,on(mum,0,-.4,.6),1.3,[-1,-.6,.1]);else{boy.L.to(-.95,.2+.4*w,.8,[-1,-.6,0],[-.9,0,.3]);boy.L.pose(.05,.05,.05,0,1)}
-  put(mum,-.95,11.6,PI+.05,-.5);mum.g.rotation.x=.08;mum.head.rotation.set(.06,-.04,.05*sin(t*1.7)+.16*e);sweet(mum,t);mum.face({open:0,wide:1.05,smile:lerp(.75,1.05,e),lid:.96,brow:0,browY:.35});
+  const o_=1-sm(seg(u,.4,.62));      // for half a second we see what he cannot see: blind eyes, right behind him. Then she closes them and smiles
+  put(mum,lerp(-.95,-1.12,o_),lerp(11.6,10.75,o_),PI+.05,lerp(-.5,-.98,o_));mum.g.rotation.x=lerp(.08,.2,o_);mum.head.rotation.set(lerp(.06,-.02,o_),-.04,lerp(.05*sin(t*1.7)+.16*e,.2+.02*sin(t*23),o_));sweet(mum,t);if(u<.7)mum.X.blind(1,lerp(.5,1.25,o_));
+  mum.face({open:0,wide:lerp(1.05,1.2,o_),smile:lerp(lerp(.75,1.05,e),1.15,o_),lid:lerp(.96,.05,o_),brow:.4*o_,browY:.35-.1*o_});
   shadow(-5.05,6.5,1.5,cl(e*1.02),.86,sin(t*3))},
 // 2. "Beta! The one who is with you..."
 saath(t,u,len){const S_=WD('saath',3)-CUT.saath;mood(t,[-2,5.6,9.5],{from:[10,1.4,-16],k:1.02,ph:2.6,at:V(-3.6,5.6,7.6)});const mo=env('saath');
