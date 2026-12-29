@@ -175,7 +175,7 @@ Channel: https://youtube.com/@survivorsrow
 - Not known from outside: "Stayed to watch" and "Average percentage viewed". Only the creator's YouTube Studio shows them.
 - Topic rule: pick what people are living through this week (now: winter).
 
-### Second look: the format is the wall (27 December 2026, 6 PM India time)
+### Second look: the format is the wall (27 December 2026, 6 PM India time; wrong, see the 29 December check at the end of this file)
 - Compare videos at the same age, never by the number of the day. Taane had 6,151 views after 3.2 hours. Roti also had about 6K after 3.2 hours and went on to 33.9K. A new video needs about a day.
 - **Taane, checked again on 28 December 2026, 3:40 PM India time:** 6,151 views after 3.2 hours, 7,899 after 6.9 hours, **31,064 after 24.8 hours** (72 likes). The "only 6K" of the first evening said nothing: most views come between hour 7 and hour 25. Same end point as the four before it.
 - Five videos in a row (literal joke, many different gags, new place every second or two) all head for the same 28K to 34K, whatever the length, hour or topic. The last big jump (3K to 34K) came from a new format, not from more polish.
@@ -217,3 +217,22 @@ Channel: https://youtube.com/@survivorsrow
 - Even better: one voice leads (.95) and the other two stay behind it (.5). With three equal voices "asli" turned into "aski".
 - A single short shout needs its own moment. "BACHAO" was swallowed as long as the next line started before it had ended, and its soft b needs the music to step aside for a tenth of a second.
 - The very first picture has to be a turning point of the movement (nothing moves for an instant) and gets no motion blur at all. With blur his face was smeared.
+
+## 24-hour check of "Asli Mummy KAUN?" (29 December 2026, 3:47 PM India time)
+Views and likes from the public feed, comments include the channel's own replies.
+
+| Video | Length | Views | Likes | Comments | Likes plus comments per 1,000 views |
+|---|---|---|---|---|---|
+| **Asli Mummy** (24 h old) | 31s | 30,254 | 152 | **19** | **5.7** |
+| Taane (49 h) | 19s | 31,705 | 71 | 1 | 2.3 |
+| Do Minute | 30s | 32,508 | 119 | 9 | 3.9 |
+| Phone | 29s | 33,253 | 178 | 3 | 5.4 |
+| Roti | 24s | 34,004 | 75 | 10 | 2.5 |
+| Kitna Bada | 20s | 34,044 | 61 | 5 | 1.9 |
+
+- **First evening twice as strong:** 16,597 views at 10:12 PM. Taane had 7,899 at the same time of day, posted 40 minutes earlier in the day.
+- **Best reaction of the six, same end point.** Nine viewers wrote, six picked a letter (B 3, A 2, C 1), three explained their choice with real clues: no bindi, the keys, the room behind the video call.
+- **Correction: the format is not the wall.** This one had a new format, a new hook, another length and another hour, and still lands at about 30K after a day. All six get about 24 to 26 hours, in waves (evening, pause from 2 to 9 AM, next day until the afternoon), then it stops at 30K to 34K.
+- What the hourly numbers show: the first 16.6K views brought 128 likes, the next 13.7K only 24. Taane got 15,000 views between 10 PM and midnight without a single new like, Roti's last 6,373 views brought 3. The first audience likes the videos, the wider audience passes by, then YouTube stops.
+- Best guess, not proven: the wider audience has to understand the video in one second, even without Hindi and without sound. Next test: one very simple idea, big numbers or pictures instead of sentences, and one question that is only answered at the very end.
+- Idea offered next, waiting for the creator's OK: "TEEN tak ginungi!" with the title question "TEEN ke baad KYA hota hai?" (1, 2, 2.5, 2.75, 3, silence, Mummy does not know either, then her own Mummy starts to count). After that "Asli Mummy" Part 2, which was promised in the comments.
