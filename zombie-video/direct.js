@@ -17,8 +17,8 @@ function track(u,K){let a=null,p={fov:34,roll:0,yaw:0,pitch:0};for(const[t,v,e]o
 function shoot(t,u,K,{shake=[],beat=.045,drift=1,low=.5}={}){
   const c=track(u,K),bt=mod(t,.5),p=min(1,bt/.06)*exp(-max(0,bt-.06)*8),d=c.h*(1-beat*p)/2/tan(c.fov*rad/2),k=drift*min(1,c.fov/36);
   const yaw=(c.yaw+k*2.4*sin(t*1.9))*rad,pit=(c.pitch+k*1.2*sin(t*2.7+1))*rad;let sx=0,sy=0,sr=0;
-  for(const[a,g,l]of shake)if(tf-t+u>=a&&u<a+l){      // a jolt starts between two frames, never while the shutter is open (that would show everything twice)
-    const q=.42*g*(1-(u-a)/l)**1.5;sx+=q*sin(t*97);sy+=q*cos(t*83+1);sr+=q*3*sin(t*71)}
+  for(const[a,g,l,v=1]of shake)if(tf-t+u>=a&&u<a+l){      // a jolt starts between two frames, never while the shutter is open (that would show everything twice)
+    const q=.42*g*(1-(u-a)/l)**1.5;if(v<1){const w=u-a;sx+=q*sin(w*97*v+.9);sy+=q*cos(w*83*v+.5);sr+=q*3*sin(w*71*v+.6)}else{sx+=q*sin(t*97);sy+=q*cos(t*83+1);sr+=q*3*sin(t*71)}}      // 4th number under 1: a heavy, slower swing for the big hits. At full speed a big jolt flips from picture to picture and looks like flicker
   cam.fov=c.fov;cam.aspect=1080/1920;cam.position.set(c.x+sin(yaw)*cos(pit)*d,max(low,c.y+sin(pit)*d),c.z+cos(yaw)*cos(pit)*d);
   cam.up.set(0,1,0);cam.lookAt(c.x,c.y,c.z);cam.rotateZ((c.roll+k*1.5*sin(t*2.2+2)+sr)*rad);cam.translateX(sx*c.h*.085);cam.translateY(sy*c.h*.085);cam.updateProjectionMatrix();cam.updateMatrixWorld();cam.userData.d=max(2,d)}
 
@@ -130,7 +130,7 @@ rush(t,u,len){outside([0,4,-24]);street.to(t);room.g.visible=false;const go=9+u*
     const m=on(hero,0,-.62,.92);hero.g.position.copy(cam.position).addScaledVector(f,d).sub(m)}return{black:sm(seg(u,len-.09,len-.03))}},
 // 9. they all run into the glass. She spins round, and there they are
 slam(t,u,len){const D=[0,.02,.13,.2,.27],hit=i=>out(seg(u,D[i],D[i]+.07));inside(t,[.8,7,-2.6]);street.to(t);pushing(t);const tn=sm(seg(u,.14,.48)),j=bell(u,.03,.3);wall(t,{hit,jaw:.6,mad:.6*(1-sm(seg(u,.45,.9)))});room.glass.crack(.05+.27*out(seg(u,.03,.4)));room.rattle(t,exp(-u*4));
-  shoot(t,u,[[0,{x:.35,y:7.3,z:-2.6,yaw:-3,pitch:1,h:11.8,fov:36}],[.12,{h:11.2}],[.56,{x:1.2,y:7.7,h:8.0,yaw:-26,pitch:2}],[len,{x:1.2,y:7.75,h:7.3,yaw:-30}]],{shake:[[.0,1.3,.5],[.2,.6,.4]]});
+  shoot(t,u,[[0,{x:.35,y:7.3,z:-2.6,yaw:-3,pitch:1,h:11.8,fov:36}],[.12,{h:11.2}],[.56,{x:1.2,y:7.7,h:8.0,yaw:-26,pitch:2}],[len,{x:1.2,y:7.75,h:7.3,yaw:-30}]],{shake:[[.0,1.3,.5,.46],[.2,.6,.4,.46]]});
   put(mum,lerp(1.5,2.1,tn),lerp(-1.5,-2.4,tn),lerp(-.1,-2.05,tn),.5*j);mum.g.rotation.x=.2*sm(seg(u,.4,.62));locks(t,.5*j+.2*bell(u,.3,.8),-1.1*bell(u,.12,.55));mum.head.rotation.set(-.12,-.1*(1-tn),0);mum.face({open:.75*(1-sm(seg(u,.5,.75)))+.12,wide:.8,smile:-.5,lid:0,brow:-.45,browY:.8,pupil:lerp(.8,.55,tn),lookX:0,lookY:.1});
   const h=1-sm(seg(u,.45,.8));mum.L.to(lerp(-.8,-1.35,h),lerp(-.2,1.35,h),.5,[-1,-.5,0],[-.8,0,-.3]);mum.R.to(lerp(.8,1.35,h),lerp(-.2,1.35,h),.5,[1,-.5,0],[-.8,0,.3]);mum.L.pose(.05,.05,.05,0,1);mum.R.pose(.05,.05,.05,0,1)},
 // 10. nose to nose, and nothing happens. They are blind, they only hear
@@ -148,8 +148,8 @@ hic(t,u,len){const w=ST('hic')-CUT.hic,mo=env('hic'),j=bell(u,w,w+.3),k=1-back(s
   sound(u-w,on(boy,0,-.55,1.1),.8,4)},
 // 12. every head snaps round to him
 heads(t,u,len){const k=out(seg(u,.02,.17));inside(t,[.4,7,-2.6]);street.to(t);pushing(t);wall(t,{hit:i=>1-.45*bell(u,.0+.02*i,.16+.02*i),jaw:.25+.7*k,mad:k,turn:k,ear:.55+.7*k});room.glass.crack(lerp(.32,.55,sm(seg(u,.12,.42))));room.rattle(t,exp(-abs(u-.15)*7));
-  shoot(t,u,[[0,{x:.5,y:7.3,z:-4,yaw:5,pitch:0,h:10.4,fov:42}],[.14,{h:9.0,yaw:2},'out'],[.3,{h:8.7}],[len,{x:.45,y:7.5,h:7.2,yaw:-3,roll:-4},'in']],{shake:[[.13,.9,.45]]});
-  put(mum,2.2,-2.1,-.75);mum.head.rotation.set(.05,.3,.05*sin(t*20));mum.face({open:.1,wide:.6,smile:-.7,lid:0,brow:-.5,browY:.8,pupil:.6,...gaze(mum,V(BX,5.6,BZ))});for(const[H,x]of[[mum.L,-1],[mum.R,1]]){reach(mum,H,on(mum,x*.98,-.25,.62),[x,-.6,.1],[-1.3,-x*.5,x*.5]);H.pose(.1)}},
+  shoot(t,u,[[0,{x:.55,y:7.3,z:-4,yaw:5,pitch:0,h:10.4,fov:42}],[.14,{x:.75,h:9.3,yaw:2},'out'],[.3,{x:.85,h:9.0}],[len,{x:1.0,y:7.45,h:7.9,yaw:-3,roll:-4},'in']],{shake:[[.13,.9,.45,.46]]});
+  put(mum,1.85,-2.1,-.75);mum.head.rotation.set(.05,.3,.05*sin(t*20));mum.face({open:.1,wide:.6,smile:-.7,lid:0,brow:-.5,browY:.8,pupil:.6,...gaze(mum,V(BX,5.6,BZ))});for(const[H,x]of[[mum.L,-1],[mum.R,1]]){reach(mum,H,on(mum,x*.98,-.25,.62),[x,-.6,.1],[-1.3,-x*.5,x*.5]);H.pose(.1)}},
 // 13. "Hold your breath!"
 saans(t,u,len){const a=back(seg(u,-.02,.2)),mo=env('saans'),R_=WD('saans',1)-CUT.saans,i=sm(seg(u,R_+.1,len));rear(t,[-1.2,6,BZ]);
   shoot(t,u,[[0,{x:-.55,y:6.3,z:BZ,yaw:172,pitch:3,h:9.4,fov:38}],[.22,{x:-.75,h:8.4,yaw:175}],[R_-.02,{h:8.1}],[R_+.13,{x:-.85,y:6.35,h:7.2,yaw:180,roll:-4},'out'],[len,{x:-1.0,y:6.2,h:6.7,yaw:184}]],{shake:[[.05,.4,.25],[R_,.3,.25]]});
@@ -158,13 +158,13 @@ saans(t,u,len){const a=back(seg(u,-.02,.2)),mo=env('saans'),R_=WD('saans',1)-CUT
   reach(mum,mum.R,on(boy,.05,-.6,1.13),[.3,-1,.7],[0,0,0],true);aim(mum,mum.R,[-1,.12,.2],[0,.1,-1]);mum.R.pose(.12);const f=back(seg(u,.12,.32));reach(mum,mum.L,on(mum,-.2,-1.0,1.2).lerp(mum.g.localToWorld(V(-1,.1,.6)),1-f),[-1,-.7,0],[-1.5,0,.1]);mum.L.pose(1,0,1)},
 // 14. he holds it. He really tries
 puff(t,u,len){const w=ST('hik')-CUT.puff,mo=env('hik'),p=sm(seg(u,-.05,w*.75)),x=u>=w?1:0,b=bell(u,w,w+.35),q=1-back(seg(u,w,w+.07));rear(t,[BX,5.4,BZ]);
-  shoot(t,u,[[0,{x:BX,y:5.65,z:BZ,yaw:178,pitch:3,h:5.4,fov:40}],[w-.03,{y:5.6,h:4.1,yaw:181,roll:-3},'in'],[w+.09,{y:5.75,h:6.4,yaw:176,roll:5},'out'],[len,{h:6.9,yaw:174}]],{shake:[[w,1.1,.35]]});
+  shoot(t,u,[[0,{x:BX,y:5.65,z:BZ,yaw:178,pitch:3,h:5.4,fov:40}],[w-.03,{y:5.6,h:4.1,yaw:181,roll:-3},'in'],[w+.09,{y:5.75,h:6.4,yaw:176,roll:5},'out'],[len,{h:6.9,yaw:174}]],{shake:[[w,1.1,.35,.5]]});
   put(boy,BX,BZ,PI+.03,.6*b);boy.g.position.x+=.035*sin(t*76)*p*(1-x);boy.head.rotation.set(-.25*b,0,.05*sin(t*64)*p*(1-x));boy.X.puff(p*cl(q));boy.X.flush(.85*p*(x?cl(1-(u-w)*3):1));boy.face({open:x?max(mo,.9*b):0,wide:x?1:.45,smile:-.5,lid:x?.7*bell(u,w-.01,w+.09):0,brow:lerp(-.35,-.55,p),browY:.3+.5*p+.3*b,pupil:lerp(.85,.45,p),lookX:0,lookY:.1});plant();
   for(const[H,s]of[[boy.L,-1],[boy.R,1]]){H.to(s*lerp(.95,1.3,b),lerp(-.05,.95,b),lerp(.55,.5,b),[s,-.4,-.2],[-.4,0,0]);H.pose(x?.05:.95,undefined,undefined,0,x)}
   sound(u-w,on(boy,0,-.55,1.1),1.3,9)},
 // 15. the glass is about to break
 krack(t,u,len){const g=u<.12?.55+.17*out(u/.12):u<.36?.72+.1*out((u-.3)/.06):.82+.14*out((u-.5)/.08);inside(t,[0,7,-2.6]);street.to(t);pushing(t);wall(t,{hit:i=>1-.5*bell(u,.02*i,.14+.02*i)-.5*bell(u,.28+.02*i,.42+.02*i),jaw:.98,mad:1,turn:1,ear:1.2});room.glass.crack(g);room.rattle(t,1.2-u);
-  shoot(t,u,[[0,{x:.5,y:7.3,z:-4.2,yaw:-10,pitch:0,h:10.2,fov:44}],[.16,{x:.2,y:7.6,h:7.2,yaw:-4,roll:4},'out'],[.44,{x:-.1,h:6.2,yaw:2,roll:-3}],[len,{x:-.4,y:7.9,h:4.1,yaw:6,roll:3},'in']],{shake:[[.0,1.2,.3],[.3,1,.25],[.5,1.2,.25]]});shards(u)},
+  shoot(t,u,[[0,{x:.5,y:7.3,z:-4.2,yaw:-10,pitch:0,h:10.2,fov:44}],[.16,{x:.2,y:7.6,h:7.2,yaw:-4,roll:4},'out'],[.44,{x:-.1,h:6.2,yaw:2,roll:-3}],[len,{x:-.4,y:7.9,h:4.1,yaw:6,roll:3},'in']],{shake:[[.0,1.2,.3,.5],[.3,1,.25,.5],[.5,1.2,.25,.5]]});shards(u)},
 // 16. so she takes the only weapon she trusts
 chap(t,u,len){const A=WD('chap',1)-CUT.chap,Q=WD('chap',2)-CUT.chap,mo=env('chap'),up=back(seg(u,.1,.34)),g=back(seg(u,Q-.05,Q+.12)),x=1.5,z=1.6;rear(t,[x,6.5,z]);
   shoot(t,u,[[0,{x:x-.5,y:3.9,z:z-.6,yaw:166,pitch:-3,h:5.2,fov:42}],[.1,{y:3.7,h:4.9}],[.34,{x:x-.55,y:7.55,h:7.6,yaw:174,pitch:-10,roll:-3},'out'],[A,{h:7.4}],[A+.12,{x:x-.6,y:7.7,h:6.5,yaw:180,pitch:-9,roll:3},'out'],[Q,{h:6.4}],[Q+.14,{x:x-.45,y:7.8,h:5.7,yaw:186,pitch:-7,roll:-3},'out'],[len,{h:5.3,yaw:190}]],{shake:[[.12,.4,.25],[A,.45,.25],[Q,.35,.25]]});
@@ -181,7 +181,7 @@ fly(t,u,len){const p=flight(u),lag=lerp(.31,.17,sm(seg(u,.6,1.2))),c=flight(u-la
 // 18. bonk. And now the taxi screams
 alarm(t,u,len){const on_=u>.07?(mod(u-.07,.25)<.14?1:.12):0,ds=o=>Math.hypot(o.x-TAXI.x,o.z-TAXI.z);outside([-3.4,4,-68]);room.g.visible=false;street.to(t);street.alarm(on_,t);glow.position.set(-3.4,8.5,-70);glow.color.set('#ffa53a');glow.intensity=260*on_;
   horde.to(t,{hear:o=>cl((u*190-ds(o))/16),f:TAXI,rush:max(0,u-.2)*66,run:u>.2,ring:7.6,skip:nearTaxi});
-  shoot(t,u,[[0,{x:-3.4,y:3.4,z:-69,yaw:22,pitch:12,h:10.5,fov:42}],[.1,{h:9.6}],[.36,{x:-3.4,y:2.6,z:-70,h:22,yaw:15,pitch:42,roll:-3}],[.62,{h:27,yaw:4,pitch:50}],[len,{x:-3.0,h:39,yaw:-12,pitch:54,roll:2},'io']],{shake:[[.02,1,.4]]});
+  shoot(t,u,[[0,{x:-3.4,y:3.4,z:-69,yaw:22,pitch:12,h:10.5,fov:42}],[.1,{h:9.6}],[.36,{x:-3.4,y:2.6,z:-70,h:22,yaw:15,pitch:42,roll:-3}],[.62,{h:27,yaw:4,pitch:50}],[len,{x:-3.0,h:39,yaw:-12,pitch:54,roll:2},'io']],{shake:[[.02,1,.4,.46]]});
   const v=u-.03,b=V(TAX.x+3*v,TAX.y+max(0,11*v-13*v*v),TAX.z+5*v);slipper(v<.02?flight(1.5+v):b,[12.7+v*13,v*5,.3],2.1);if(b.y<TAX.y+.01&&v>.2)SLP.visible=false;
   thin.L.forEach((l,i)=>{const a=u-.08-i*.25;if(a<=0||a>.9)return;l.visible=true;l.position.set(TAXI.x,5,TAXI.z);l.rotation.set(PI/2,0,0);l.scale.setScalar(4+a*46);l.material.opacity=.8*(1-a/.9)})},
 // 19. the window is empty
@@ -191,7 +191,7 @@ phew(t,u,len){const s=sm(seg(u,.06,.4)),o_=bell(u,.1,.62);inside(t,[0,6.4,-1]);s
   put(boy,-1.75,-.55,.25,-.08*s);boy.g.rotation.x=.05;boy.head.rotation.set(-.2*o_+.1*s,.1,-.1*s);boy.face({open:.45*o_,wide:.55,smile:.3,lid:lerp(.05,.6,s)-.5*sm(seg(u,.8,.95)),brow:-.35,browY:.5,...atCam(boy)});plant();boy.L.to(-.8,-.35,.35);boy.R.to(.8,-.35,.35)},
 // 20. knock, knock, knock
 knock(t,u,len){const K=[.0,.25,.5],s=max(...K.map(k=>u>=k?exp(-(u-k)*13):0));rear(t,[0,6,9],{from:[7,17,-9]});room.doorTo(t,{s:1.3*s});const tn=sm(seg(u,.02,.2));
-  shoot(t,u,[[0,{x:-.3,y:6.2,z:9,yaw:183,pitch:4,h:15.5,fov:40}],[.06,{h:14.2},'out'],[.25,{h:13.9}],[.31,{x:-.5,y:6,z:12,h:11.8},'out'],[.5,{h:11.5}],[.56,{x:-.6,y:5.7,z:16,h:10.6,yaw:180},'out'],[len,{h:8.3,roll:2}]],{shake:[[.0,.9,.22],[.25,.9,.22],[.5,1,.3]]});
+  shoot(t,u,[[0,{x:-.3,y:6.2,z:9,yaw:183,pitch:4,h:15.5,fov:40}],[.06,{h:14.2},'out'],[.25,{h:13.9}],[.31,{x:-.5,y:6,z:12,h:11.8},'out'],[.5,{h:11.5}],[.56,{x:-.6,y:5.7,z:16,h:10.6,yaw:180},'out'],[len,{h:8.3,roll:2}]],{shake:[[.0,.9,.22,.5],[.25,.9,.22,.5],[.5,1,.3,.5]]});
   put(mum,2.1,7.0,lerp(PI+.3,.16,tn),.25*bell(u,0,.2));mum.face({});locks(t,.4*bell(u,.05,.4),.5*bell(u,.05,.4));mum.L.to(-.9,.3,.7,[-1,-.5,0]);mum.R.to(.9,.3,.7,[1,-.5,0]);put(boy,-2.7,7.2,lerp(PI-.3,-.1,tn),.35*bell(u,0,.22));boy.face({});plant();boy.L.to(-.85,.2,.5);boy.R.to(.85,.2,.5);dust(u,K)},
 // 21. "Zombies do not knock, Mummy!"
 nahi(t,u,len){const mo=env('knock'),K=WD('knock',2)-CUT.nahi,N_=WD('knock',3)-CUT.nahi,Z_=WD('knock',1)-CUT.nahi,q=back(seg(u,N_-.08,N_+.14)),l=sm(seg(u,Z_-.12,Z_+.04));inside(t,[-.4,6,4],{from:[-5,9,15]});street.to(t);far(t);room.glass.crack(.96);room.glass.prints(.8);

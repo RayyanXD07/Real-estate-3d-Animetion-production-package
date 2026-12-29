@@ -295,3 +295,4 @@ Views and likes from the public feed, comments include the channel's own replies
 - A boy's "KHOLUN" sounded like "kholo". No take was clean enough, moving one resonance of the vowel fixed it (`vowel.py`). Also: no orchestra hit on the first beat of a word.
 - The mirror image and the shadows are drawn once per picture, not once per blur step. Same look, much faster.
 - One voice recorder, or one listening test, at a time. Three big programs together ran out of memory.
+- Big camera hits: at full speed the shake flips from one picture to the next and looks like flicker. For strong hits give the shake a 4th number around .5 (`shake:[[.0,1.3,.5,.46]]`), then it swings slower and feels heavy. `glitch_test.py` finds such places.
