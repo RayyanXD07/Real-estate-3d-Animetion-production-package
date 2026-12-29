@@ -236,3 +236,11 @@ Views and likes from the public feed, comments include the channel's own replies
 - What the hourly numbers show: the first 16.6K views brought 128 likes, the next 13.7K only 24. Taane got 15,000 views between 10 PM and midnight without a single new like, Roti's last 6,373 views brought 3. The first audience likes the videos, the wider audience passes by, then YouTube stops.
 - Best guess, not proven: the wider audience has to understand the video in one second, even without Hindi and without sound. Next test: one very simple idea, big numbers or pictures instead of sentences, and one question that is only answered at the very end.
 - Idea offered next, waiting for the creator's OK: "TEEN tak ginungi!" with the title question "TEEN ke baad KYA hota hai?" (1, 2, 2.5, 2.75, 3, silence, Mummy does not know either, then her own Mummy starts to count). After that "Asli Mummy" Part 2, which was promised in the comments.
+
+## 29 December 2026: beach video stopped, new ideas
+- The creator asked for Mummy and the boy at the beach with a giant wave behind them. Halfway through (voices, sound and all shots roughly done) the creator stopped it: "didn't like it". Do not bring it back.
+- Next time: show a 5-second hook first and wait for the OK before building the whole video.
+- Pitched instead, waiting for the creator's pick (same Mummy, boy and voices, suspense with a question at the end):
+  1. **ASLI BETA KAUN?!** (Asli Mummy Part 2): "Mere BED ke NEECHE koi hai!" Under the bed is the same boy: "Mere BED ke UPAR koi hai!" Mummy tests both with homework and lauki, then prefers the fake one.
+  2. **MUMMY itni SWEET kyun hai?!**: pizza, no school, free phone. The nicer she is, the scarier it gets. Reason: guests are sitting behind him.
+  3. **SHEESHE mein KAUN hai?!**: in the mirror Mummy stands behind him, but when he turns round nobody is there.
