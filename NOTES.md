@@ -296,3 +296,47 @@ Views and likes from the public feed, comments include the channel's own replies
 - The mirror image and the shadows are drawn once per picture, not once per blur step. Same look, much faster.
 - One voice recorder, or one listening test, at a time. Three big programs together ran out of memory.
 - Big camera hits: at full speed the shake flips from one picture to the next and looks like flicker. For strong hits give the shake a 4th number around .5 (`shake:[[.0,1.3,.5,.46]]`), then it swings slower and feels heavy. `glitch_test.py` finds such places.
+
+### Episode 2 (zombie-episode-2/), 29 December 2026
+**What the creator asked for:** "Start the part 2 ... more engaging and suspenseful, try not to make it funny", everything else stays as it is. So: no jokes at all in Episode 2. Fear, silence, one warm moment, a second shock.
+
+**New rule of the series:** the zombies repeat the voices they HEAR. That is how a zombie can sound like Mummy (and look like her).
+
+**Episode 2 (zombie-episode-2.mp4, 34.5 s, 1035 pictures):**
+- 0.0 His phone rings: "MUMMY calling". Behind him stands Mummy, eyes closed, smiling. "Mummy ka CALL?! Toh PHIR yeh KAUN hai?!" Her shadow on the wall slowly gets long ears.
+- 2.75 The phone, in Mummy's voice: "Beta! Jo tumhare SAATH hai... woh MAIN NAHI hoon!" On NAHI her eyes open: blind.
+- 6.0 A green claw on his shoulder, sweetly: "Kya hua, beta?"
+- 8.0 The phone: "Woh DEKH nahi sakti! Sirf SUNTI hai!" He waves a hand in front of her eyes, then her ears come out.
+- 11.0 The lantern dies. 12.0 Four flashes of lightning, each time she is nearer: "Beta... tum KAHAN ho?"
+- 15.0 One green foot with an anklet: CHHAN. 15.75 Her ear next to his face. Nobody breathes.
+- 17.0 A drop of sweat falls, slowly, in total silence. 17.5 TIP. 18.25 "MIL GAYE!"
+- 19.25 BANG BANG BANG on the door. She stops one inch from his nose. "Beta! DARWAZA kholo!" She goes to the door to listen.
+- 22.25 He sneaks to the bolt, right next to her claws. 23.5 The bolt creaks, three times. 24.75 She looks down at him.
+- 25.5 The door opens, the real Mummy pulls him out, the claws miss him, SLAM.
+- 26.75 A hug: "Main AA GAYI, beta!" On the wall behind her the shadow has long ears (the clue for the second viewing).
+- 29.0 The phone rings again: "MUMMY calling". "Beta! DARWAZA mat kholna!" Ears and claws come out, her head turns all the way round.
+- 33.0 Buttons A. BHAAG JAO / B. CHUP RAHO. The phone rings, and the last picture runs straight into the first one (loop).
+
+It fits both answers to the question of Episode 1, so no voter is told that they were wrong.
+
+**Open for Episode 3 (the comments decide, promised in the pinned comment):** A = he runs down the stairs, B = he stays silent. And where is the real Mummy who calls?
+
+**Build order** (inside `zombie-episode-2/`): the finished lines are in `audio/`. `python3 align.py`, `python3 timing.py`, `python3 music.py`, `python3 mix.py 1.35 --stems`, `./master.sh`. Picture: `node render.js all frames 1035`, `python3 glitch_test.py frames`, `./build.sh frames zombie-episode-2.mp4`, cover: `node render.js cover`.
+
+**Ready to use again:** `phoneAt()` + `callEar()` (the phone rings, talks, goes dark), `shadow()` / `makeShade()` (a shadow whose ears grow), `makeStairs()` (landing outside the flat), `makeFoot()` (anklet foot), `CL()` claws, `huddle()` (hug with ears, claws and a head that turns round), `room.doorTo()` with a door that really opens, sounds: ring tone in the key of the music, line noise, ghungroo, bolt, claws, breath.
+
+**Learned here:**
+- Suspense is quiet against loud: total silence before the drop, then the loudest moment. The quiet scenes are 8 dB softer than the shocks.
+- Calm story, busy camera: the first version moved only 56 pixels per picture (Episode 1: 80). Now there is a push or a pull on every important word (`node render.js motion` measures it).
+- A hand that closes sinks into a shoulder. Lay it on top, nearer to the camera, and bend the fingers only a little.
+- The title box must not cover Mummy's face: her face sits at 35 to 45 % of the picture height, the camera goes up, not in.
+- A real door needs a wall with a notch, not a wall with a hole that touches the border.
+- The monster's second, deeper voice under "MIL GAYE!" ate the g. Keep it below 900 Hz and 10 dB softer.
+- The strict letter test cannot hear "woh" well through the phone filter, Whisper can. The voice alone is perfect.
+
+## Why do the videos stop at 31 to 34 thousand views? (public numbers, 29 December 2026)
+- Six videos in a row stopped between 31 and 34 thousand, whatever the topic was. So it is not the topic: YouTube shows every video to a first group of that size, and the reaction is not strong enough for the next, bigger group. (No official number exists for this, it is what our own row of videos shows.)
+- Likes: ours 0.33 %. Videos of 43 other animation channels (625 videos): 30 to 50 thousand views 1.75 %, 1 to 3 million views 1.36 %, above that 1.43 % (medians). People watch ours, but they do not react.
+- Small channels that suddenly got millions: strong feeling about Maa and family, a surprise at the end, a series people wait for. Hardly ever a joke alone.
+- What follows for every video: one real feeling, one twist, one question that is easy to answer with A or B, an end that runs into the beginning.
+- Tools used for this: SnapUGC_Engagement (an AI that watches a clip and guesses how many people stay longer than 5 seconds, made from Snapchat videos, so it only helps to compare our own versions) and youtube-agent-skill (reads a retention file from YouTube Studio and names the second where people leave). Both are on GitHub, neither is stored here.

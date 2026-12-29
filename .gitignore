@@ -53,3 +53,11 @@ zombie-video/audio/_*.wav
 zombie-video/*.json
 !zombie-video/package.json
 zombie-video/reel-cover.png
+# built again by the scripts in zombie-episode-2
+zombie-episode-2/audio/music.wav
+zombie-episode-2/audio/mix.wav
+zombie-episode-2/audio/final.wav
+zombie-episode-2/audio/_*.wav
+zombie-episode-2/*.json
+!zombie-episode-2/package.json
+zombie-episode-2/reel-cover.png
