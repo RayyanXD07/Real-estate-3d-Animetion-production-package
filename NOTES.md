@@ -341,3 +341,9 @@ Views and likes from the public feed, comments include the channel's own replies
 - Scores of our videos, all with the same neutral text (share of viewers the tool expects after 5 seconds): Roti .39, Do Minute .43, Phone .47, Episode 1 .54, Taane .61, Asli Mummy .61, Episode 2 .47 to .50. The openings got better in the eyes of the tool, the views stayed the same. So the first seconds alone do not lift us above 34 thousand. What is missing is the reaction afterwards: likes, comments, sending it to somebody.
 - The title moves the score more than small changes in the picture: the same film gets .43 without a title and .72 to .75 with the best ones. Short sentences with a danger in them win ("She cannot see, she can only hear"), a plain series title or "wait for the end" loses. From now on every title is tested.
 - The tool did not like the glowing eyes at the start (.50 without, .47 with). They stay: the difference is small, and the viewer must know the danger before the boy does.
+
+### Part 3 (zombie-episode-3/), 30 December 2026
+- Story: he throws the ringing phone off the roof and all of them jump after the sound. A helicopter brings the real Mummy, who proves it with his teddy. Then he hears everything, even her heartbeat, the scratch turns green and his ears grow. Ending question: A. MUMMY JAO or B. SAATH RAHO. 30 s.
+- Only the two approved voices, so Mummy says the line about not taking a zombie up (no new voice for the helicopter man).
+- Edit `direct.js` for camera and acting. Timing comes from the recorded lines (`timing.py`), mix with `python mix.py 1.15`, then `master.sh`.
+- Learned: with the mix, the take first chosen for "jao" made "peeche" sound like "beeche". Always listen to the finished film, not only the raw take.
