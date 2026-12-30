@@ -330,7 +330,7 @@ Views and likes from the public feed, comments include the channel's own replies
 2. "Raat ko SEETI mat bajao... SAANP aayega!"
 3. "Chewing gum NIGLI toh pet mein CHIPAK jayegi!"
 
-**30 December, 11:38 UTC (public numbers):** Part 1 on YouTube grew from 2.1K (29 December) to 9.7K with 108 likes (1.1 %, two to three times our usual). The creator now continues the series on YouTube too, so "Instagram only" above no longer holds. "Teen Mummy" stands at 31.6K.
+**30 December, 11:38 UTC (public numbers):** Part 1 on YouTube grew from 2.1K (29 December) to 9.7K with 108 likes (1.1 %, two to three times our usual). The public feed can lag by hours behind the real count, so ask the creator before saying that a video has stopped. The creator now continues the series on YouTube too, so "Instagram only" above no longer holds. "Teen Mummy" stands at 31.6K.
 
 ## Why do the videos stop at 31 to 34 thousand views? (public numbers, 29 December 2026)
 - Six videos in a row stopped between 31 and 34 thousand, whatever the topic was. So it is not the topic: YouTube shows every video to a first group of that size, and the reaction is not strong enough for the next, bigger group. (No official number exists for this, it is what our own row of videos shows.)
