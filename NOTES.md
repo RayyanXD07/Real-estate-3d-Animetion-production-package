@@ -355,3 +355,4 @@ Views and likes from the public feed, comments include the channel's own replies
 - The narrator is a stand-in made from the channel's two old videos: `ref_narrator.wav` (saved in `voices/`), or only pieces of one of the two videos. Text with commas in the right places and "एआई" as one word sounded best. Replace it when the owner sends a real recording.
 - Boy: "जीत ली" is clear, "जीती" is not.
 - Glyph test: every picture letter is drawn with Noto Color Emoji on a canvas, so that font has to be installed.
+- "भूल" was heard as "भूज" in one narrator take, also without music. Listen to the raw take first (`tools/voice/listen.py`) before changing the mix.

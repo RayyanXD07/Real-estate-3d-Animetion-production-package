@@ -184,7 +184,7 @@ def story():
     # 0 the drone dives out of the clouds, the whole city clicks off
     s=0.;z=C['phone'];b=wd('agar',7);air(s,z,.16);fx(sweep(1.2,300,2600,1.1,.55),s,.55);fx(drone(b),s,.07,.3);fx(ding2(1700),s+.45,.16,.3);fx(power(1.15),b,.62);fx(thud(46,.9,.4),b,.9);fx(switch(60,1.),b+.02,.5,-.2);fx(switch(40,1.1),b+.1,.35,.5);fx(sweep(1.,2600,300,1.2,.25),b,.45);wh(b+1.6,.45,.4)
     # 1 beep, beep, wrong
-    s=C['phone'];z=C['road'];f=wd('chehra',5);wh(s+.05,.4,.3);air(s,z,.07);[fx(beep(1500+120*(i%2),.06),s+.5+.25*i,.13,-.3) for i in range(int((f-s-.6)/.25))];fx(wrong(),f,.42,-.2);low(f,.5);wh(L['arre']+.05,.35,.3,False)
+    s=C['phone'];z=C['road'];f=wd('chehra',5);wh(s+.05,.4,.3);air(s,z,.07);[fx(beep(1500+120*(i%2),.06),s+.5+.25*i,.13,-.3) for i in range(int((f-s-.6)/.25))];fx(wrong(),f,.3,-.2);low(f,.35);wh(L['arre']+.05,.35,.3,False)
     # 2 horns everywhere, the drone climbs
     s=C['road'];z=C['spam'];b=wd('map',10);wh(s+.05,.4,.3);fx(drone(z-s,.5,1.),s,.06,.2);air(s,z,.1)
     for i,(o,f,p) in enumerate(((.25,392,-.6),(.62,330,.5),(1.1,440,.7),(1.42,294,-.7),(1.95,370,.2),(2.3,415,-.4),(2.75,311,.6),(3.1,392,-.6),(3.5,349,.4))):
@@ -248,7 +248,7 @@ ee=lambda a,b:np.sqrt((np.abs(Fv[:,(fq>=a)&(fq<b)])**2).mean((0,1)));hs,vo=ee(35
 bk=lambda F:istft(F*gf[None],**G)[1].T[:N]
 M=bk(Fm);S=bk(Fs)
 # lines that need even more room, the hook first of all: every word has to be clear. name=(music, effects)
-ROOM=dict(agar=(.6,.45),chehra=(.75,.6),map=(.7,.5),spam=(.7,.45),aap=(.75,.6))
+ROOM=dict(agar=(.6,.45),chehra=(.5,.35),map=(.7,.5),spam=(.7,.45),aap=(.75,.6))
 talks=uniform_filter1d(maximum_filter1d((np.abs(V).max(1)>.02).astype(float),int(.05*SR)),int(.024*SR))      # only while a word is really heard: in the pauses the music is back at once
 for k,(gm,ge) in ROOM.items():
     z=np.zeros(N);z[max(0,int((L[k]-.05)*SR)):int((L[k]+LD[k]+.01)*SR)]=1;z=(z*talks)[:,None];M*=1-z*(1-gm);S*=1-z*(1-ge)

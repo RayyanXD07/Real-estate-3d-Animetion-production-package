@@ -35,7 +35,7 @@ for n,c in T.items():
 L={};C={'hook':0.};end=lambda n:L[n]+D[n]
 L['agar']=.1                                             # drone over the glowing city, midnight
 C['phone']=up(end('agar')+.45);L['chehra']=C['phone']+.1   # morning: the phone does not know him
-L['arre']=end('chehra')+.12
+L['arre']=C['phone']+3.33
 C['road']=up(end('arre')+.1);L['map']=C['road']+.1         # every road is full
 C['spam']=up(end('map')+.45);L['spam']=C['spam']+.1        # the messages
 L['lottery']=end('spam')+.3
