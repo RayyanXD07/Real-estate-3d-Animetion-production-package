@@ -1,0 +1,12 @@
+import * as THREE from 'three';import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';
+import{makePerson}from'./characters.js';import{makeSky,makeCity,makeFace,makeTerrace,makeCars,makeAuto,makePhone,makeSpam,makeBank,makeDesk,makeClouds,makeRipple}from'./city.js';import{direct}from'./direct.js';
+await Promise.all(['900 56px Inter','800 48px Inter'].map(f=>document.fonts.load(f)));await document.fonts.load('60px "Noto Color Emoji"').catch(()=>{});
+const T=await(await fetch('audio/timing.json')).json(),lip=await(await fetch('audio/lip.json')).json();
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});r.setSize(1080,1920,false);
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.8;
+const sc=new THREE.Scene();sc.fog=new THREE.Fog('#a9d2f7',220,1000);const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const key=new THREE.DirectionalLight('#fff3e6',2);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.normalBias=.04;key.shadow.radius=4;
+const hemi=new THREE.HemisphereLight('#cfe4ff','#7f93ad',.8),rim=new THREE.DirectionalLight('#dbe9ff',1),lamp=new THREE.PointLight('#ffc27a',0,60,1.5);sc.add(key,key.target,hemi,rim,rim.target,lamp);
+const P={sky:makeSky(),city:makeCity(),face:makeFace(),ter:makeTerrace(),cars:makeCars(),auto:{g:makeAuto()},phone:makePhone(),spam:makeSpam(),bank:makeBank(),desk:makeDesk(),clouds:makeClouds(),rip:makeRipple()},boy=makePerson();
+P.city.g.add(P.cars.g,P.auto.g,P.bank.g);sc.add(P.sky.m,boy.g,P.bank.card);for(const k of['city','face','ter','phone','spam','desk','clouds','rip'])sc.add(P[k].g);
+await direct({r,sc,key,hemi,rim,lamp,T,lip,boy,P});

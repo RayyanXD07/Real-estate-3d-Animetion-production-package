@@ -69,3 +69,11 @@ zombie-episode-3/audio/_*.wav
 zombie-episode-3/*.json
 !zombie-episode-3/package.json
 zombie-episode-3/reel-cover.png
+# built again by the scripts in ai-band-video
+ai-band-video/audio/music.wav
+ai-band-video/audio/mix.wav
+ai-band-video/audio/final.wav
+ai-band-video/audio/_*.wav
+ai-band-video/*.json
+!ai-band-video/package.json
+ai-band-video/reel-cover.png

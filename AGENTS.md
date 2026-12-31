@@ -24,7 +24,8 @@ The videos are drawn by code, not by paid AI video tools. Read NOTES.md for the 
 Cover, Instagram caption with hashtags, pinned comment, YouTube title, description and tags, and which video to set as "Related video".
 
 ## Where things are
-- `zombie-episode-3/`: newest episode. Copy it to start the next one.
+- `ai-band-video/`: newest "what if" video (kid + narrator, no Mummy). Copy it for the next "what if" video; its city, traffic and terrace are in `city.js`.
+- `zombie-episode-3/`: newest zombie episode. Copy it to start the next one.
   - `timing.py` cuts, captions, timing from the recorded lines
   - `direct.js` camera and acting (`SHOT`), props, cover (`coverPose`)
   - `music.py` music, `mix.py` voices and effects, `master.sh` loudness, `build.sh` video file
@@ -64,3 +65,6 @@ Built on Linux. On Windows use WSL (Ubuntu), or the paths and shell scripts need
 Parts 1 and 2 are posted. Part 3 is made, with post text in `zombie-episode-3/post.md`; ask whether it is posted.
 Part 3 ends: the boy has been scratched, his ears grow, Mummy must choose: A. MUMMY JAO or B. SAATH RAHO, and his eyes start to glow.
 Before writing Part 4, ask what the comments on Part 3 chose.
+
+## "What if" videos
+First one: `ai-band-video/` (Agar AI 1 din ke liye BAND ho jaye?). Kid as the only main character, narrator, drone shots, look like the skill `zach-d-films`. The narrator is a stand-in until the owner sends a clean recording of the real one.

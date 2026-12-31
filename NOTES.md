@@ -347,3 +347,11 @@ Views and likes from the public feed, comments include the channel's own replies
 - Only the two approved voices, so Mummy says the line about not taking a zombie up (no new voice for the helicopter man).
 - Edit `direct.js` for camera and acting. Timing comes from the recorded lines (`timing.py`), mix with `python mix.py 1.15`, then `master.sh`.
 - Learned: with the mix, the take first chosen for "jao" made "peeche" sound like "beeche". Always listen to the finished film, not only the raw take.
+
+## "Agar AI 1 din ke liye BAND ho jaye?" (folder ai-band-video)
+- First "what if" video with the kid as the only main character (no Mummy) and the narrator. Look and shot rules follow the skill `zach-d-films` in `artemnovitckii/claude-animation-skills`: clean blue sky, simple shapes, whip cuts, one ripple ring, captions of 1 to 3 words. No code of it is used, only the style.
+- The city, traffic, terrace, phone, messages, bank machine and desk are in `city.js` and can be used again. `level(-80)` = we are up on the terrace, `level(0)` = down in the street. `screens(t,R,A,B)` switches the city's screens in a wave (R = radius).
+- Drone shots: near houses the camera must go up along a road (yaw near 0) until it is above the roofs (about 110 units), and only then turn. Otherwise it flies through a house and the picture is one flat colour.
+- The narrator is a stand-in made from the channel's two old videos: `ref_narrator.wav` (saved in `voices/`), or only pieces of one of the two videos. Text with commas in the right places and "एआई" as one word sounded best. Replace it when the owner sends a real recording.
+- Boy: "जीत ली" is clear, "जीती" is not.
+- Glyph test: every picture letter is drawn with Noto Color Emoji on a canvas, so that font has to be installed.
