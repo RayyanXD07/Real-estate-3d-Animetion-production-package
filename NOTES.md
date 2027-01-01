@@ -356,3 +356,9 @@ Views and likes from the public feed, comments include the channel's own replies
 - Boy: "जीत ली" is clear, "जीती" is not.
 - Glyph test: every picture letter is drawn with Noto Color Emoji on a canvas, so that font has to be installed.
 - "भूल" was heard as "भूज" in one narrator take, also without music. Listen to the raw take first (`tools/voice/listen.py`) before changing the mix.
+- Version 2 (32 s instead of 37): lively voice takes, fewer gaps, colour grade, gravity and textures.
+  - "Robotic" voice: takes whose pitch hardly moves (spread under about 7 half tones) sound like a machine. Exaggeration .6 to .85 and text without extra commas helped. In the mix, a room echo, a fast leveller and too much 2 to 5 kHz made it worse; they are gone.
+  - A deep boom or a buzz on top of "भूल" hides the last letter. Put such hits after the word.
+  - `textures.js`: surfaces worked out in the shader (cloth, denim, plaster, wood, paper...). Keep the bumps small or the shirt looks like corn.
+  - Gravity: `GR`, `drop()`, `jump()`, `wob()` in `direct.js`. Everything that falls uses them. `GR_` changes the colour grade (`LOOKS`) inside one shot.
+  - A change that happens in the middle of a frame gives one mixed picture: snap its time to a whole frame.

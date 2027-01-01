@@ -91,7 +91,7 @@ def story():
     s=0.;b=wd('agar',7);z=C['phone'];hit(s,(38,50,57,62,65),104);groove(s,b-.05,3,102);[N('glock',9,s+.125*i,.2,[86,89,93,98][i%4],66) for i in range(int(b/.125))];roll(b-.5,b,20,96)
     off(b);clock(math.ceil((b+.75)*2)/2,z,92);N('hum',95,b+.3,z-b-.3,[26,38],100);hold(b+.9,z,[74,81],36,84);deep(wd('agar',11),26,116,.5);climb(z-.5,z,57,69,50,100)
     # 1 morning: light and cheeky. The phone says no
-    s=C['phone'];z=C['road'];f=wd('chehra',5);hit(s,(50,57,62,65,69),84);groove(s,f,1,98);pad(s,f,0,60);N('brass',61,f,.16,[56,59,62],92);N('brass',61,f+.2,.45,[55,58,61],94);deep(f,29,96,.4);groove(up_(f+.7),z,2,96,1);D(z-.125,SNARE,90);roll(z-.35,z,30,84)
+    s=C['phone'];z=C['road'];f=wd('chehra',5);hit(s,(50,57,62,65,69),84);groove(s,f,1,98);pad(s,f,0,60);e=ED('chehra');N('brass',61,e-.03,.12,[56,59,62],92);deep(e-.03,29,92,.3);groove(up_(e+.1),z,2,96,1);D(z-.125,SNARE,90);roll(z-.35,z,30,84)
     # 2 the roads: the groove gets heavy, brass like horns
     s=C['road'];z=C['spam'];b=wd('map',10);hit(s,(46,53,58,62,65),92);groove(s,b,2,102,1);pad(s,b,1,66);[N('brass',61,s+.5+i,.14,[65,66],84) for i in range(int(b-s-.4))];climb(b-.6,b,58,74,50,108);braam(b,.6,26,112);groove(b+.06,z,3,108,0)
     # 3 the messages: too many notes, then silence and one plop
@@ -105,7 +105,7 @@ def story():
     # 6 midnight again: a held breath, then all of the lights and the whole band
     s=C['back'];z=C['eye'];b=wd('raat',4);N('hum',95,s,b-s,[26,38],98);clock(s,b-.3,96);hold(s,b,[69,74],40,96);roll(b-.75,b,20,112);climb(b-.75,b-.02,57,81,50,112);hit(b,(38,50,57,62,65),118);N('choir',52,b,z-b,[62,65,69,74],100);groove(b,z,3,112,0);[N('glock',9,b+.0625*i,.2,[74,77,81,86,89,93,98,93][i%8],80) for i in range(int((z-b)/.0625))]
     # 7 it saw everything: the music stops, two cold notes, one sting
-    s=C['eye'];z=C['ask'];N('hum',95,s,z-s,[25,37],104);[N('box',10,s+.1+.25*i,.5,n,100) for i,n in enumerate((81,80,81,80))];deep(s+.02,25,112,.6);braam(s+1.2,.75,25,122);shriek(s+1.2,.6,79,108);D(s+1.2,CRASH,104);roll(z-.4,z,30,96)
+    s=C['eye'];z=C['ask'];N('hum',95,s,z-s,[25,37],104);[N('box',10,s+.1+.25*i,.5,n,100) for i,n in enumerate((81,80,81,80))];deep(s+.02,25,112,.6);braam(s+.95,.7,25,122);shriek(s+.95,.6,79,108);D(s+.95,CRASH,104);roll(z-.4,z,30,96)
     # 8 the question: the full groove, a hit for A and for B, a rush back into the clouds
     s=C['ask'];z=DUR;E=ED('aap');a=E-.55;hit(s,(50,57,62,65,69),88);groove(s,z-.02,3,102,0);pad(s,z,0,66);N('brass',61,a,.2,[62,65,69,74],104);N('brass',61,a+.45,.25,[60,64,67,72],104);climb(z-.5,z-.01,62,86,60,112);roll(z-.5,z-.01,30,100)
 up_=lambda x,g=.25:math.ceil(round(x/g,3))*g

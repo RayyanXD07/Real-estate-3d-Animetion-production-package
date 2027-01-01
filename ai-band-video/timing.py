@@ -34,16 +34,16 @@ for n,c in T.items():
     if len(W.get(n,[]))!=len(c):W[n]=[round(D[n]*i/len(c),3) for i in range(len(c))]
 L={};C={'hook':0.};end=lambda n:L[n]+D[n]
 L['agar']=.1                                             # drone over the glowing city, midnight
-C['phone']=up(end('agar')+.45);L['chehra']=C['phone']+.1   # morning: the phone does not know him
-L['arre']=C['phone']+3.33
-C['road']=up(end('arre')+.1);L['map']=C['road']+.1         # every road is full
-C['spam']=up(end('map')+.45);L['spam']=C['spam']+.1        # the messages
-L['lottery']=end('spam')+.3
-C['bank']=up(end('lottery')+.15);L['bank']=C['bank']+.1    # the bank machine sleeps
-C['home']=up(end('bank')+.3);L['homework']=C['home']+.3    # he has to do it himself
-C['back']=up(end('homework')+.35);L['raat']=C['back']+.1   # midnight: everything comes back
-C['eye']=up(end('raat')+.3)                                # his phone has something to say
-C['ask']=C['eye']+2.;L['aap']=C['ask']+.1
+C['phone']=up(end('agar')+.22);L['chehra']=C['phone']+.06   # morning: the phone does not know him
+L['arre']=end('chehra')+.1
+C['road']=up(end('arre')+.06);L['map']=C['road']+.06         # every road is full
+C['spam']=up(end('map')+.3);L['spam']=C['spam']+.06        # the messages
+L['lottery']=end('spam')+.16
+C['bank']=up(end('lottery')+.02);L['bank']=C['bank']+.06    # the bank machine sleeps
+C['home']=up(end('bank')+.14);L['homework']=C['home']+.12    # he has to do it himself
+C['back']=up(end('homework')+.3);L['raat']=C['back']+.06   # midnight: everything comes back
+C['eye']=up(end('raat')+.12)                                # his phone has something to say
+C['ask']=C['eye']+1.75;L['aap']=C['ask']+.06
 dur=up(end('aap')+.75)
 caps=[]
 for n,c in T.items():

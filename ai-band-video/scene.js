@@ -1,5 +1,5 @@
 import * as THREE from 'three';import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';
-import{makePerson}from'./characters.js';import{makeSky,makeCity,makeFace,makeTerrace,makeCars,makeAuto,makePhone,makeSpam,makeBank,makeDesk,makeClouds,makeRipple}from'./city.js';import{direct}from'./direct.js';
+import{makePerson}from'./characters.js';import{makeSky,makeCity,makeFace,makeTerrace,makeCars,makeAuto,makePhone,makeSpam,makeBank,makeDesk,makeClouds,makeRipple,makeDust}from'./city.js';import{direct}from'./direct.js';import{texture,dress}from'./textures.js';
 await Promise.all(['900 56px Inter','800 48px Inter'].map(f=>document.fonts.load(f)));await document.fonts.load('60px "Noto Color Emoji"').catch(()=>{});
 const T=await(await fetch('audio/timing.json')).json(),lip=await(await fetch('audio/lip.json')).json();
 const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});r.setSize(1080,1920,false);
@@ -7,6 +7,14 @@ r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=T
 const sc=new THREE.Scene();sc.fog=new THREE.Fog('#a9d2f7',220,1000);const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
 const key=new THREE.DirectionalLight('#fff3e6',2);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.normalBias=.04;key.shadow.radius=4;
 const hemi=new THREE.HemisphereLight('#cfe4ff','#7f93ad',.8),rim=new THREE.DirectionalLight('#dbe9ff',1),lamp=new THREE.PointLight('#ffc27a',0,60,1.5);sc.add(key,key.target,hemi,rim,rim.target,lamp);
-const P={sky:makeSky(),city:makeCity(),face:makeFace(),ter:makeTerrace(),cars:makeCars(),auto:{g:makeAuto()},phone:makePhone(),spam:makeSpam(),bank:makeBank(),desk:makeDesk(),clouds:makeClouds(),rip:makeRipple()},boy=makePerson();
-P.city.g.add(P.cars.g,P.auto.g,P.bank.g);sc.add(P.sky.m,boy.g,P.bank.card);for(const k of['city','face','ter','phone','spam','desk','clouds','rip'])sc.add(P[k].g);
+const P={sky:makeSky(),city:makeCity(),face:makeFace(),ter:makeTerrace(),cars:makeCars(),auto:{g:makeAuto()},phone:makePhone(),spam:makeSpam(),bank:makeBank(),desk:makeDesk(),clouds:makeClouds(),rip:makeRipple(),dust:makeDust()},boy=makePerson();
+P.city.g.add(P.cars.g,P.auto.g,P.bank.g);sc.add(P.sky.m,boy.g,P.bank.card);for(const k of['city','face','ter','phone','spam','desk','clouds','rip','dust'])sc.add(P[k].g);
+// surfaces
+dress(boy.g,c=>c==='e8c02c'?['cloth',{bump:.007}]:c==='1d4f9e'?['denim',{bump:.012}]:0);
+P.city.g.children.forEach((o,i)=>{if(!o.isMesh||!o.material.isMeshStandardMaterial)return;const c=o.material.color.getHexString();if(o.material.emissiveMap)texture(o.material,'plaster',{scale:.55,bump:.10});else if(c==='4fae4a')texture(o.material,'leaf',{bump:.35});else if(c==='7a4f2c')texture(o.material,'wood',{bump:.05});else if(c==='7f93b5'||c==='20242e')return;else texture(o.material,'concrete',{scale:.8,bump:.05})});
+P.ter.cl.forEach(({p})=>dress(p,()=>['weave',{scale:.7,bump:.014}]));
+dress(P.ter.g,(c,o)=>o.material.map?['clay',{scale:.8,bump:.07}]:['20242e','2c313d','9aa3b5','e8edf5','eef2f8','8a93a6'].includes(c)?['metal',{}]:['3f9b45','57b554'].includes(c)?['leaf',{scale:1.6,bump:.12}]:c==='a4552f'?['wood',{scale:1,bump:.04}]:c==='c8643c'?['clay',{scale:1.5,bump:.05}]:['plaster',{scale:.8,bump:.07}]);
+dress(P.desk.g,(c,o)=>['b8733c','8f5426'].includes(c)?['wood',{scale:.9,bump:.04}]:o.material.map||c==='fff8e6'?['paper',{bump:.02}]:['2b3350','ffd24a','ffb020','f3d3a0','ff6b81'].includes(c)?0:['weave',{scale:.8,bump:.01}]);
+dress(P.spam.g,()=>['paper',{scale:1.6,bump:.03}]);dress(P.cars.g,c=>c==='ffffff'?['paint',{}]:0);dress(P.auto.g,c=>['1f9d55','ffc92e'].includes(c)?['paint',{}]:0);
+dress(P.bank.g,c=>c==='aeb8cb'?['concrete',{scale:1,bump:.05}]:['1d56c9','123a94'].includes(c)?['plaster',{scale:.8,bump:.05}]:['e9eef7','c3ccdd','ffb020'].includes(c)?['metal',{}]:0);
 await direct({r,sc,key,hemi,rim,lamp,T,lip,boy,P});

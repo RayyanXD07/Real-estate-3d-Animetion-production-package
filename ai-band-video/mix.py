@@ -184,28 +184,28 @@ def story():
     # 0 the drone dives out of the clouds, the whole city clicks off
     s=0.;z=C['phone'];b=wd('agar',7);air(s,z,.16);fx(sweep(1.2,300,2600,1.1,.55),s,.55);fx(drone(b),s,.07,.3);fx(ding2(1700),s+.45,.16,.3);fx(power(1.15),b,.62);fx(thud(46,.9,.4),b,.9);fx(switch(60,1.),b+.02,.5,-.2);fx(switch(40,1.1),b+.1,.35,.5);fx(sweep(1.,2600,300,1.2,.25),b,.45);wh(b+1.6,.45,.4)
     # 1 beep, beep, wrong
-    s=C['phone'];z=C['road'];f=wd('chehra',5);wh(s+.05,.4,.3);air(s,z,.07);[fx(beep(1500+120*(i%2),.06),s+.5+.25*i,.13,-.3) for i in range(int((f-s-.6)/.25))];fx(wrong(),f,.3,-.2);low(f,.35);wh(L['arre']+.05,.35,.3,False)
+    s=C['phone'];z=C['road'];f=wd('chehra',5);wh(s+.05,.4,.3);air(s,z,.07);[fx(beep(1500+120*(i%2),.06),s+.5+.25*i,.13,-.3) for i in range(int((f-s-.6)/.25))];fx(wrong(),ED('chehra')-.03,.26,-.2);low(ED('chehra')-.03,.35);wh(L['arre']+.05,.35,.3,False);low(L['arre']+.27,.35)
     # 2 horns everywhere, the drone climbs
     s=C['road'];z=C['spam'];b=wd('map',10);wh(s+.05,.4,.3);fx(drone(z-s,.5,1.),s,.06,.2);air(s,z,.1)
     for i,(o,f,p) in enumerate(((.25,392,-.6),(.62,330,.5),(1.1,440,.7),(1.42,294,-.7),(1.95,370,.2),(2.3,415,-.4),(2.75,311,.6),(3.1,392,-.6),(3.5,349,.4))):
         if s+o<z-.2:fx(horn(f,.16+.08*(i%3)),s+o,.17,p)
     for o,f,p in((.03,392,-.5),(.1,311,.5),(.22,440,0),(.5,349,-.7),(.62,415,.7)):fx(horn(f,.3),b+o,.3,p)
-    wh(b+.35,.6,.6);low(b,.6)
+    wh(b+.35,.6,.6);low(b+.31,.6);fx(creak(.22,160,320),b+.33,.16);fx(boing(150,.4),b+.33,.2);fx(creak(.3,300,170),s+.45,.08,-.4)
     # 3 a flood of messages, then his head pops out
     s=C['spam'];z=C['bank'];l=L['lottery'];wh(s+.05,.35,.3);t=s+.35;i=0
     while t<l-.5:fx(ding2(1200+170*(i%6)),t,.12+.05*min(1,(t-s)/2),.8*math.sin(i*2.4));t+=max(.07,.3-.1*(t-s));i+=1
     for i in range(90):t=s+.45+(l-s-.6)*rng.random()**.7;fx(paper(),t,.17,rng.uniform(-.8,.8))
     fx(sweep(l-s-.4,400,2600,1.,.8),s+.4,.24);fx(plop(200),l-.12,.6);fx(boing(260,.4),l-.08,.3);[fx(paper(),l+o,.2,p) for o,p in((.3,.5),(.7,-.5),(1.1,.3))]
     # 4 the machine snores, then it says no
-    s=C['bank'];z=C['home'];b=wd('bank',7);wh(s+.4,.4,.5,False);fx(snore(.9),s+.9,.24,.3);[fx(click(1800),s+.35+.35*i,.16,.1) for i in range(5)];fx(wrong(),b,.5,.2);low(b,.6);fx(boing(330,.35),b+.06,.3,.3);fx(ding(2600,.3),b+1.05,.16,-.2);wh(b+.75,.35,.3)
+    s=C['bank'];z=C['home'];b=wd('bank',7);wh(s+.4,.4,.5,False);fx(snore(.9),s+.9,.24,.3);[fx(click(1800),s+.35+.35*i,.16,.1) for i in range(5)];fx(wrong(),b,.5,.2);low(b,.6);fx(boing(330,.35),b+.06,.3,.3);wh(b+.3,.25,.3,True,-.2);[fx(click(1500),b+o,g,-.3) or fx(ding(2100,.18),b+o,g*.5,-.3) for o,g in((.675,.34),(.99,.2),(1.10,.1))]
     # 5 books, books, books
     s=C['home'];z=C['back'];m=wd('homework',3);wh(s+.03,.35,.3,False)
-    for i in range(23):t=s+.25+.3+i*.055;t<z-.05 and fx(wood(120+7*(i%9),.14),t,.2 if t<m-.1 or t>m+.1 else .1,-.7 if i%2 else .7)
-    low(m,.6);wh(z-.35,.45,.45)
+    for i in range(23):t=s+.2+.32+i*.055;t<z-.05 and fx(wood(120+7*(i%9),.14),t,.2 if t<m-.1 or t>m+.1 else .1,-.7 if i%2 else .7)
+    low(m,.6);[fx(wood(620+60*i,.07),m-.08+o,g,.4) for i,(o,g) in enumerate(((.184,.26),(.34,.15),(.405,.09)))];[fx(wood(95+9*i,.18),m+.55+.05*i+.7,.34,.5) for i in range(5) if m+1.25+.05*i<z-.03];wh(z-.35,.45,.45)
     # 6 all of it comes back
     s=C['back'];z=C['eye'];b=wd('raat',4);air(s,b,.14);fx(powerup(.85),b-.83,.34);fx(thud(50,.9,.4),b,.9);fx(switch(70,1.),b+.02,.45);fx(sweep(1.1,400,4200,1.,.35),b,.55);[fx(ding(880*2**(k/12),.6),b+.09*i,.14,.7*math.sin(i*2)) for i,k in enumerate((0,4,7,12,16,19,24))];fx(drone(z-b),b,.06)
     # 7 the eye
-    s=C['eye'];z=C['ask'];fx(ding2(1320),s+.05,.36,-.3);fx(buzz(.4,.12,.07),s+.05,.3,-.3);air(s,z,.1);fx(sweep(.5,300,3600,1.2,.9),s+.75,.35);fx(thud(42,.8,.5),s+1.2,.95);fx(zap(.3),s+1.2,.32);fx(shiver(.5),s+1.4,.24)
+    s=C['eye'];z=C['ask'];fx(ding2(1320),s+.05,.36,-.3);fx(buzz(.4,.12,.07),s+.05,.3,-.3);air(s,z,.1);fx(sweep(.5,300,3600,1.2,.9),s+.5,.35);fx(thud(42,.8,.5),s+.95,.95);fx(zap(.3),s+.95,.32);fx(shiver(.5),s+1.15,.24)
     # 8 A or B
     s=C['ask'];z=DUR;a=ED('aap')-.55;wh(s+.05,.4,.3);fx(pop(620),a,.45,-.5);fx(ding(990,.4),a,.2,-.5);fx(pop(470),a+.45,.45,.5);fx(boing(200,.35),a+.45,.22,.5);fx(sweep(.6,400,3800,1.1,.9),z-.6,.5)
 steps=lambda a,z,d:[a+i*d for i in range(int((z-a)/d+1e-6)+1) if a+i*d<z-1e-3]
@@ -218,9 +218,8 @@ def under(y,semi):                                  # the same line, deeper, at 
     r=2**(semi/12);a,b=tempfile.mktemp('.wav'),tempfile.mktemp('.wav');w=wave.open(a,'w');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(y,-1,1)*32767).astype(np.int16).tobytes());w.close()
     subprocess.run(['ffmpeg','-v','error','-y','-i',a,'-af',f'asetrate={round(SR*r)},aresample={SR},atempo={1/r:.5f}','-ac','1','-c:a','pcm_s16le',b],check=True);z=rd(b);os.remove(a);os.remove(b);return np.pad(z,(0,max(0,len(y)-len(z))))[:len(y)]
 for k,t in L.items():
-    y=rd(f'audio/{k}.wav');y=hp(y,95);a=np.abs(y)>.02;y=y*(.135/np.sqrt(np.mean(y[a]**2)));en=np.sqrt(np.convolve(y**2,np.ones(882)/882,'same'));y=y*np.clip(.16/np.maximum(en,1e-4),.62,1.25)**.55
-    d=y;y=y+.34*bp(y,2200,5200,1);o=np.stack([y,y],1)
-    if k in('map','raat'):o=room(y,.3,.035)
+    y=rd(f'audio/{k}.wav');y=hp(y,95);a=np.abs(y)>.02;y=y*(.135/np.sqrt(np.mean(y[a]**2)));en=np.sqrt(np.convolve(y**2,np.ones(3528)/3528,'same'));y=y*np.clip(.16/np.maximum(en,1e-4),.7,1.2)**.45      # slow and gentle: a fast leveller and a room echo made the voices sound like a machine
+    d=y;y=y+.16*bp(y,2200,5200,1)+.10*bp(y,140,320,1);o=np.stack([y,y],1)
     putv(o,t)
 # ---------- music: lifted for phone speakers, one steady level through all styles, gently ducked under speech
 M=rd('audio/music.wav')[:N].copy();M=np.pad(M,((0,N-len(M)),(0,0)));M=hp(M,70);M=M+.5*bp(M,700,3800,1)
@@ -248,7 +247,7 @@ ee=lambda a,b:np.sqrt((np.abs(Fv[:,(fq>=a)&(fq<b)])**2).mean((0,1)));hs,vo=ee(35
 bk=lambda F:istft(F*gf[None],**G)[1].T[:N]
 M=bk(Fm);S=bk(Fs)
 # lines that need even more room, the hook first of all: every word has to be clear. name=(music, effects)
-ROOM=dict(agar=(.6,.45),chehra=(.5,.35),map=(.7,.5),spam=(.7,.45),aap=(.75,.6))
+ROOM=dict(agar=(.5,.3),chehra=(.34,.15),map=(.7,.5),spam=(.5,.25),aap=(.75,.6))
 talks=uniform_filter1d(maximum_filter1d((np.abs(V).max(1)>.02).astype(float),int(.05*SR)),int(.024*SR))      # only while a word is really heard: in the pauses the music is back at once
 for k,(gm,ge) in ROOM.items():
     z=np.zeros(N);z[max(0,int((L[k]-.05)*SR)):int((L[k]+LD[k]+.01)*SR)]=1;z=(z*talks)[:,None];M*=1-z*(1-gm);S*=1-z*(1-ge)
