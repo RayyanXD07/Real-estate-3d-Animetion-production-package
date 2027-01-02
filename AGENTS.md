@@ -68,3 +68,4 @@ Before writing Part 4, ask what the comments on Part 3 chose.
 
 ## "What if" videos
 First one: `ai-band-video/` (Agar AI 1 din ke liye BAND ho jaye?). Kid as the only main character, narrator, drone shots, look like the skill `zach-d-films`. The narrator is a stand-in until the owner sends a clean recording of the real one.
+Second one: `mummy-gayab-video/` (Agar Mummy 1 din ke liye GAYAB ho jaye?, 27 s). Mummy is never shown, only her dupatta and chappals. The lost sock sits on the kid's shoulder in every shot until the chappal knocks it off. No numbered parts on YouTube: "Part 2" in a title did badly there.

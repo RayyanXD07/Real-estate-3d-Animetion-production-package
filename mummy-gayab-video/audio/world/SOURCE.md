@@ -1,0 +1,1 @@
+A real recording of the wind by Joseph Sardin, https://bigsoundbank.com, number 0147 "Whistling of the Wind #1", licence CC0 1.0 (public domain, see https://bigsoundbank.com/licenses.html). Only cut and changed to mono.

@@ -362,3 +362,10 @@ Views and likes from the public feed, comments include the channel's own replies
   - `textures.js`: surfaces worked out in the shader (cloth, denim, plaster, wood, paper...). Keep the bumps small or the shirt looks like corn.
   - Gravity: `GR`, `drop()`, `jump()`, `wob()` in `direct.js`. Everything that falls uses them. `GR_` changes the colour grade (`LOOKS`) inside one shot.
   - A change that happens in the middle of a frame gives one mixed picture: snap its time to a whole frame.
+
+## mummy-gayab-video
+- `house.js`: kitchen, hall and bedroom side by side like a doll's house, open at the front, so one camera can fly from a face to the whole colony.
+- Running gag: something the viewer can find (the sock on his shoulder). The pinned comment asks for it.
+- Smoke looks like clay, not like balloons, with 110 to 170 small balls instead of 40 big ones.
+- Cloth (`makeClothes`), dupatta (`fall`, `shawl`), noodles and chips are all worked out from the time alone, like everything else.
+- Short shouts and whispers ("Aazadi", "Mummy...?"): the voice tool keeps talking after the word. Cut right after it and check the cut piece.

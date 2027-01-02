@@ -77,3 +77,11 @@ ai-band-video/audio/_*.wav
 ai-band-video/*.json
 !ai-band-video/package.json
 ai-band-video/reel-cover.png
+# built again by the scripts in mummy-gayab-video
+mummy-gayab-video/audio/music.wav
+mummy-gayab-video/audio/mix.wav
+mummy-gayab-video/audio/final.wav
+mummy-gayab-video/audio/_*.wav
+mummy-gayab-video/*.json
+!mummy-gayab-video/package.json
+mummy-gayab-video/reel-cover.png
